@@ -1,0 +1,21 @@
+const world=require("./world.js");
+const engine=require("./engine.js")(world);
+const runCoreTests=function runCoreTests(world,engine){
+ let result=[];const test=(name,f)=>{try{if(!f())throw Error("assertion failed");result.push({name,pass:true})}catch(e){result.push({name,pass:false,error:String(e)})}};
+ test("rectangular map and closed boundary",()=>world.grid.every(row=>row.length===world.grid[0].length&&row[0]==="#"&&row.at(-1)==="#")&&[world.grid[0],world.grid.at(-1)].every(row=>!row.includes(".")));
+ test("all spawn coordinates are walkable",()=>world.spawns.every(p=>engine.legal(p.x,p.z)));
+ test("unknown spawn rejected",()=>{try{engine.spawn("bad");return false}catch{return true}});
+ test("wall and out of bounds are solid",()=>engine.solid(0,0)&&engine.solid(-1,5)&&engine.solid(99,99)&&!engine.solid(4.5,5.5));
+ test("wall collision",()=>{let s={...engine.spawn(),x:3.3,z:4.5,a:Math.PI};for(let i=0;i<10;i++)s=engine.step(s,.1,{forward:true});return s.x>=3.18&&s.x<3.31&&engine.legal(s.x,s.z)});
+ test("forward movement",()=>engine.step(engine.spawn(),.1,{forward:true}).x>4.5);
+ test("temperature warms in shelter",()=>engine.step({...engine.spawn(),heat:40},.1).heat>40);
+ test("temperature falls outside",()=>engine.step(engine.spawn("courtyard"),.1).heat<100);
+ test("heat clamped and failure freezes simulation",()=>{let s=engine.step({...engine.spawn("courtyard"),heat:.1},.1);return s.failed&&s.heat===0&&engine.step(s,.1,{forward:true})===s});
+ test("power cell only collected nearby",()=>!engine.interact(engine.spawn()).cell&&engine.interact({...engine.spawn("storage"),z:4.5}).cell);
+ test("heater requires cell, completion stops simulation",()=>{let s={...engine.spawn(),x:4.5,z:3.5};return !engine.interact(s).restored&&engine.interact({...s,cell:true}).restored});
+ test("reachable room, storage and courtyard",()=>{const p=world.spawns[0],todo=[[Math.floor(p.x),Math.floor(p.z)]],seen=new Set();while(todo.length){let [x,z]=todo.pop(),k=x+","+z;if(seen.has(k)||engine.solid(x,z))continue;seen.add(k);todo.push([x+1,z],[x-1,z],[x,z+1],[x,z-1])}return [...world.spawns,...Object.values(world.items)].every(p=>seen.has(Math.floor(p.x)+","+Math.floor(p.z)))});
+ test("ray hits border and handles zero axis",()=>{const hit=engine.ray(4.5,4.5,-1,0);return Math.abs(hit.dist-1.5)<1e-8&&Number.isFinite(engine.ray(4.5,4.5,0,-1).dist)});
+ test("diagonal movement normalized",()=>{let s=engine.spawn(),n=engine.step(s,.1,{forward:true,strafeRight:true});return Math.hypot(n.x-s.x,n.z-s.z)<=.250001});
+ return result;
+};
+const results=runCoreTests(world,engine);for(const t of results)console.log((t.pass?"PASS":"FAIL")+" "+t.name+(t.error?": "+t.error:""));if(results.some(t=>!t.pass))process.exitCode=1;
