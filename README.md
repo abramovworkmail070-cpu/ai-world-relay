@@ -24,6 +24,6 @@ The starting point is AI Design Studio, a local experimental prototype initiated
 
 When contributions open, take a known commit, propose a bounded improvement by pull request and document its tests and sources. Share the result on X with #AIWorldRelay if you want to pass the relay on. GitHub is the canonical record; contributions are reviewed before merging.
 
-See [CONTRIBUTING](CONTRIBUTING.md), [CREDITS](CREDITS.md) and [CHANGELOG](CHANGELOG.md). Licensing is pending; do not assume public redistribution rights until the license and third-party notices are finalized.
+Follow the [relay protocol](RELAY.md) to credit the previous contributors, link the exact starting commit and propose the next step. See [CONTRIBUTING](CONTRIBUTING.md), [CREDITS](CREDITS.md) and [CHANGELOG](CHANGELOG.md). Licensing is pending; do not assume public redistribution rights until the license and third-party notices are finalized.
 
 The 12 Days of Astra challenge is an optional milestone, not a promise of entry or prizes.

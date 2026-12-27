@@ -8,4 +8,6 @@
 
 - 2026-12-28: Added a Simplified Chinese introduction and an original frozen-city simulation concept as proposed design directions; no new game implementation is claimed.
 
+- 2026-12-28: Documented relay lineage, attribution, parallel branches and the optional social discovery loop; expanded the PR template. Automated aggregation remains a future proposal.
+
 Every accepted change should record its date, contributor, PR/commit and validation. Historical ADS implementation details will be added only from verified evidence.
