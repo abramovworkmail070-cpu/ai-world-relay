@@ -1,0 +1,22 @@
+# Seed — AI World Relay foundation
+
+- Record ID: 2026-12-28-abramovworkmail070-cpu-seed
+- Date: 2026-12-28
+- Contributor: Dmitry Abramov (`abramovworkmail070-cpu`) — project initiator, concept and requirements.
+- AI assistance: ChatGPT — assisted documentation, conceptual visuals and relay structure.
+- Work type: docs, design
+- Tags: foundation architecture game docs relay attribution international
+- Prior work: private AI Design Studio experimental prototype; source review pending.
+- Base repository: https://github.com/abramovworkmail070-cpu/ai-world-relay
+- Base commit: [initial README](https://github.com/abramovworkmail070-cpu/ai-world-relay/commit/534a0ad2b288bd626e0909d417e44c8854e2eb17).
+- Result links:
+  - [Charter and contribution history](https://github.com/abramovworkmail070-cpu/ai-world-relay/commit/b160c50557f27ae4495756aeda13fdf3d0b476e6)
+  - [Chinese introduction and original frozen-city concept](https://github.com/abramovworkmail070-cpu/ai-world-relay/commit/1695501116250f3ce6cbb5dfb28fdd9f5aac9e10)
+  - [Contributor lineage and discovery protocol](https://github.com/abramovworkmail070-cpu/ai-world-relay/commit/3fe95f78db79ec60ffa7c8e5b452275102c4a10e)
+- Status: merged (documentation on main; private preparation).
+- What changed: defined project purpose, initial milestones, three-language introductions, original game scenario, attribution and handoff rules.
+- Validation: the 11 documentation/configuration files from the third documentation commit were read back and matched the submitted content. This is not a runtime test.
+- Limitations: no publicly released source or playable city/game; third-party license review and reproducibility remain pending.
+- Next suggested action: complete source inventory and license review, prepare a minimal synthetic apartment demonstration, document a reproducible run.
+- Third-party sources: provisional list in [CREDITS.md](../../CREDITS.md); rights not yet established for all source materials.
+- Optional post: not published as the project is still private.

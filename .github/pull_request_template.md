@@ -8,6 +8,7 @@
 - Known limitations:
 - Third-party sources, licenses and notices:
 - Privacy/secret review:
+- Action journal record ID / file path (relay/entries/):
 - Next suggested task (for the next contributor):
 - Optional X post link (#AIWorldRelay):
 

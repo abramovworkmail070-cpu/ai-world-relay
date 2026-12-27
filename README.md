@@ -6,6 +6,8 @@
 
 AI World Relay is a proposed collaborative experiment in building coherent, explorable 3D environments with AI. We want to grow from a single apartment to a building, a neighborhood and, eventually, a city whose interiors can be explored as well as its streets.
 
+The wider ambition is a shared ecosystem of human knowledge and practical contributions, amplified by AI rather than replacing human creativity. Explore the [human knowledge and action journal](relay/JOURNAL.md).
+
 The starting point is AI Design Studio, a local experimental prototype initiated by Dmitry Abramov. It explored plan interpretation, geometric representation, furniture layouts, 2D/3D previews and sketch export. These are prototype capabilities, not a finished city engine or production design application.
 
 ## Current status

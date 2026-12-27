@@ -12,7 +12,7 @@ Create a branch or fork. Describe one bounded improvement, attach reproducible t
 
 ## 3. Publish and hand off
 
-Use the pull request template. The canonical PR and its Git history record authorship, starting point, accepted changes and merge status. No requirement to share real names, social accounts, or private details. Publish an optional short update using #AIWorldRelay on X, linking the actual PR/commit and stating explicitly whether it is proposed, merged, or independently forked.
+Use the pull request template and create a separate action record in the [human knowledge and action journal](relay/JOURNAL.md). The canonical PR and its Git history record authorship, starting point, accepted changes and merge status. No requirement to share real names, social accounts, or private details. Publish an optional short update using #AIWorldRelay on X, linking the actual PR/commit and stating explicitly whether it is proposed, merged, or independently forked.
 
 Example social update (template, not an actual contribution):
 
