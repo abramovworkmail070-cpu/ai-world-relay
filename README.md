@@ -2,7 +2,7 @@
 
 **One world. Developers from anywhere. Our collective knowledge. Artificial intelligence. Let's see what we can build together.**
 
-`#AIWorldRelay` | [Русский](README.ru.md)
+`#AIWorldRelay` | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 AI World Relay is a proposed collaborative experiment in building coherent, explorable 3D environments with AI. We want to grow from a single apartment to a building, a neighborhood and, eventually, a city whose interiors can be explored as well as its streets.
 
@@ -18,7 +18,7 @@ The starting point is AI Design Studio, a local experimental prototype initiated
 - Validate a continuous walkable apartment or building interior.
 - Assemble interiors, floors and entrances into coherent buildings.
 - Explore neighborhoods and a city using the same spatial data.
-- Experiment with original simulations, for example survival in a frozen fictional city.
+- Experiment with original simulations, for example [survival in a frozen fictional city](docs/WORLD_VISION.md).
 
 ## Pass the relay
 
