@@ -1,0 +1,18 @@
+# Keep credentials, private inputs and generated local data out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+data/private/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+build/
+dist/
