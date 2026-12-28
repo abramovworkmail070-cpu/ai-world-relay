@@ -508,8 +508,11 @@ async function relay001(session,call){
   const theirs=remote.rev?await crypt001("coast/"+session.uid,JSON.parse(remote.box),true):[];
   guard001(session);
   const clean=unionEvents([],theirs);check(clean.length===theirs.length);
+  await queue;guard001(session);
+  check(!pending&&head&&localStorage.getItem(storageId)===head);
   const merged=unionEvents(growth,clean);
   if(merged.length>growth.length){
+   decodeState(JSON.stringify({schema:2,serial:serial+1,slots,archive,islands,growth:merged}));
    growth=merged;check(saveHere());
    if($("entries")&&card.open&&$("count"))$("count").textContent="Берег обновился. Открой карту заново."
   }
