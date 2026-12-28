@@ -1,0 +1,5 @@
+# AWR-OFFLINE-023 · Pass the beacon
+Use the trusted relay.html in a desktop browser, disconnected. Start a relay or preview a received copy and accept it. Build a home on the map or walk the shore in 3D. Pass the beacon downloads a new HTML containing a relay-1 JSON snapshot. Keep the prior file. For untrusted senders import as data via Receive the beacon (HTML/JSON or pasted code). Never execute unknown HTML. Only use aliases intended for sharing.
+One district of 12 homes, fixed cycle, no automatic save or server merge. The separate classic First Signal episode has separate saves. Names and roles are self-reported. Parallel copies can diverge.
+Run node test.cjs for an isolated JS simulation. Manual gate before announcing: two devices with no account or network. A builds 1, B imports and adds 2, A checks both credits and the unchanged first file. Test actual downloads, 3D and iPhone paste separately.
+https://nxwcbaomhbypwdrjttuw.supabase.co/functions/v1/awr-beacon/relay.html
