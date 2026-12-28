@@ -1,0 +1,38 @@
+{
+  "world": "relay-world-001",
+  "id": "thermal-hub",
+  "title": "Thermal Hub",
+  "revision": 1,
+  "previous": null,
+  "origin": [
+    0,
+    0
+  ],
+  "grid": [
+    "#######",
+    "#.....#",
+    "#.....D",
+    "#.....#",
+    "#######"
+  ],
+  "spawn": [
+    2,
+    2
+  ],
+  "ports": [
+    {
+      "link": "east-west-001",
+      "at": [
+        6,
+        2
+      ],
+      "facing": "E"
+    }
+  ],
+  "source": {
+    "kind": "original-synthetic",
+    "rights": "private-pilot-pending-license-review",
+    "aiAssisted": true
+  },
+  "change": "Create the first heated shelter with an east connection."
+}
