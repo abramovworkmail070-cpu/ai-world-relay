@@ -5,10 +5,13 @@ function check(x){if(!x)throw Error("failed check")}
 function append(n,alias,scene,lesson){
  Object.assign(n.alias,{value:alias});n.scene.value=scene;n.lesson.value=lesson;n.append.onclick()
 }
+const principle="Будь добр к человеку. Если он ошибается, скажи об этом честно и объясни почему. Если ошибся сам, признай и исправь. Это касается и основателя.";
 for(const choice of ["truth","flash"]){
  let a=boot(html);
  for(const i of [0,1,0])a.choices.buttons[i].onclick();
+ check(a.rules.textContent.includes(principle)&&a.task.value.includes(principle));
  a[choice].onclick();
+ check(a.task.value.includes(principle));
  append(a,"Guest-A","На мосту зажёгся фонарь","Сравнить свет до и после сигнала");
  let packet=a.packet.value;a=null;
  let b=boot(html);b.packet.value=packet;b.restore.onclick();check(!b.extend.hidden&&b.timeline.textContent.includes("фонарь"));
