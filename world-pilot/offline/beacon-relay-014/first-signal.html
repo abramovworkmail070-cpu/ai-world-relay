@@ -1,0 +1,310 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Первый сигнал · AI World Relay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c32;color:#fff;font:16px/1.4 system-ui}canvas,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}canvas{background:linear-gradient(#04122b,#326284 32%,#f1b591 51%,#37748c 57%,#051428)}
+#hud{pointer-events:none;padding:max(16px,env(safe-area-inset-top)) 16px;text-shadow:0 2px 6px #000}button,input,textarea{font:inherit;border:1px solid #cfeaff55;border-radius:14px;padding:12px;background:#102840;color:white;touch-action:manipulation}button{cursor:pointer;font-weight:650}button:active{background:#386072}[hidden]{display:none!important}button:disabled{opacity:.6}small{color:#8ef0ed;letter-spacing:1.6px;font-weight:bold;font-size:12px}h1{font-size:clamp(26px,5vh,40px);line-height:1.07;margin:12px 0}#aim{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:100%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}#quest{background:#061526dc;border-radius:16px;width:fit-content;padding:12px 16px;max-width:calc(100% - 62px)}#goal{font-weight:bold;font-size:18px}#help{position:absolute;right:14px;top:max(18px,env(safe-area-inset-top));pointer-events:auto}
+#controls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:15px;right:15px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#stick{width:112px;height:112px;border-radius:50%;border:1px solid #fffa;background:#08203b80;display:grid;place-items:center;pointer-events:auto;touch-action:none;flex:none}#knob{border-radius:50%;width:48px;height:48px;background:#d6fbffbe;box-shadow:0 3px 14px #061426}
+#use{pointer-events:auto;max-width:58%}.hot{background:#ffbf62;color:#152336;border:0}
+dialog{background:#09192af7;color:#fff;border:1px solid #91dfe754;border-radius:24px;padding:24px;width:min(430px,93vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#04142950}dialog button,input,textarea{display:block;width:100%;margin:9px 0}textarea{height:94px;font:13px monospace}p{color:#d5e4f1}#msg{color:#ffcb85}#nav{color:#fbd492}
+</style>
+<canvas id="view"></canvas><div id="hud"><div id="quest"><small id="sector"></small><div id="goal"></div><div id="nav"></div></div><button id="help" aria-label="Меню">☰</button><div id="aim"></div><div id="controls"><div id="stick"><div id="knob"></div></div><button id="use"></button></div></div>
+<dialog id="card"><small>AI WORLD RELAY　/　01</small><h1>Первый сигнал</h1><p>Загрузка 3D…</p></dialog>
+<script>
+"use strict";
+const seed={
+  "format": "awr-local-1",
+  "base": "4f17cbf8b0877949c22532ad2e7c3e54c6b005b5",
+  "beacon": {
+    "world": "relay-world-001",
+    "scenario": "beacon-01",
+    "version": 1,
+    "base": "8302f25d8370f5f50c20d670e95e3e969dc9b6ff",
+    "rooms": [
+      "thermal-hub@1",
+      "supply-room@1"
+    ],
+    "path": [
+      "start",
+      "store",
+      "mirror",
+      "moon"
+    ],
+    "observation": "Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»",
+    "charge": 1,
+    "heat": false,
+    "signal": true,
+    "status": "local-playthrough",
+    "next": "Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение."
+  },
+  "shore": {
+    "scenario": "other-shore-02",
+    "version": 1,
+    "source": "AWR-GROK-002",
+    "credits": [
+      "Grok / story",
+      "ChatGPT / adaptation"
+    ],
+    "choice": "flash",
+    "charge": 1,
+    "heat": false,
+    "signal": true,
+    "tunnelC": 4,
+    "heatLockedTurns": 0,
+    "bridge": "unstable",
+    "memory": [
+      {
+        "source": "beacon-01 / mirror → moon",
+        "kind": "observed",
+        "lesson": "Зеркало позволило передать сигнал без расхода заряда.",
+        "check": "В конце маршрута signal=true и charge=1."
+      },
+      {
+        "source": "AWR-GROK-002 / adaptation",
+        "kind": "rule",
+        "lesson": "Выключенный обогрев и запрет включить его — разные состояния.",
+        "check": "В обеих ветках heat=false. Только truth даёт heatLockedTurns=1."
+      },
+      {
+        "source": "other-shore-02 / flash",
+        "kind": "open-question",
+        "lesson": "Как проверить мост, не выходя на лёд?",
+        "check": "Предложи игровой тест. Отдели гипотезу от результата."
+      }
+    ],
+    "observation": "Лёд под мостом трещит. Свет отвечает вопросом «Что вы готовы отдать взамен за тепло?» Связь открыта."
+  },
+  "drafts": []
+};
+const rooms=[[7,["######","#....#","D....#","#....#","######"]],[0,["#######","#.....#","#.....D","#.....#","#######"]]];
+const jobs=[
+ ["Возьми балки на складе","Взять балки",10.6,3.43],
+ ["Подойди к разрыву","Укрепить мост",15.6,2.5],
+ ["Дойди до маяка","Зажечь маяк",26.6,2.5],
+ ["Найди корабль в море","Послать три вспышки",20,-15],
+ ["Корабль в бухте","Сохранить историю",25,-2]
+];
+function record(base,name){
+ const n=base.drafts.length;
+ if(n>1||typeof name!=="string"||!(/^[\p{L}\p{N}_-]{1,24}$/u.test(name)))throw Error("Псевдоним — 1–24 буквы, цифры, дефис или подчёркивание.");
+ const d={turn:n+3,previous:n+2,alias:name,scene:n?"Смена 2 · Три вспышки указали кораблю путь в бухту.":"Смена 1 · Балки со склада укрепили мост. Маяк зажжён.",lesson:n?"Сигнал достиг цели, когда судно вошло в бухту.":"Прежде чем выходить на лёд, укрепи разрыв с берега.",status:"local-draft"};
+ if(!n)d.bridge={action:"repair",tick:1};
+ return {...base,drafts:[...base.drafts,d]};
+}
+function readSave(raw){
+ if(raw.length>16000)throw Error();
+ const data=JSON.parse(raw);
+ if(!Array.isArray(data.drafts)||!data.drafts.length||data.drafts.length>2)throw Error();
+ let b=seed;for(const d of data.drafts)b=record(b,d.alias);
+ if(JSON.stringify(data)!==JSON.stringify(b))throw Error();
+ return b;
+}
+function wall(x,z){if(x===12&&z===2)return false;return rooms.some(([o,g])=>g[z]?.[x-o]==="#")}
+function land(x,z,s){
+ if(x<0||x>=31)return false;
+ if(x<13)return z>=0&&z<5&&!wall(Math.floor(x),Math.floor(z))&&!(x>=10&&x<=11.2&&z>=3.13)&&!(x<2&&z>3);
+ if(x<16||x>=24)return z>-.5&&z<5.5&&!(x>27.3&&Math.abs(z-2.5)<1.5);
+ return s>=2&&Math.abs(z-2.5)<1;
+}
+function can(x,z,s){return [-.18,.18].every(i=>[-.18,.18].every(j=>land(x+i,z+j,s)))}
+function bearing(x,z,yaw,s){
+ const [,,u,v]=jobs[s],a=Math.atan2(v-z,u-x)-yaw;
+ const delta=Math.atan2(Math.sin(a),Math.cos(a)),dist=Math.hypot(u-x,v-z);
+ return {delta,dist,ok:s===4||(s===3?Math.abs(delta)<.155:dist<1.38)};
+}
+// UI
+const $=id=>document.getElementById(id),cv=$("view"),card=$("card"),gl=cv.getContext("webgl",{antialias:true,alpha:true});
+function show(html){card.innerHTML='<small>AI WORLD RELAY　/　01</small>'+html;if(!card.open)card.showModal()}
+if(!gl){show("<h1>Нужен WebGL</h1>Открой скачанный HTML в браузере с поддержкой 3D.");throw Error("WebGL")}
+function shader(t,src){let h=gl.createShader(t);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}
+let eye,rot,lens,raf=0,lost=false,refresh=true;function initGPU(){let pr=gl.createProgram();
+gl.attachShader(pr,shader(gl.VERTEX_SHADER,`
+attribute vec3 p,col;uniform vec3 eye;uniform vec2 rot;uniform vec2 lens;varying vec3 c;
+void main(){
+ vec3 d=p-eye;float f=dot(d.xz,rot);float r=dot(d.xz,vec2(-rot.y,rot.x));
+ gl_Position=vec4(r*lens.x,(d.y*lens.y-.09*f),1.002*f-.101,f);
+ c=mix(col,vec3(.32,.54,.67),smoothstep(8.,65.,length(d))*.82);
+}`));
+gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+for(let [attr,off] of [["p",0],["col",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}
+const loc=k=>gl.getUniformLocation(pr,k);eye=loc("eye");rot=loc("rot");lens=loc("lens");}initGPU();
+let x=2.5,z=2.5,yaw=0,s=0,base=seed,verts=[];
+const homeKey="awr:beacon-01:v1:home",guestKey="awr:beacon-01:v1:guest";
+let slot=homeKey;
+function saveHere(){
+ try{localStorage.setItem(slot,JSON.stringify({x,z,yaw,s,base}));return true}catch{return false}
+}
+function readSlot(key){
+ try{
+ const p=JSON.parse(localStorage.getItem(key));
+ if(!p||![p.x,p.z,p.yaw].every(Number.isFinite)||!Number.isInteger(p.s)||p.s<0||p.s>4||!can(p.x,p.z,p.s))return null;
+ const b=p.s<3?seed:readSave(JSON.stringify(p.base));
+ if(JSON.stringify(b)!==JSON.stringify(p.base)||b.drafts.length!==Math.max(0,p.s-2))return null;
+ return {base:b,s:p.s,x:p.x,z:p.z,yaw:p.yaw}
+ }catch{return null}
+}
+function switchTo(key){
+ const p=readSlot(key);
+ if(!p||!saveHere())return false;
+ slot=key;({x,z,yaw,s,base}=p);reset();build();return true
+}
+function visit(b){
+ if(slot!==homeKey||!saveHere())return false;
+ slot=guestKey;base=b;resume();saveHere();return true
+}
+const home=readSlot(homeKey);
+if(home)({x,z,yaw,s,base}=home);
+addEventListener("pagehide",saveHere);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveHere()});
+function tri(a,b,c,h,l){for(let point of [a,b,c])verts.push(...point,(h>>16)*l/255,((h>>8)&255)*l/255,(h&255)*l/255)}
+function box(X,Y,Z,w,h,d,color,bright=false){
+ const v=Array.from({length:8},(_,i)=>[X+(i&1?w:-w)/2,Y+(i&2?h:-h)/2,Z+(i&4?d:-d)/2]);
+ [[0,2,6,4,.83],[1,5,7,3,.68],[0,1,3,2,.61],[4,6,7,5,.9],[0,4,5,1,.48],[2,3,7,6,1]].forEach(([a,b,c,e,l])=>{tri(v[a],v[b],v[c],color,bright?1:l);tri(v[a],v[c],v[e],color,bright?1:l)});
+}
+function build(){
+ verts=[];let seedNum=12;const rnd=()=>((seedNum=seedNum*16807%2147483647)/2147483647);
+ const snow=0xd6f4ff,ice=0x44abcd,metal=0x304960,gold=0xffb33e,blue=0x75ffff;
+ box(10,-2.55,0,180,.2,180,0x195678);
+ for(let i=0;i<220;i++){
+  const a=rnd()*6.283,X=16+Math.cos(a)*49,Z=Math.sin(a)*49,H=3+rnd()*14;
+  for(let j=0;j<5;j++)tri([X+Math.cos(j*1.257)*5,-3,Z+Math.sin(j*1.257)*5],[X+Math.cos((j+1)*1.257)*5,-3,Z+Math.sin((j+1)*1.257)*5],[X,H,Z],snow,.31+.085*j);
+  box(16+Math.cos(a)*32,7+rnd()*32,Math.sin(a)*32,.09,.09,.09,snow,true)
+ }
+ for(let i=0;i<320;i++){let X=rnd()*60-15,Z=rnd()*65-32;box(X,-2.4,Z,rnd()*2,.06,rnd()*.24,0x62bfcf)}
+ for(const [X,W] of [[8,16],[27.5,7]]){
+  box(X,-1.7,2.5,W,3,6,ice);box(X,-.1,2.5,W,.2,6,snow);
+  for(let i=0;i<35;i++)box(X+(rnd()-.5)*W,-1.42,i%2?5.5:-.5,.4+rnd(),2.4+rnd()*.36,.8, i%3?ice:snow)
+ }
+ for(let i=0;i<13;i++)for(let k=0;k<5;k++){
+  if(wall(i,k)){
+   let h=k===0&&i%3===2?1:3;
+   box(i+.5,h/2,k+.5,1,h,1,i%2?0x446178:0x53738b);
+   if(h===1)box(i+.5,2.75,k+.5,1,.5,1,metal);
+   box(i+.5,.18,k+.5,1.02,.34,1.02,metal);
+   if(i%2===0)box(i+.5,1.5,k+.5,.12,3,1.06,metal)
+  }else box(i+.5,.006,k+.5,.98,.012,.98,(i+k)%2?0x3d576a:0x415b70)
+ }
+ box(6.5,3.12,2.5,13,.24,5,metal);
+ for(let i=2;i<=12;i+=2){box(i,2.9,2.5,.18,.13,1.3,0xffe6ad,true);box(i,.022,2.5,.8,.02,.08,gold,true)}
+ for(const i of [6,7,12]){box(i+.5,2.64,2.5,1,.72,1,metal);box(i+.5,2.25,2.5,1.02,.06,.94,blue,true)}
+ box(1.6,.5,3.55,.9,1,.8,metal);box(1.6,.68,3.12,.65,.38,.1,gold,true);
+ box(10.6,.33,3.5,1.16,.65,.75,0xa86a38);
+ for(let i=0;i<3;i++)box(10.6,.35,3.11,.1,.7,.04,metal);
+ if(!s)for(let i=0;i<3;i++)box(10.6,.74,3.24+i*.22,1.35,.15,.18,gold,true);
+ for(let i=0;i<16;i++){
+  if(s<2&&i>=4&&i<12)continue;
+  const X=16.25+i*.5;box(X,-.11,2.5,.48,.22,2,i%2?metal:0x789bb0);
+  for(let Z of [1.5,3.5]){box(X,.84,Z,.5,.067,.067,gold);if(i%2===0)box(X,.41,Z,.07,.87,.07,metal)}
+ }
+ for(let X of [14.5,15.7,24.3,26])for(let Z of [1.3,3.7]){box(X,.42,Z,.16,.84,.16,metal);box(X,.9,Z,.19,.19,.19,gold,true)}
+ for(let i=0;i<10;i++)box(28.7,.45+i*.89,2.5,2.8-i*.11,.9,2.8-i*.11,[2,3,7].includes(i)?0xd64e38:snow);
+ box(28.7,9,2.5,2.6,.3,2.6,metal);box(28.7,9.85,2.5,1.6,1.5,1.6,s>=3?0xffe688:metal,true);
+ box(28.7,10.7,2.5,2,.25,2,metal);box(28.7,11,2.5,1,.5,1,metal);
+ box(27, .7,2.5,.55,1.4,.86,metal);box(26.71,1.15,2.5,.07,.3,.62,s>=3?gold:blue,true);
+ const X=s===4?25:20,Z=s===4?-3:-15;
+ box(X,-1.68,Z,4,1.5,1.65,0xac3c2a);box(X,-.54,Z,2,.85,1.25,snow);box(X,1,Z,.08,2.5,.08,metal);
+ for(let i=-1;i<=1;i++)box(X+i*.64,-.39,Z+.65,.38,.32,.06,gold,true);
+ box(X,2.24,Z,.25,.25,.25,s===4?blue:gold,true);
+ if(s>=3){for(let j=0;j<20;j++)box(27-j*.4,8.8-j*.39,2.5-j*.93,.2+j*.065,.135,.45,0xffe6a3,true)}
+ if(s===4)for(let i=0;i<3;i++)box(20+i*3,5+i, -24,.45,.45,.45,blue,true);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW)
+}
+let keys={},dx=0,dz=0,drag=null,joy=null,last=0;
+function reset(){keys={};dx=dz=0;drag=joy=null;$("knob").style.transform=""}
+window.onblur=reset;
+window.onkeydown=e=>{if(!card.open){keys[e.code]=true;if(e.code==="KeyE"&&!e.repeat)act()}};
+window.onkeyup=e=>keys[e.code]=false;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX]};
+cv.onpointermove=e=>{if(drag&&drag[0]===e.pointerId){yaw+=(e.clientX-drag[1])*.007;drag[1]=e.clientX}};
+cv.onlostpointercapture=()=>drag=null;
+const stick=$("stick");
+stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);joy=e.pointerId;stick.onpointermove(e)};
+stick.onpointermove=e=>{if(joy!==e.pointerId)return;let r=stick.getBoundingClientRect(),a=e.clientX-r.left-56,b=e.clientY-r.top-56,m=Math.max(32,Math.hypot(a,b));dx=a/m;dz=-b/m;$("knob").style.transform="translate("+dx*30+"px,"+(-dz*30)+"px)"};
+stick.onlostpointercapture=()=>{joy=null;dx=dz=0;$("knob").style.transform=""};
+function schedule(){
+ cancelAnimationFrame(raf);
+ if(!document.hidden&&!lost)raf=requestAnimationFrame(frame);
+}
+function resumeView(){
+ refresh=true;last=0;reset();schedule();
+}
+const retryView=document.createElement("button");
+retryView.textContent="Восстановить изображение";
+retryView.hidden=true;
+retryView.style.cssText="position:fixed;top:40%;left:10%;width:80%;z-index:10";
+document.body.appendChild(retryView);
+retryView.onclick=()=>location.reload();
+cv.addEventListener("webglcontextlost",e=>{
+ e.preventDefault();lost=true;reset();cancelAnimationFrame(raf);retryView.hidden=false;
+});
+cv.addEventListener("webglcontextrestored",()=>{
+ try{initGPU();build();lost=false;resumeView()}catch{lost=true;retryView.hidden=false}
+});
+addEventListener("pageshow",resumeView);
+addEventListener("resize",resumeView);
+document.addEventListener("visibilitychange",resumeView);
+function frame(t){
+ if(document.hidden||lost||gl.isContextLost())return;
+ if(innerWidth<1||innerHeight<1){schedule();return}
+
+ const dt=Math.min(.05,(t-last)/1000);last=t;
+ let w=Math.round(innerWidth*Math.min(devicePixelRatio,1.8)),h=Math.round(innerHeight*Math.min(devicePixelRatio,1.8));
+ if(refresh||cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);refresh=false}
+ const k=c=>keys[c]?1:0;
+ if(!card.open){
+  yaw+=dt*2*(k("ArrowRight")-k("ArrowLeft"));
+  let a=dz+k("KeyW")+k("ArrowUp")-k("KeyS")-k("ArrowDown"),b=dx+k("KeyD")-k("KeyA"),v=dt*2.7/Math.max(1,Math.hypot(a,b));
+  let u=x+v*(a*Math.cos(yaw)-b*Math.sin(yaw)),q=z+v*(a*Math.sin(yaw)+b*Math.cos(yaw));
+  if(can(u,z,s))x=u;if(can(x,q,s))z=q;
+ }
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3f(eye,x,1.52,z);gl.uniform2f(rot,Math.cos(yaw),Math.sin(yaw));
+ let f=Math.max(.82,1.35*w/h);gl.uniform2f(lens,f*h/w,f);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+ const {delta,dist,ok}=bearing(x,z,yaw,s);
+ $("sector").textContent=(s<3?"01":"02")+" / "+(x<7?"УБЕЖИЩЕ":x<13?"СКЛАД":x<24?"МОСТ":"МАЯК");
+ $("goal").textContent=jobs[s][0];
+ $("nav").textContent=ok?"● Можно действовать":(Math.abs(delta)<.16?"↑ Вперёд":delta>0?"↷ Правее":"↶ Левее")+(s===3?" · наведи точку на огни":" · "+Math.ceil(dist)+" м");
+ $("use").disabled=!ok;$("use").className=ok?"hot":"";$("use").textContent=ok?jobs[s][1]:s===3?"Ищи корабль":"Подойди ближе";
+ retryView.hidden=gl.drawingBufferWidth>0&&gl.drawingBufferHeight>0; schedule()
+}
+function menu(){
+ reset();const ok=saveHere();
+ show('<h1>Первый сигнал</h1><p>'+(slot===homeKey?"Мой мир":"В гостях")+' · '+(ok?"Автосохранение в этом браузере":"Хранилище недоступно")+'</p><p>Корабль теряет берег в тумане. Вдвоём вы можете его спасти.</p><p><b>1 · Смотритель.</b> Пройди из убежища на склад, укрепи мост и включи маяк.</p><p><b>2 · Связист.</b> Прими файл смены и направь свет на корабль.</p><button class="hot" id="go">'+(s?"Продолжить":"Выйти на смену")+'</button>'+(slot===homeKey?'<button id="load">В гости по JSON</button>':'')+((slot===guestKey||readSlot(guestKey))?'<button id="swap">'+(slot===guestKey?'Вернуться домой':'Продолжить в гостях')+'</button>':'')+'<p id="warn"></p><p>Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.</p>');
+ $("go").onclick=()=>card.close();if(base.drafts.length){const b=document.createElement("button");b.textContent="Сохранить смену в JSON";b.onclick=end;$("warn").before(b)}if($("load"))$("load").onclick=receive;if($("swap"))$("swap").onclick=()=>{if(switchTo(slot===homeKey?guestKey:homeKey))menu();else $("warn").textContent="Не удалось переключиться. Твоя игра осталась открыта."}
+}
+function receive(){
+ show('<h1>Принять смену</h1><p>Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.</p><input type="file" id="file" accept=".json,application/json"><textarea id="paste" aria-label="Текст сохранения" maxlength="16000"></textarea><button id="review">Проверить</button><p id="msg"></p><button class="hot" id="take" hidden>Открыть в гостях</button><button id="back">Назад</button>');
+ let pending=null;
+ function clear(){pending=null;$("take").hidden=true;$("msg").textContent=""}
+ $("paste").oninput=clear;
+ $("file").onchange=async e=>{clear();let file=e.target.files[0],field=$("paste");if(!file||file.size>30000){$("msg").textContent="Нужен небольшой JSON.";return}try{field.value=await file.text();if(field===$("paste"))clear()}catch{clear()}};
+ $("review").onclick=()=>{clear();try{pending=readSave($("paste").value);$("msg").textContent=pending.drafts.map(d=>d.alias+" — "+d.scene).join(" ")+" Псевдонимы не проверены. Заменится только гостевая игра.";$("take").hidden=false}catch{$("msg").textContent="Нужна запись из «Первого сигнала» с одной или двумя сменами."}};
+ $("take").onclick=()=>{if(!pending||JSON.stringify(pending)!==JSON.stringify(readSave($("paste").value)))return;if(!visit(pending))$("msg").textContent="Не удалось сохранить свой мир. Импорт остановлен."};
+ $("back").onclick=menu
+}
+function resume(){reset();s=base.drafts.length+2;x=26;z=2.5;yaw=-.48;build();card.close();if(s===4){yaw=-1.85;end()}}
+function end(){
+ saveHere();
+ reset();
+ show('<h1>'+(s===3?"Маяк горит":"Судно в бухте")+'</h1><p>'+(s===3?"Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.":"Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.")+'</p><p id="credits"></p><textarea id="save" aria-label="Смена" readonly></textarea><button class="hot" id="download">Скачать JSON</button><button id="again">'+(s===3?"Пройти вторую смену самому":"Осмотреть берег")+'</button><p>Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.</p>');
+ $("credits").textContent=base.drafts.map(d=>d.alias+" · "+d.scene).join(" ");
+ $("save").value=JSON.stringify(base,null,2);$("save").onclick=e=>e.target.select();
+ $("download").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("save").value],{type:"application/json"}));a.download="signal-"+base.drafts.length+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+ $("again").onclick=()=>{if(s===3)resume();else card.close()}
+}
+function act(){
+ if(card.open||!bearing(x,z,yaw,s).ok)return;
+ if(s<2){s++;build();saveHere();return}
+ if(s===4){end();return}
+ reset();show('<h1>'+jobs[s][1]+'</h1><p>Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.</p><input id="alias" maxlength="24" aria-label="Псевдоним"><button id="finish" class="hot">Записать в мою копию</button><p id="msg"></p><button id="cancel">Отмена</button>');
+ $("cancel").onclick=()=>card.close();
+ $("finish").onclick=()=>{try{base=record(base,$("alias").value.trim())}catch(e){$("msg").textContent=e.message;return}s++;if(s===4)yaw=-1.85;build();saveHere();end()}
+}
+$("use").onclick=act;$("help").onclick=menu;
+card.oncancel=e=>{if($("again")&&s===3)e.preventDefault()};
+build();menu();schedule();
+</script></html>
