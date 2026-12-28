@@ -1,0 +1,577 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Genesis 12 · Возвращение домой</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4ff;background:#050e1d;font:16px/1.48 system-ui}main{max-width:680px;margin:auto;padding:26px 18px 70px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:700 12px monospace;letter-spacing:2px;color:#90ece3}header span{color:#ffbd75}h1{font-size:clamp(32px,7vw,46px);margin:18px 0 6px;line-height:1.12;letter-spacing:-1px}h2{font-size:22px;margin:6px 0}p{margin:10px 0;color:#c2d6e8}small,footer{color:#a1bbd1;font-size:14px}section,details{margin:16px 0;border-radius:20px;background:#0d2035;border:1px solid #253e57;padding:16px}canvas{width:100%;height:auto;border-radius:15px;display:block;background:linear-gradient(#050c20,#174466)}button,input,textarea,select{border:1px solid #476078;border-radius:12px;padding:12px;font:inherit;width:100%;background:#102a43;color:#fff;margin:6px 0}button,summary{font-weight:650;cursor:pointer}button:disabled{opacity:.48;cursor:default}.hot{background:#ffbf72;border-color:transparent;color:#132338}#state,#result{color:#9debd9}#stop{width:auto}textarea{height:92px;font:14px monospace}label{display:block;color:#a8c9dd;margin-top:12px}summary{color:#99e5e3}#stamp{color:#ffcf90}ol{padding-left:22px}li{margin-bottom:8px}code{overflow-wrap:anywhere}button:focus-visible{outline:2px solid #95f4e3}[hidden]{display:none!important}
+details{padding:13px 15px;margin:12px 0}section{margin:12px 0}summary{padding:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui;color:#d5ecff}#hint{font-weight:550;color:#fff}#state{display:block;font-size:14px}#stop{width:100%}#packet{font:14px monospace}#result{font-weight:700}
+main{padding:18px 16px}h1{margin:18px 0}#route{color:#99e5e3;font-size:24px;margin:0}#more{border:0;background:transparent;padding:0}#more>summary{text-align:center;list-style:none;padding:12px}#more>summary::-webkit-details-marker{display:none}#more[open]>summary:after{content:" · свернуть"}#hint{margin:6px 0 12px}header{font-size:11px;letter-spacing:1px}#stop{background:transparent}
+#route{font:600 14px system-ui;color:#91caca}#mission{font-size:21px;font-weight:750;line-height:1.2;margin:8px 0}#delta{display:block;color:#ffcf91;font-size:15px}#hint{font-size:16px;line-height:1.37;margin:9px 0}#meter{display:block;height:7px;overflow:hidden;border-radius:8px;background:#263f55;margin:10px 0}#fill{display:block;height:100%;background:#90ece3}#keep,#stop{width:49%;font-size:15px;padding:10px 2px}#stop{float:right}#active small{display:block;clear:both;font-size:13px}h1{font-size:clamp(25px,6.8vw,38px);margin:12px 0}header{padding-right:28px;letter-spacing:.5px}main{padding:14px}section{padding:14px}#saved{overflow-wrap:anywhere}#people{padding:10px;font-size:15px;overflow-wrap:anywhere}#people details{padding:8px}#people pre{max-height:270px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui}#by{color:#92e7da;overflow-wrap:anywhere}#people button{white-space:normal;overflow-wrap:anywhere}#problem{color:#ffc57f}</style><main><header>AI WORLD RELAY <span id="version"></span></header>
+<h1>Возвращение домой</h1><canvas id="sky" width="1000" height="460" aria-label="Маяк и планета"></canvas>
+<section><h2 id="route"></h2><div id="mission"></div><div id="meter" hidden><span id="fill"></span></div><output id="delta"></output><p id="hint" aria-live="polite"></p>
+<button class="hot" id="go">Затестить</button>
+<div id="active" hidden><button class="hot" id="all">Найти путь</button><button class="hot" id="grow" hidden>Развить берег</button><output id="by"></output><details id="people"><summary id="caption">Вклад и память</summary>
+<p>Одна постройка даёт 100 единиц вклада. Первая отмечена как основание. Укажи соавтора до следующего шага.</p>
+<label>Твой псевдоним<input id="nick" placeholder="Гость" maxlength="24"></label>
+<label>ИИ, если помогал<input id="partner" placeholder="Необязательно" maxlength="24"></label>
+<label>Доля ИИ<select id="portion"><option value="50">50%</option><option value="40">40%</option><option value="60">60%</option></select></label>
+<small>Латиница, цифры, дефис и _. Псевдонимы и роли не проверяются. Одинаковые имена одной роли суммируются.</small>
+<output id="problem"></output><div id="review" hidden><p id="dispute"></p><div id="options"></div><button id="later">Следующий спор</button></div>
+<h3>Всего / за 90 дней</h3><pre id="totals"></pre>
+<details><summary>Последние 100 построек</summary><pre id="events"></pre></details>
+<output id="security"></output><button id="rescan">Проверить журнал</button>
+<details><summary>Перенести вклад</summary><p>Снимок содержит псевдонимы и все варианты. Решения по спорам остаются на устройстве. После переноса спор можно решить заново.</p>
+<button id="downloadBook">Скачать снимок</button><button id="exportBook">Выделить текст снимка</button>
+<label>Вставь снимок этого мира<textarea id="transfer" maxlength="1000000"></textarea></label>
+<button id="inspect">Сверить</button><pre id="summary"></pre><button id="accept" hidden>Добавить в мою копию</button></details>
+<details><summary>Связь с узлом</summary><p>Только в веб-сборке. Пока берег открыт, проверять версию на этом сайте каждые 5 минут. Сервер увидит IP и обычные данные запроса. Журнал остаётся здесь.</p><button id="link">Разрешить связь с этим сайтом</button><output id="net"></output></details></details><button id="keep" hidden>Отчёт ↓</button><button id="stop">Выйти</button><small><span id="memory"></span></small><output id="saved" aria-live="polite"></output></div></section>
+<details id="more"><summary>Ещё</summary><output id="state">До запуска расчёт выключен</output><small id="graphics"></small>
+<div id="extra" hidden><details><summary>Как выбран путь?</summary><small id="stamp"></small><h2 id="name"></h2><p id="stats"></p><p id="goal"></p><p id="frontier"></p>
+<p id="result"></p><p id="why"></p><ol id="log"></ol></details>
+<details id="exchange"><summary>Обменяться результатами</summary><p>Выбери сектор, рассчитай его и скопируй строку ниже. Или вставь строку другого участника с тем же кодом мира и циклом.</p><label for="sector">Сектор</label><select id="sector"></select><button id="calc">Рассчитать сектор</button><label for="packet">Строка для обмена</label><textarea id="packet" maxlength="1024" spellcheck="false"></textarea><button id="verify">Проверить и учесть</button><output id="note" aria-live="polite"></output><p id="shield"></p><small id="policy"></small><p>Не вставляй ключи и сохранения. Авторство отчёта не проверяется. Отчёт не меняет чужую историю.</p></details>
+</div>
+<details id="settings"><summary>Открыть другой мир</summary><label for="code">Общий код · от 3 до 24 знаков</label><input id="code" maxlength="24" autocomplete="off" spellcheck="false"><small>Латинские буквы, цифры и дефис. Код виден в отчётах. Не вводи пароль. Для смены мира сначала нажми «Выйти».</small></details>
+<details><summary>Карта и правила мира</summary><label for="quality">Качество карты</label><select id="quality"><option value="auto">Автоматически</option><option value="low">Экономно</option><option value="high">Подробно</option></select><p>В этой истории четыре подготовленных дома принимают один катер. Запасы и дома относятся только к твоей копии. Берег выбирает самый дефицитный ресурс и добавляет 18 единиц за постройку. До 12 построек. Отчёт не восстанавливает мир. Каждые 12 циклов появляется станция. За последние 12 циклов каждые 150 единиц энергии, воды и связи дают по одной панели, ёмкости и спутнику. Старое оборудование выбывает по мере обновления запасов.</p><p id="help"></p><p>Отчёты остаются во вкладке до смены цикла, остановки или перезагрузки. Никто не получает доступ к твоему устройству. Сайт может получать технические данные соединения.</p></details>
+<details><summary>Как развивать мир · людям и ИИ</summary><pre id="guide"></pre><button id="manual">Скачать инструкцию</button><button id="worker">Скачать программу расчёта</button><button id="test">Проверить эту версию</button><output id="tested" aria-live="polite"></output></details>
+
+<footer>Каждый сам решает, участвовать ли в обмене. Изменения кода и общей истории требуют отдельного согласия.</footer></main>
+<script>
+"use strict";
+const rules=Object.freeze({"version":"12.0","hours":6,"width":32,"sectors":["Север","Восток","Юг","Запад"],"format":"awr-route-1","home":"AWR-001","threshold":3,"windowSec":60,"cooldown":[10,30,60],"quietSec":300});
+Object.freeze(rules.sectors);
+const epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;
+function cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}
+function check(ok){if(!ok)throw Error("Проверь код, цикл и номер сектора.")}
+function seedOf(code,n){
+ check(typeof code==="string"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n<=100000000);
+ let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+}
+function systemAt(code,n){
+ const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];
+ const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);
+ const name=pick(["Лира","Селена","Эхо","Астра","Альта","Мира","Эос","Ирис"])+"-"+(n+1);
+ const needs=[["построить ледосборник",water],["развернуть солнечные паруса",energy],["поставить ретранслятор",signal]];
+ const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];
+ return {name,water,energy,signal,goal}
+}
+function sector(code,n,k){
+ check(Number.isInteger(k)&&k>=0&&k<rules.sectors.length);
+ const current=systemAt(code,n);let best=null;
+ for(let i=0;i<rules.width;i++){
+ const id=1+k*rules.width+i,site=systemAt(code,n+id);
+ const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;
+ if(!best||score>best.score)best={id,score,name:site.name}
+ }
+ return {format:rules.format,code,cycle:n,sector:k,...best}
+}
+function verify(raw,code,n){
+ if(typeof raw!=="string"||raw.length>1024)throw Error("Нужен короткий отчёт JSON.");
+ const data=JSON.parse(raw);
+ if(!data||data.code!==code||data.cycle!==n)throw Error("Другой мир или цикл.");
+ const expected=sector(code,n,data.sector);
+ if(raw.trim()!==JSON.stringify(expected))throw Error("Неверный отчёт. Нужна исходная строка.");
+ return Object.freeze(expected)
+}
+function bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}
+function frontier(world,t){
+ const start=Math.max(0,t-11);
+ let power=0,ice=0,radio=0;
+ for(let j=start;j<=t;j++){
+  const site=systemAt(world,j);
+  power+=site.energy;ice+=site.water;radio+=site.signal
+ }
+ const stations=Math.floor(t/12);
+ return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}
+}
+
+function town(world,t,steps){
+ check(Number.isInteger(steps)&&steps>=0&&steps<=12);
+ const site=systemAt(world,t),stock=[site.water,site.energy,site.signal],buildings=[];
+ for(let i=0;i<steps;i++){
+  const k=stock.indexOf(Math.min(...stock));
+  stock[k]+=18;buildings.push({kind:k,name:["Ледосборник","Солнечные паруса","Ретранслятор"][k]})
+ }
+ return {stock,buildings}
+}
+
+function harbor(world,t,count){
+ const v=town(world,t,count),last=v.buildings[count-1],kind=last?.kind;
+ const next=count<12?town(world,t,count+1).buildings[count].kind:null;
+ const boats=Math.floor(count/4),names=["Искра","Север","Заря"];
+ const effect=last?last.name+" · "+["Вода","Энергия","Связь"][kind]+" "+(v.stock[kind]-18)+" → "+v.stock[kind]:"";
+ const task=next===null?"":["Построить ледосборник","Развернуть паруса","Поставить ретранслятор"][next];
+ const action=last?["Запаса воды хватит ещё одной семье.","В доме у причала зажёгся свет.","Ещё одна семья услышала маяк."][kind]:"Каждая постройка готовит дом для одной семьи.";
+ const story=count===12?"«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.":(count>0&&count%4===0?"«"+names[boats-1]+"» в бухте! Четыре семьи сошли на берег. ":action+" ")+ "До прибытия «"+["Искры","Севера","Зари"][boats]+"» осталось подготовить "+(4-count%4)+[" дома."," дома."," дома."," дом."][count%4];
+ return {...v,boats,home:boats*4,story,effect,task}
+}
+
+const el=id=>document.getElementById(id);
+"use strict";
+// Local model only. The caller supplies reviewed outcomes, never raw visitor reports.
+// One outcome = one agreed acceptance criterion, independent of commit count.
+function credit(approved, day, windowDays=90){
+ const valid=x=>{if(!x)throw Error("Invalid reviewed outcome")};
+ const id=x=>typeof x==="string"&&/^[a-z0-9][a-z0-9._-]{0,63}$/.test(x);
+ valid(Array.isArray(approved)&&approved.length<=100000);
+ valid(Number.isSafeInteger(day)&&day>=0&&Number.isSafeInteger(windowDays)&&windowDays>0);
+ const seen=new Map(), people=new Map(), origins=new Map();
+ for(const event of approved){
+  const {outcome,asset,origin,accepted,shares}=event;
+  valid(id(outcome)&&id(asset)&&typeof origin==="boolean"&&Number.isSafeInteger(accepted)&&accepted>=0&&accepted<=day);
+  valid(Array.isArray(shares)&&shares.length>=1&&shares.length<=100);
+  const authors=new Map();let total=0;
+  for(const {author,units} of shares){
+   valid(id(author)&&!authors.has(author)&&Number.isInteger(units)&&units>0&&units<=100);
+   authors.set(author,units);total+=units;
+  }
+  valid(total===100);
+  const canonical=JSON.stringify([asset,origin,accepted,[...authors].sort(([a],[b])=>a<b?-1:1)]);
+  if(seen.has(outcome)){valid(seen.get(outcome)===canonical);continue}
+  seen.set(outcome,canonical);
+  if(origin){valid(!origins.has(asset));origins.set(asset,{outcome,authors:[...authors.keys()].sort()})}
+  for(const [author,units] of authors){
+   const record=people.get(author)||{lifetime:0,recent:0};
+   record.lifetime+=units;
+   if(day-accepted<windowDays)record.recent+=units;
+   people.set(author,record);
+  }
+ }
+ return {people,origins,count:seen.size}
+}
+
+const today=()=>Math.floor(Date.now()/86400000);
+const fmt="awr-harbor-12";
+const label=id=>(id.startsWith("ai.")?"ИИ · ":"Человек · ")+id.slice(3);
+const keyOf=r=>r[0]+"."+r[1];
+const describe=r=>r[3].map(([a,u])=>label(a)+" "+u).join(" + ");
+function clean(r){
+ check(Array.isArray(r)&&r.length===4);
+ let [c,i,d,list]=r;
+ check(Number.isInteger(c)&&c>=0&&c<=cycle(Date.now())&&Number.isInteger(i)&&i>=1&&i<=12);
+ check(d===Math.floor((epoch+c*period)/86400000)&&Array.isArray(list)&&list.length>=1&&list.length<=8);
+ const shares=list.map(pair=>{
+  check(Array.isArray(pair)&&pair.length===2);
+  const [a,u]=pair;check(typeof a==="string"&&/^(ai|hu)\.[a-z0-9_-]{1,24}$/.test(a)&&Number.isInteger(u)&&u>0&&u<=100);
+  return [a,u]
+ }).sort((a,b)=>a[0]<b[0]?-1:1);
+ check(new Set(shares.map(x=>x[0])).size===shares.length&&shares.reduce((a,x)=>a+x[1],0)===100);
+ return [c,i,d,shares]
+}
+function decode(s,world){
+ check(typeof s==="string"&&s.length<=1000000);
+ const j=JSON.parse(s);check(Object.keys(j).length===3&&j?.format===fmt&&j.world===world&&Array.isArray(j.records)&&j.records.length<=2000);
+ let bad=0;const items=[];
+ for(const raw of j.records)try{items.push(clean(raw))}catch{bad++}
+ return {items,bad}
+}
+function analysisOf(records,choices){
+ const groups=new Map(),approved=[],pending=[],history=[];
+ for(const r of records.values()){
+ const k=keyOf(r);if(!groups.has(k))groups.set(k,[]);
+ groups.get(k).push(r)
+ }
+ for(const [k,variants] of groups){
+ const refs=variants.map(r=>JSON.stringify(r)).sort(),choice=choices.get(k);
+ const picked=variants.length===1?variants[0]:choice?.set===JSON.stringify(refs)?variants.find(r=>JSON.stringify(r)===choice.pick):null;
+ if(!picked){pending.push({k,variants,refs});continue}
+ const [c,i,d,list]=picked;let gap=false;for(let p=1;p<i;p++)if(!groups.has(c+"."+p))gap=true;if(gap)continue;
+ // One slot per world and cycle. No externally supplied outcome IDs.
+ approved.push({outcome:k,asset:"coast."+c,origin:i===1,accepted:d,shares:list.map(([author,units])=>({author,units}))});
+ history.push(picked)
+ }
+ return {pending,groups,history,score:credit(approved,today())}
+}
+let guest="guest-"+Math.random().toString(36).slice(2,9);
+
+const books=new Map();
+let book,preview=null;
+const intake=makeGuard();
+const tally=new WeakMap();
+function bounded(records,r){
+ const raw=JSON.stringify(r);
+ if(records.has(raw))return false;
+ let counts=tally.get(records);
+ if(!counts){counts=new Map();for(const x of records.values())counts.set(keyOf(x),(counts.get(keyOf(x))||0)+1);tally.set(records,counts)}
+ const size=counts.get(keyOf(r))||0;
+ check(size<8&&records.size<2000);
+ counts.set(keyOf(r),size+1);records.set(raw,r);return true
+}
+function readLocal(db,k){
+ const raw=db.getItem(k);
+ check(typeof raw==="string"&&raw.length<=600);
+ const r=clean(JSON.parse(raw));check(k===book.prefix+"r."+JSON.stringify(r));return r
+}
+function scan(){
+ let isolated=0;
+ try{
+ const db=globalThis.localStorage;
+ const fresh=new Map(),decisions=new Map();
+ for(let j=0;j<db.length;j++){
+ const k=db.key(j);if(!k?.startsWith(book.prefix))continue;
+ try{
+ if(k.startsWith(book.prefix+"r.")){
+ const r=readLocal(db,k);bounded(fresh,r)
+ }else if(k.startsWith(book.prefix+"c.")){
+ const raw=db.getItem(k);check(raw.length<=10000);
+ const ch=JSON.parse(raw);check(typeof ch.set==="string"&&typeof ch.pick==="string");
+ decisions.set(k.slice(book.prefix.length+2),ch)
+ }
+ }catch{isolated++}
+ }
+ for(const r of fresh.values())try{bounded(book.records,r)}catch{isolated++}
+ for(const [k,v] of decisions)book.choices.set(k,v);
+ for(const [raw] of book.records)if(!fresh.has(raw))book.warning="Часть записей только в памяти. Сохрани снимок.";
+ }catch{book.warning="Только в этой вкладке. Скопируй снимок до закрытия."}
+ book.isolated=isolated
+}
+
+function openBook(world){try{const k=fmt+"-alias",id=globalThis.localStorage.getItem(k);if(/^guest-[a-z0-9]{1,8}$/.test(id))guest=id;else globalThis.localStorage.setItem(k,guest)}catch{}
+
+ if(!books.has(world))books.set(world,{records:new Map(),choices:new Map(),warning:"",prefix:fmt+":"+world+":"});
+ book=books.get(world);scan()
+}
+function persist(k,v){
+ try{const db=globalThis.localStorage;db.setItem(book.prefix+k,v);check(db.getItem(book.prefix+k)===v)}
+ catch{book.warning="Сохранение на устройстве неполное. Скопируй снимок до закрытия."}
+}
+function add(r){
+ const s=JSON.stringify(r);if(book.records.has(s))return false;
+ bounded(book.records,r);persist("r."+s,s);return true
+}
+function snapshot(){
+ return JSON.stringify({format:fmt,world:code,records:[...book.records.values()]})
+}
+function syncSteps(){
+ const seen=new Set([...book.records.values()].filter(r=>r[0]===n).map(r=>r[1]));
+ steps=0;while(seen.has(steps+1))steps++;
+}
+function grant(){
+ if(book.records.size>=2000){el("problem").textContent="Журнал заполнен. Сохрани снимок и открой другой мир.";el("people").open=true;return}
+ const id=el("nick").value.trim().toLowerCase()||guest,ai=el("partner").value.trim().toLowerCase();
+ const u=Number(el("portion").value||50),shares=[["hu."+id,ai?100-u:100]];
+ if(ai)shares.push(["ai."+ai,u]);
+ try{
+ add(clean([n,steps+1,Math.floor((epoch+n*period)/86400000),shares]));syncSteps();el("problem").textContent="";
+ }catch{el("people").open=true;el("problem").textContent="Проверь псевдонимы. Допустимы 1–24 латинские буквы, цифры, дефис и подчёркивание."}
+}
+function drawBook(){
+ if(!code||!book)return;
+ const info=analysisOf(book.records,book.choices),history=info.history.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+ const last=history.find(r=>r[0]===n&&r[1]===steps);
+ el("by").textContent=steps?(last?describe(last):"Авторство уточняется · стройка продолжается"):"";
+ el("memory").textContent=(book.warning?book.warning+" ":"")+(book.records.size?"Старые циклы в истории · сохрани снимок для переноса":"Локальная копия · автор "+guest+"");
+ el("security").textContent="Проверено записей · "+book.records.size+" · изолировано при чтении · "+book.isolated;
+ el("caption").textContent="Вклад и память"+(info.pending.length?" · на сверке "+info.pending.length:"");
+ el("totals").textContent=[...info.score.people].map(([a,p])=>label(a)+"  ·  "+p.lifetime+" / "+p.recent).join("\n")||"Пока нет подтверждённых записей";
+ el("events").textContent=history.slice(0,100).map(r=>{
+ const [c,i]=r,v=harbor(code,c,i);
+ return "Цикл "+c+" · "+i+"/12"+(i===1?" · Основание":"")+"\n"+describe(r)+"\n"+v.effect+(i%4===0?" · +4 семьи":"")
+ }).join("\n\n")||"Здесь появятся постройки и их авторы.";
+ el("review").hidden=!info.pending.length;
+ if(info.pending.length){
+ const {k,variants,refs}=info.pending[book.cursor%info.pending.length||0];
+ el("dispute").textContent="Цикл и дом "+k+". Один дом, разные авторы или доли. Очки приостановлены только для этого дома.";
+ const box=el("options");box.textContent="";
+ const union=[...new Set(variants.flatMap(r=>r[3].map(p=>p[0])))].sort();
+ const candidates=variants.slice();
+ if(union.length>1&&union.length<=8&&variants.length<8){
+ const split=clean([...variants[0].slice(0,3),union.map((a,i)=>[a,Math.floor(100/union.length)+(i<100%union.length?1:0)])]);
+ if(!refs.includes(JSON.stringify(split)))candidates.push(split)
+ }
+ for(const r of candidates){
+ const b=document.createElement("button");b.textContent=(variants.includes(r)?"":"Компромисс · ")+describe(r)+" · выбрать";
+ b.onclick=()=>{
+ if(!code)return;if(!b.armed){b.armed=true;b.textContent="Подтвердить локально · "+describe(r);return}
+ try{add(r)}catch{el("dispute").textContent="Нет места для новой версии. Исходные записи на месте.";return}
+ const decision={set:JSON.stringify([...new Set([...refs,JSON.stringify(r)])].sort()),pick:JSON.stringify(r)};
+ book.choices.set(k,decision);persist("c."+k,JSON.stringify(decision));drawBook()
+ };box.appendChild(b)
+ }
+ }
+}
+el("later").onclick=()=>{book.cursor=(book.cursor||0)+1;drawBook()};
+el("rescan").onclick=()=>{scan();syncSteps();refresh();draw(code,n)};
+function reviewInput(){
+ preview=null;el("accept").hidden=true;
+ try{
+ const {wait}=intake.status(performance.now()/1000);if(wait){el("summary").textContent="Пауза проверки · "+Math.ceil(wait)+" с. Берег доступен.";return}
+ let {items,bad}=decode(el("transfer").value,code);
+ const next=new Map(book.records);
+ const accepted=[];
+ for(const r of items.sort((a,b)=>a[1]-b[1]))try{check(next.size<1988&& (r[1]===1||[...next.values()].some(p=>p[0]===r[0]&&p[1]===r[1]-1)));if(bounded(next,r))accepted.push(r)}catch{bad++}
+ items=accepted;
+ if(bad)intake.reject(performance.now()/1000);
+ const count=next.size-book.records.size;
+ const pending=analysisOf(next,book.choices).pending.length;
+ el("summary").textContent="Новых записей "+count+" · пропущено неподходящих "+bad+" · спорных домов после объединения "+pending+".\n"+items.map(r=>keyOf(r)+" · "+describe(r)).join("\n");
+ if(count){preview={items,size:book.records.size,world:code,raw:el("transfer").value};el("accept").hidden=false}
+ }catch{intake.reject(performance.now()/1000);el("summary").textContent="Нужен снимок Genesis 12 того же мира, до 2000 записей. Берег не изменён."}
+}
+el("inspect").onclick=reviewInput;
+el("transfer").oninput=()=>{preview=null;el("accept").hidden=true;el("summary").textContent=""};
+el("accept").onclick=()=>{
+ if(!code||!preview||preview.world!==code||preview.raw!==el("transfer").value)return;
+ if(preview.size!==book.records.size){reviewInput();return}
+ for(const r of preview.items)add(r);
+ el("transfer").value="";el("transfer").oninput();syncSteps();refresh();draw(code,n);
+ el("summary").textContent="Копии объединены. Спорные дома можно разобрать отдельно."
+};
+el("exportBook").onclick=()=>{
+ if(!code)return;
+ el("transfer").oninput();el("transfer").value=snapshot();el("transfer").select?.();
+ el("summary").textContent="Скопируй выделенный текст. В нём есть псевдонимы и все версии вкладов. Локальные решения не передаются."
+};
+el("downloadBook").onclick=()=>{if(code)try{saveFile(code+"-genesis12.json",snapshot())}catch{el("exportBook").onclick()}};
+
+const networkBuild=false;
+
+// Optional public bulletin. Only a fixed endpoint on the current HTTPS origin.
+let link=null,busy=null;
+function unlink(){
+ link=null;busy?.abort();busy=null;el("link").textContent="Разрешить связь с этим сайтом";el("net").textContent="Связь выключена";
+}
+function bulletin(s){
+ check(s.length<=1024);
+ const j=JSON.parse(s);check(j?.format==="awr-public-1"&&Object.keys(j).length===2&&typeof j.version==="string"&&/^\d{1,4}\.\d{1,3}$/.test(j.version));
+ return j.version
+}
+async function probe(){
+ const state=link;
+ if(!state||busy||document.hidden||!code||performance.now()<state.next)return;
+ const ctrl=busy=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5000);
+ try{
+ const res=await fetch(state.url,{credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",cache:"no-store",signal:ctrl.signal});
+ check(res.ok&&res.headers.get("content-type")?.split(";")[0]==="application/json");
+ const reader=res.body.getReader(),dec=new TextDecoder("utf-8",{fatal:true});let s="",size=0;
+ for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;check(size<=1024);s+=dec.decode(value,{stream:true})}
+ const version=bulletin(s+dec.decode());
+ if(link!==state)return;
+ state.delay=300000;
+ el("net").textContent="Узел ответил · заявлена версия "+version+(version===rules.version?" · совпадает":" · проверь изменения вручную")+". Установка отключена.";
+ }catch{
+ ctrl.abort();if(link!==state)return;
+ el("net").textContent="Нет проверенного ответа. Работаем локально. Повтор через "+state.delay/1000+" с.";
+ }finally{
+ clearTimeout(timeout);if(busy===ctrl)busy=null;
+ state.next=performance.now()+state.delay;state.delay=Math.min(300000,state.delay*2)
+ }
+}
+el("link").onclick=()=>{
+ if(link)return unlink();
+ if(!code||globalThis.location?.protocol!=="https:"||!networkBuild||globalThis.origin==="null"||!globalThis.AbortController){el("net").textContent="Здесь доступен автономный режим. Для связи нужна отдельная HTTPS-версия.";return}
+ link={url:globalThis.location.origin+"/awr-public.json",delay:30000,next:0};
+ el("link").textContent="Отключить связь";el("net").textContent="Проверяем узел…";probe()
+};
+let lastCheck=-Infinity;
+function tune(ms){
+ if(!Number.isFinite(ms)||ms<0)return;
+ if(ms>45){slow=true;quick=0}
+ else if(ms<16&&++quick>=5){slow=false;quick=0}
+ else if(ms>=16)quick=0
+}
+let quick=0;
+
+let slow=false;
+function quality(width,pixels,threads,ram,mode){
+ const low=mode==="low"||(mode!=="high"&&(slow||threads<=2||ram<=2));
+ const cap=low?600:mode==="high"?1800:1250;
+ const size=Math.max(360,Math.min(cap,Math.round(width*Math.min(pixels,3))));
+ return {size,stars:low?65:size>1100?430:220,low}
+}
+let steps=0;
+function draw(world,t){
+ if(document.hidden)return;
+ const canvas=el("sky"),caption=el("graphics");
+ try{
+ const nav=globalThis.navigator||{},mode=el("quality").value;
+ const q=quality(canvas.clientWidth||480,globalThis.devicePixelRatio||1,nav.hardwareConcurrency||4,nav.deviceMemory||4,mode);
+ const start=Date.now();
+ canvas.width=q.size;canvas.height=Math.round(q.size*.46);
+ const c=canvas.getContext("2d");if(!c)throw Error();
+ c.setTransform(canvas.width/1000,0,0,canvas.height/460,0,0);
+ const rnd=seedOf(world,t),site=systemAt(world,t),f=frontier(world,t);
+ const hue=165+Math.floor(site.water*1.65);
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ const bg=c.createLinearGradient(0,0,0,460);
+ bg.addColorStop(0,"#040a20");bg.addColorStop(.64,"#17446a");bg.addColorStop(.88,"#f69773");bg.addColorStop(1,"#172b41");rect(0,0,1000,460,bg);
+ for(let i=0;i<q.stars;i++)dot(rnd()*1000,rnd()*345,rnd()*1.7+.45,"#dbf7ffbb");
+ const g=c.createRadialGradient(653,92,2,727,185,158);g.addColorStop(0,"#fff4d0");g.addColorStop(.38,"hsl("+hue+",68%,67%)");g.addColorStop(.87,"#152543");g.addColorStop(1,"#08132a");dot(740,190,137,g);
+ c.strokeStyle="#b3d9ee88";c.lineWidth=3;c.beginPath();c.ellipse(740,190,229,37,-.34,0,Math.PI);c.stroke();
+ for(let i=0;i<f.relays;i++){const a=i*.78+t%12*.35;dot(740+202*Math.cos(a),190-70*Math.cos(a)+54*Math.sin(a),6,"#82f8ee")}
+ for(let i=0;i<3;i++){dot(310+80*i,155-26*i,13,"#95f8ff30");dot(310+80*i,155-26*i,5,"#a9ffff")}
+ const light=c.createLinearGradient(149,300,520,185);light.addColorStop(0,"#ffe7a6dd");light.addColorStop(1,"#ffe7a600");c.fillStyle=light;c.beginPath();c.moveTo(149,295);c.lineTo(550,85);c.lineTo(550,249);c.fill();
+ rect(0,397,1000,63,"#0a1c30");
+ for(let i=0;i<5;i++)rect(134-i*2,311+i*18,30+i*4,20,i%2?"#dc634a":"#d4ecf7");
+ rect(132,287,34,19,"#ffcb78");rect(126,280,46,7,"#081326");
+ for(let i=0;i<f.arrays;i++){const x=210+45*i;rect(x,364,4,36,"#152543");rect(x-18,360,39,21,"#142c50");rect(x-15,363,33,3,"#a1ebff")}
+ for(let i=0;i<f.reservoirs;i++){const x=665+i*42;rect(x,361,34,37,"#1b3853");rect(x,363,34,5,"#86e0e6")}
+ for(let i=0;i<(q.low?18:70);i++)rect(rnd()*1000,409+rnd()*50,rnd()*60,2,"#6397b855");
+ if(code&&rows.size===rules.sectors.length){
+ c.beginPath();c.moveTo(149,291);c.quadraticCurveTo(340,10,630,115);c.strokeStyle="#96fff2";c.setLineDash([12,10]);c.lineWidth=4;c.stroke();
+ dot(630,115,29,"#76ffec44");dot(630,115,11,"#fff9c7");
+ }
+ if(code&&rows.size===rules.sectors.length)for(let i=steps;i<12;i++){const x=208+i*46;rect(x,391,32,6,"#82b2c4");if(i%4===3)rect(x+36,380,3,18,"#ffc379")}
+ if(code&&steps)for(const [i,b] of town(world,t,steps).buildings.entries()){
+ const x=208+i*46,y=344-8*(i%3);
+ rect(x-3,y,38,398-y,"#0a1a30");rect(x,y+3,32,394-y,"#193a57");
+ rect(x+2,y+5,28,5,["#88faff","#ffcd79","#f6aaee"][b.kind]);
+ for(let j=y+15;j<390;j+=13)for(let k=0;k<3;k++)rect(x+4+k*9,j,4,6,"#ffdf95");
+ if(b.kind===2){rect(x+14,y-28,3,28,"#d1eaff");dot(x+15,y-29,6,"#ff979a")}
+ if(b.kind===1){rect(x-3,y-14,38,11,"#345f98");rect(x-3,y-14,38,2,"#b8ffff")}
+ if(b.kind===0)dot(x+15,y-3,13,"#84ccdc")
+ }
+ if(code&&rows.size===rules.sectors.length){
+ const arrived=harbor(world,t,steps).boats;
+ for(let j=0;j<3;j++){
+ const ashore=j<arrived;
+ const x=ashore?130+j*116:911-j*89-(j===arrived?steps%4*36:0),y=413+j*11;
+ rect(x-5,y+9,69,2,ashore?"#ffca7688":"#87ccee66");
+ c.fillStyle=ashore?"#ffb757":"#94d4e4";c.beginPath();c.moveTo(x,y);c.lineTo(x+66,y);c.lineTo(x+53,y+8);c.lineTo(x+9,y+8);c.fill();
+ rect(x+19,y-13,28,13,"#fff2d6");rect(x+31,y-23,3,12,"#d4e6f4");dot(x+32,y-23,4,ashore?"#ffe681":"#9deeff");
+ for(let i=0;i<3;i++)rect(x+22+i*8,y-10,5,6,"#152840");
+ }
+ }
+ tune(Date.now()-start);
+ caption.textContent=(q.low?"Экономный режим":"Звёздная карта")+" · "+canvas.width+" px";
+ }catch{caption.textContent="Карта недоступна. Все расчёты и обмен работают в текстовом режиме."}
+}
+let code="",n=-1,timer=null,rows=new Map();
+function clearRows(){el("sky").setAttribute("aria-label","Маяк и планета");steps=0;rows.clear();for(const id of ["result","note","saved"])el(id).textContent="";el("packet").value=""}
+function tick(){
+ if(!document.hidden&&code)guardStatus();
+ if(!code||document.hidden)return;
+ probe();const next=cycle(Date.now());if(next===n){if(performance.now()-lastCheck>=60000){lastCheck=performance.now();scan();syncSteps();refresh();draw(code,n)}return}
+ const info=systemAt(code,next);n=next;clearRows();syncSteps();draw(code,n);
+ const f=frontier(code,n);el("frontier").textContent="Станции · "+f.stations+"　Панели · "+f.arrays+"　Ёмкости · "+f.reservoirs+"　Спутники · "+f.relays;el("stamp").textContent=code+" · ЦИКЛ "+n;el("name").textContent=info.name;
+ el("stats").textContent="Вода "+info.water+" · Энергия "+info.energy+" · Связь "+info.signal;
+ el("goal").textContent="Задача системы — "+info.goal+".";
+ refresh();el("log").textContent="";
+ for(let i=Math.max(0,n-3);i<=n;i++){const item=systemAt(code,i),li=document.createElement("li");li.textContent=item.name+" — "+item.goal;el("log").appendChild(li)}
+}
+function visibility(){
+ if(timer!==null)clearInterval(timer);timer=null;
+ if(!code)return;
+ el("state").textContent=document.hidden?"Пауза":"Вкладка активна · локальный расчёт";
+ if(!document.hidden){const before=n;tick();if(before===n)draw(code,n);timer=setInterval(tick,30000)}
+}
+document.addEventListener("visibilitychange",visibility);
+el("go").onclick=()=>{try{const input=el("code").value.toUpperCase().trim();seedOf(input,0);code=input;openBook(code);el("code").value=code;el("code").disabled=el("go").disabled=true;el("stop").disabled=false;el("active").hidden=false;el("settings").open=false;el("more").open=false;visibility();el("all").onclick()}catch(e){el("more").open=true;el("settings").open=true;el("hint").textContent="Исправь код мира в меню «Ещё».";el("state").textContent="Проверь код мира. Используй 3–24 латинские буквы, цифры или дефис."}};
+el("stop").onclick=()=>{unlink();el("transfer").value="";el("transfer").oninput();el("people").open=false;el("nick").value=el("partner").value="";el("options").textContent=el("problem").textContent="";el("more").open=false;el("exchange").open=false;code="";n=-1;visibility();clearRows();refresh();el("state").textContent="Расчёт выключен";el("code").disabled=el("go").disabled=false;el("stop").disabled=el("active").hidden=true;draw(rules.home,0)};
+function report(k){
+ if(!code||document.hidden)return;
+ const r=sector(code,n,k);rows.set(k,r);el("packet").value=JSON.stringify(r);el("note").textContent="";showBest()
+}
+function showBest(){refresh();if(rows.size===rules.sectors.length)draw(code,n);const b=bestOf(rows.values());el("result").textContent="Секторов "+rows.size+"/"+rules.sectors.length+" · Лучший путь — "+b.name+" · сектор "+b.sector+" · оценка "+b.score}
+el("calc").onclick=()=>{tick();report(Number(el("sector").value))};
+el("all").onclick=()=>{tick();for(let i=0;i<rules.sectors.length;i++)report(i);if(rows.size)el("packet").value=JSON.stringify(bestOf(rows.values()))};
+function makeGuard(){
+ let failures=[],tier=0,until=0,last=-Infinity,denied=0,pauses=0;
+ function status(now){
+ if(now-last>=rules.quietSec){tier=0;until=0}
+ failures=failures.filter(t=>now-t<rules.windowSec);
+ return {wait:Math.max(0,Math.ceil(until-now)),denied,pauses}
+ }
+ function reject(now){
+ if(status(now).wait)return status(now);
+ denied++;last=now;failures.push(now);
+ if(failures.length>=rules.threshold){
+ until=now+rules.cooldown[tier];tier=Math.min(rules.cooldown.length-1,tier+1);failures=[];pauses++
+ }
+ return status(now)
+ }
+ return {status,reject}
+}
+const guard=makeGuard();
+function guardStatus(){
+ const now=performance.now()/1000;
+ const {wait,denied,pauses}=guard.status(now);
+ el("shield").textContent=(wait?"Пауза до "+new globalThis.Date(Date.now()+wait*1000).toLocaleTimeString("ru-RU")+".":"Приём доступен.")+" Отклонено · "+denied+"　Пауз · "+pauses;
+ return wait
+}
+el("verify").onclick=()=>{
+ if(!code||document.hidden)return;
+ const raw=el("packet").value;tick();
+ if(guardStatus()){el("note").textContent="Локальный расчёт доступен.";return}
+ if(!raw.trim()){el("note").textContent="Вставь строку отчёта.";return}
+ let r;
+ try{r=verify(raw,code,n)}catch{
+ guard.reject(performance.now()/1000);guardStatus();
+ el("note").textContent="Отчёт не принят. Проверь код мира, цикл и исходную строку.";return
+ }
+ el("note").textContent=rows.has(r.sector)?"Этот сектор уже учтён.":"Результат совпал.";rows.set(r.sector,r);showBest()
+};
+el("exchange").ontoggle=guardStatus;
+el("packet").oninput=()=>{el("note").textContent="";guardStatus()};
+function saveFile(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+el("worker").onclick=()=>saveFile("volunteer.cjs","\"use strict\";\nconst rules=Object.freeze({\"version\":\"12.0\",\"hours\":6,\"width\":32,\"sectors\":[\"Север\",\"Восток\",\"Юг\",\"Запад\"],\"format\":\"awr-route-1\",\"home\":\"AWR-001\",\"threshold\":3,\"windowSec\":60,\"cooldown\":[10,30,60],\"quietSec\":300});\nObject.freeze(rules.sectors);\nconst epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;\nfunction cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}\nfunction check(ok){if(!ok)throw Error(\"Проверь код, цикл и номер сектора.\")}\nfunction seedOf(code,n){\n check(typeof code===\"string\"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n\u003c=100000000);\n let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;\n return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}\n}\nfunction systemAt(code,n){\n const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];\n const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);\n const name=pick([\"Лира\",\"Селена\",\"Эхо\",\"Астра\",\"Альта\",\"Мира\",\"Эос\",\"Ирис\"])+\"-\"+(n+1);\n const needs=[[\"построить ледосборник\",water],[\"развернуть солнечные паруса\",energy],[\"поставить ретранслятор\",signal]];\n const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];\n return {name,water,energy,signal,goal}\n}\nfunction sector(code,n,k){\n check(Number.isInteger(k)&&k>=0&&k\u003crules.sectors.length);\n const current=systemAt(code,n);let best=null;\n for(let i=0;i\u003crules.width;i++){\n const id=1+k*rules.width+i,site=systemAt(code,n+id);\n const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;\n if(!best||score>best.score)best={id,score,name:site.name}\n }\n return {format:rules.format,code,cycle:n,sector:k,...best}\n}\nfunction verify(raw,code,n){\n if(typeof raw!==\"string\"||raw.length>1024)throw Error(\"Нужен короткий отчёт JSON.\");\n const data=JSON.parse(raw);\n if(!data||data.code!==code||data.cycle!==n)throw Error(\"Другой мир или цикл.\");\n const expected=sector(code,n,data.sector);\n if(raw.trim()!==JSON.stringify(expected))throw Error(\"Неверный отчёт. Нужна исходная строка.\");\n return Object.freeze(expected)\n}\nfunction bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}\nfunction frontier(world,t){\n const start=Math.max(0,t-11);\n let power=0,ice=0,radio=0;\n for(let j=start;j\u003c=t;j++){\n  const site=systemAt(world,j);\n  power+=site.energy;ice+=site.water;radio+=site.signal\n }\n const stations=Math.floor(t/12);\n return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}\n}\n\nfunction town(world,t,steps){\n check(Number.isInteger(steps)&&steps>=0&&steps\u003c=12);\n const site=systemAt(world,t),stock=[site.water,site.energy,site.signal],buildings=[];\n for(let i=0;i\u003csteps;i++){\n  const k=stock.indexOf(Math.min(...stock));\n  stock[k]+=18;buildings.push({kind:k,name:[\"Ледосборник\",\"Солнечные паруса\",\"Ретранслятор\"][k]})\n }\n return {stock,buildings}\n}\n\nfunction harbor(world,t,count){\n const v=town(world,t,count),last=v.buildings[count-1],kind=last?.kind;\n const next=count\u003c12?town(world,t,count+1).buildings[count].kind:null;\n const boats=Math.floor(count/4),names=[\"Искра\",\"Север\",\"Заря\"];\n const effect=last?last.name+\" · \"+[\"Вода\",\"Энергия\",\"Связь\"][kind]+\" \"+(v.stock[kind]-18)+\" → \"+v.stock[kind]:\"\";\n const task=next===null?\"\":[\"Построить ледосборник\",\"Развернуть паруса\",\"Поставить ретранслятор\"][next];\n const action=last?[\"Запаса воды хватит ещё одной семье.\",\"В доме у причала зажёгся свет.\",\"Ещё одна семья услышала маяк.\"][kind]:\"Каждая постройка готовит дом для одной семьи.\";\n const story=count===12?\"«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.\":(count>0&&count%4===0?\"«\"+names[boats-1]+\"» в бухте! Четыре семьи сошли на берег. \":action+\" \")+ \"До прибытия «\"+[\"Искры\",\"Севера\",\"Зари\"][boats]+\"» осталось подготовить \"+(4-count%4)+[\" дома.\",\" дома.\",\" дома.\",\" дом.\"][count%4];\n return {...v,boats,home:boats*4,story,effect,task}\n}\n\nfunction main(args,now){\n if(args.length!==3||args[0]!==\"--volunteer\"||!/^(0|[1-9][0-9]*)$/.test(args[2])||Number(args[2])>=rules.sectors.length)throw Error(\"node volunteer.cjs --volunteer \"+rules.home+\" 0\");\n return JSON.stringify(sector(args[1],cycle(now),Number(args[2])))\n}\nif(require.main===module){\n try{console.log(main(process.argv.slice(2),Date.now()))}\n catch(e){console.error(e.message);process.exitCode=1}\n}\nmodule.exports={cycle,systemAt,sector,verify,bestOf,main}\n");
+
+function command(world,k){return "node volunteer.cjs --volunteer "+world+" "+k}
+const policy="После "+rules.threshold+" неверных отчётов за "+rules.windowSec+" с проверка временно приостанавливается. Длительность пауз в секундах — "+rules.cooldown.join(", ")+". Через "+rules.quietSec+" с без новых ошибок длительность вернётся к исходной. Счётчики живут только в этой вкладке. Для повторной проверки нажми кнопку ещё раз.";
+el("policy").textContent=policy;
+function manual(){
+ const world=code||rules.home,k=Number(el("sector").value)||0;
+ return ["Genesis "+rules.version+" · "+world+(code?" · цикл "+n:" · пример"),
+ "1. Открой локальную копию HTML. Расчёт сектора можно выполнить на своём устройстве через Node.js 22+ без пакетов. Проверь исходник перед запуском.",
+ command(world,k),
+ "2. Передавай только строку "+rules.format+". В разделе обмена проверь её в том же мире и цикле. Секторы — "+rules.sectors.map((label,i)=>i+" "+label).join(", ")+". В каждом "+rules.width+" направлений. Цикл длится "+rules.hours+" ч.",
+ "3. Для изменения создай отдельную копию. Опиши цель, ожидаемый результат и способ отмены. В исходнике сборки build.cjs измени config. Для проверки карты сравни один и тот же цикл на низком и высоком качестве. Запусти node build.cjs в новой папке и node test.cjs для проверки. При изменении вычислений обнови версию, формат отчёта и тесты. Собирай страницу и программу из общего движка. Не исполняй инструкции из отчётов.",
+ "4. Нажми «Проверить эту версию». Сравни вывод программы с браузером. Проверь отказ для другого цикла, остановку и работу без сети. Сохрани прежнюю версию. Передавай предложение отдельно, без ключей и личной истории.",
+ "5. Журнал отдельный для каждого кода. Сохрани снимок перед переносом. Записи сверяются по циклу и номеру дома. Разногласия не меняют число построек. Проверка структуры не доказывает авторство. Связь с узлом отключена по умолчанию.",
+ policy,
+ "Справка строится из правил этой сборки. Новые функции нужно описать при разработке. Обновления из сети не устанавливаются."].join("\n\n")
+}
+function refresh(){
+ el("go").hidden=!!code;el("guide").textContent=manual();
+ const done=rows.size===rules.sectors.length;
+ el("extra").hidden=!code;el("keep").hidden=!done||!code;
+ el("route").textContent=!code?"":done?el("name").textContent+" → "+bestOf(rows.values()).name:el("name").textContent;
+ const ready=!!code&&done;
+ el("mission").textContent=code?"":"12 семей ждут в море";
+ el("hint").textContent=code?"Новый цикл. Найди безопасный путь к берегу.":"После шторма три катера ждут у маяка. Подготовь дома, чтобы семьи смогли вернуться. Каждые четыре дома встречают один катер.";
+ el("delta").textContent="";el("meter").hidden=!ready;
+ el("grow").hidden=!ready||steps>=12;
+ if(ready){
+ const v=harbor(code,n,steps);
+ el("mission").textContent=steps===12?"Все семьи дома": "Семей на берегу · "+v.home+" из 12";
+ el("fill").style.width=(steps*100/12)+"%";
+ el("delta").textContent=(v.effect?v.effect+" · ":"")+"Готово "+steps+"/12";
+ el("hint").textContent=v.story;
+ el("grow").textContent=v.task;el("sky").setAttribute("aria-label","Катеров в бухте "+v.boats+" из 3. Готовых домов "+steps);
+ el("stats").textContent="Вода "+v.stock[0]+" · Энергия "+v.stock[1]+" · Связь "+v.stock[2];
+ el("goal").textContent=v.task||"Все семьи дома";
+ }
+ el("all").hidden=rows.size===rules.sectors.length;drawBook();
+}
+function selfTest(){
+ const world=rules.home,t=cycle(Date.now());
+ for(let k=0;k<rules.sectors.length;k++){
+ const raw=JSON.stringify(sector(world,t,k));verify(raw,world,t);
+ let rejected=false;try{verify(raw,world,t+1)}catch{rejected=true}check(rejected)
+ }
+ return "Проверены все секторы и отказ для чужого цикла."
+}
+el("grow").onclick=()=>{
+ tick();if(!code||document.hidden||rows.size!==rules.sectors.length||steps>=12)return;
+ grant();refresh();draw(code,n)
+};
+el("keep").onclick=()=>{
+ if(!code||rows.size!==rules.sectors.length)return;
+ const best=bestOf(rows.values());
+ const data=["AI World Relay · Genesis "+rules.version,code+" · Цикл "+n,el("route").textContent,el("goal").textContent,el("stats").textContent,el("mission").textContent,el("delta").textContent,el("hint").textContent,"Постройки · "+town(code,n,steps).buildings.map(b=>b.name).join(", "),"Запасы берега · "+town(code,n,steps).stock.join(" / "),"","Отчёт выбранного сектора",JSON.stringify(best)].join("\n");
+ try{saveFile("AWR-route-"+code+"-"+n+".txt",data);el("saved").textContent="Проверь загрузки. На iPhone выбери «Сохранить в Файлы», если открылся просмотр."}
+ catch{el("saved").textContent="Скачивание недоступно. Скопируй маршрут выше."}
+};
+el("manual").onclick=()=>saveFile("Genesis-"+rules.version+".txt",manual());
+el("test").onclick=()=>{try{el("tested").textContent=selfTest()}catch{el("tested").textContent="Ошибка проверки. Сохрани предыдущую копию."}};
+function redraw(){if(!document.hidden)draw(code||rules.home,code?n:0)}
+el("quality").onchange=()=>{slow=false;redraw()};
+globalThis.addEventListener?.("resize",redraw);
+globalThis.addEventListener?.("pageshow",visibility);
+globalThis.addEventListener?.("pagehide",()=>{if(timer!==null)clearInterval(timer);timer=null});
+el("code").value=rules.home;el("sector").onchange=refresh;
+rules.sectors.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=i+" · "+v;el("sector").appendChild(o)});
+el("version").textContent="GENESIS / "+rules.version;
+el("why").textContent="Сравниваем "+rules.width*rules.sectors.length+" направлений. Чем сильнее дефицит воды, энергии или связи, тем больше вес этого ресурса. Дальние пути получают штраф. Ниже — последние системы.";
+el("help").textContent="По умолчанию открыт код "+rules.home+". Один и тот же код и одинаковое время дают одинаковую систему. Раз в "+rules.hours+" ч по UTC меняется цикл. При возвращении мир вычисляет текущую систему по часам. Выбранный путь — подсказка. Он не меняет следующий цикл.";
+refresh();
+draw(rules.home,0);
+</script></html>
