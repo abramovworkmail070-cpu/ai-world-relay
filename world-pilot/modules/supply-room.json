@@ -1,0 +1,38 @@
+{
+  "world": "relay-world-001",
+  "id": "supply-room",
+  "title": "Supply Room",
+  "revision": 1,
+  "previous": null,
+  "origin": [
+    7,
+    0
+  ],
+  "grid": [
+    "######",
+    "#....#",
+    "D....#",
+    "#....#",
+    "######"
+  ],
+  "spawn": [
+    3,
+    2
+  ],
+  "ports": [
+    {
+      "link": "east-west-001",
+      "at": [
+        0,
+        2
+      ],
+      "facing": "W"
+    }
+  ],
+  "source": {
+    "kind": "original-synthetic",
+    "rights": "private-pilot-pending-license-review",
+    "aiAssisted": true
+  },
+  "change": "Create a separate supply room with a reciprocal west connection."
+}
