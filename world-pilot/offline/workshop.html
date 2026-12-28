@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Мастерская · AI World Relay</title>
+<style>body{background:#091625;color:#e3f3ff;font:17px/1.5 system-ui;margin:5vh auto;padding:0 6%;max-width:680px}small,b{color:#73e5ce}input,textarea,select,button,pre{font:inherit;background:#152b40;border:1px solid #406078;color:inherit;padding:10px;border-radius:10px;box-sizing:border-box;width:100%;margin:4px 0 16px}button{background:#8eead8;color:#091625;font-weight:bold;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}button+button{background:transparent;color:#fff}</style>
+<small>AI WORLD RELAY　 /　 ЛОКАЛЬНАЯ ПРОБА</small>
+<h1>Мастерская</h1>
+<p>Примерь идею к макету. Игра и сохранения останутся как были. Вноси только разрешённые к передаче описания. Если права неизвестны, оставь ссылку и свою краткую заметку.</p>
+<label>Место<select id="place"><option>Убежище</option><option>Склад</option><option>Ледяной мост</option></select></label>
+<label>Новый объект или идея<input id="item" maxlength="80" placeholder="Например, сигнальный фонарь"></label>
+<label>Что изменится для игрока<textarea id="effect" maxlength="500" placeholder="В тумане станет видно край моста"></textarea></label>
+<label>Исходный автор<input id="author" maxlength="100"></label>
+<label>Источник и версия<input id="source" maxlength="300"></label>
+<label>Кто предложил адаптацию<input id="by" maxlength="100"></label>
+<label>Лицензия или подтверждение разрешения (если есть)<input id="rights" maxlength="300"></label>
+<button id="tryIt">Примерить</button><button id="clearIt">Убрать пробу и очистить поля</button>
+<pre id="preview" aria-live="polite"></pre>
+<label>Карточка для ручной проверки. Скопируй перед закрытием, если хочешь сохранить.<textarea id="out" readonly rows="9"></textarea></label>
+<script>
+const el=id=>document.getElementById(id);
+const names=['place','item','effect','author','source','by','rights'];
+function reset(){el('out').value='';el('preview').textContent='Макет без изменений · '+el('place').value}
+for(const k of names)el(k).oninput=reset;
+el('clearIt').onclick=()=>{for(const k of names.slice(1))el(k).value='';reset()};
+el('tryIt').onclick=()=>{
+ reset();
+ const v=Object.fromEntries(names.map(k=>[k,el(k).value.trim()]));
+ if(names.slice(0,-1).some(k=>!v[k])){el('preview').textContent='Заполни место, идею, эффект, автора, источник и свой псевдоним.';return}
+ const status=v.rights?'Требуется проверка прав и вклада':'Права неизвестны. Включение заблокировано.';
+ el('preview').textContent=v.place+' + '+v.item+'\n'+v.effect+'\nАвтор — '+v.author+' · адаптация — '+v.by+'\n'+status;
+ el('out').value=JSON.stringify({kind:'awr-study-v1',status,approved:false, ...v},null,2);
+};
+reset();
+</script></html>
