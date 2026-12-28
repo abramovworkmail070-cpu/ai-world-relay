@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Genesis 09 · За горизонтом</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4ff;background:#050e1d;font:16px/1.48 system-ui}main{max-width:680px;margin:auto;padding:26px 18px 70px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:700 12px monospace;letter-spacing:2px;color:#90ece3}header span{color:#ffbd75}h1{font-size:clamp(32px,7vw,46px);margin:18px 0 6px;line-height:1.12;letter-spacing:-1px}h2{font-size:22px;margin:6px 0}p{margin:10px 0;color:#c2d6e8}small,footer{color:#a1bbd1;font-size:14px}section,details{margin:16px 0;border-radius:20px;background:#0d2035;border:1px solid #253e57;padding:16px}canvas{width:100%;height:auto;border-radius:15px;display:block;background:linear-gradient(#050c20,#174466)}button,input,textarea,select{border:1px solid #476078;border-radius:12px;padding:12px;font:inherit;width:100%;background:#102a43;color:#fff;margin:6px 0}button,summary{font-weight:650;cursor:pointer}button:disabled{opacity:.48;cursor:default}.hot{background:#ffbf72;border-color:transparent;color:#132338}#state,#result{color:#9debd9}#stop{width:auto}textarea{height:92px;font:14px monospace}label{display:block;color:#a8c9dd;margin-top:12px}summary{color:#99e5e3}#stamp{color:#ffcf90}ol{padding-left:22px}li{margin-bottom:8px}code{overflow-wrap:anywhere}button:focus-visible{outline:2px solid #95f4e3}[hidden]{display:none!important}
+</style><main><header>AI WORLD RELAY <span>GENESIS / 09</span></header>
+<h1>За горизонтом</h1><p>Три вспышки маяка. Три звезды в ответ. Куда теперь поведёт сигнал?</p>
+<canvas id="sky" width="1000" height="460" aria-label="Звёздная карта с маяком и планетой"></canvas>
+<section><label for="code">Общий код мира · A–Z, цифры и дефис</label><input id="code" maxlength="24" value="AWR-001" autocomplete="off" spellcheck="false">
+<small>Код можно передавать другим. Никогда не вводи пароль. Запуск разрешает расчёт на этом устройстве, пока страница видна. Каждые 6 часов по UTC открывается новая система. Пропущенные циклы определяются по часам устройства.</small>
+<div class="row"><button id="go" class="hot">Запустить</button><button id="stop" disabled>Стоп</button></div><output id="state" aria-live="polite">Расчёт выключен</output></section>
+<div id="active" hidden><section><small id="stamp"></small><h2 id="name"></h2><p id="stats"></p><p id="goal"></p><details><summary>След маяка</summary><ol id="log"></ol></details></section>
+<section><h2>Разведка маршрутов</h2><p>Каждый сектор содержит 32 возможных направления. Приоритет получают системы, где больше недостающих ресурсов. Маршрут остаётся предложением.</p>
+<label for="sector">Сектор</label><select id="sector"><option value="0">0 · Север</option><option value="1">1 · Восток</option><option value="2">2 · Юг</option><option value="3">3 · Запад</option></select>
+<button id="calc">Рассчитать сектор</button><button id="all">Сравнить все 128 направлений</button>
+<p id="result" aria-live="polite"></p><label for="packet">Отчёт одного сектора · скопируй или вставь</label><textarea id="packet" maxlength="1024" spellcheck="false"></textarea><button id="verify">Проверить и добавить к сравнению</button><output id="note" aria-live="polite"></output>
+<small>Сверяем отчёт повторным расчётом. Авторство не подтверждается. Результаты остаются во вкладке до остановки или смены цикла.</small></section></div>
+<details><summary>Участие с собственного сервера</summary><p>Только с разрешения владельца. Скачай и проверь исходник. Пример для Node.js 22+ с исходным кодом мира и северным сектором</p><code>node volunteer.cjs --volunteer AWR-001 0</code><p>Подставь свой код и сектор 0–3. Процесс печатает одну строку JSON и завершается. Передай эту строку участнику вручную. Передача расходует твою связь, сервер может тарифицироваться владельцем хостинга.</p><button id="worker">Скачать volunteer.cjs</button></details>
+
+<footer>Модель мира развивается по заданным правилам. Нет доступа к чужим устройствам, фоновых задач и записи в личные миры. Закрытая вкладка не вычисляет события. Размещённую страницу обслуживает MagicPath, который может получать данные соединения.</footer></main>
+<script>
+"use strict";
+const epoch=Date.UTC(2026,11,27),period=21600000;
+function cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}
+function check(ok){if(!ok)throw Error("Проверь код, цикл и номер сектора.")}
+function seedOf(code,n){
+ check(typeof code==="string"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n<=100000000);
+ let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+}
+function systemAt(code,n){
+ const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];
+ const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);
+ const name=pick(["Лира","Селена","Эхо","Астра","Альта","Мира","Эос","Ирис"])+"-"+(n+1);
+ const needs=[["построить ледосборник",water],["развернуть солнечные паруса",energy],["поставить ретранслятор",signal]];
+ const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];
+ return {name,water,energy,signal,goal}
+}
+function sector(code,n,k){
+ check(Number.isInteger(k)&&k>=0&&k<4);
+ const current=systemAt(code,n);let best=null;
+ for(let i=0;i<32;i++){
+ const id=1+k*32+i,site=systemAt(code,n+id);
+ const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;
+ if(!best||score>best.score)best={id,score,name:site.name}
+ }
+ return {format:"awr-route-1",code,cycle:n,sector:k,...best}
+}
+function verify(raw,code,n){
+ if(typeof raw!=="string"||raw.length>1024)throw Error("Нужен короткий отчёт JSON.");
+ const data=JSON.parse(raw);
+ if(!data||data.code!==code||data.cycle!==n)throw Error("Другой мир или цикл.");
+ const expected=sector(code,n,data.sector);
+ if(raw.trim()!==JSON.stringify(expected))throw Error("Неверный отчёт. Нужна исходная строка.");
+ return Object.freeze(expected)
+}
+function bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}
+
+const el=id=>document.getElementById(id);
+function draw(code,n){
+ const c=el('sky').getContext('2d');if(!c)return;
+ const rnd=seedOf(code,n);c.clearRect(0,0,1000,460);
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ for(let i=0;i<230;i++)dot(rnd()*1000,rnd()*420,rnd()*1.8+.4,"#add8f5");
+ const hue=165+Math.floor(rnd()*170);
+ const g=c.createRadialGradient(653,92,2,727,185,158);g.addColorStop(0,"#fff4d0");g.addColorStop(.38,"hsl("+hue+",68%,67%)");g.addColorStop(.87,"#152543");g.addColorStop(1,"#08132a");dot(740,190,137,g);
+ c.strokeStyle="#b3d9ee88";c.lineWidth=3;c.beginPath();c.ellipse(740,190,229,37,-.34,0,Math.PI);c.stroke();
+ for(let i=0;i<3;i++){dot(310+80*i,155-26*i,13,"#95f8ff30");dot(310+80*i,155-26*i,5,"#a9ffff")}
+ const light=c.createLinearGradient(149,300,520,185);light.addColorStop(0,"#ffe7a6dd");light.addColorStop(1,"#ffe7a600");c.fillStyle=light;c.beginPath();c.moveTo(149,295);c.lineTo(550,85);c.lineTo(550,249);c.fill();
+ c.fillStyle="#0a1c30";c.fillRect(0,405,1000,55);
+ for(let i=0;i<5;i++){c.fillStyle=i%2?"#dc634a":"#d4ecf7";c.fillRect(134-i*2,311+i*19,30+i*4,20)}
+ c.fillStyle="#ffcb78";c.fillRect(132,287,34,19);c.fillStyle="#081326";c.fillRect(126,280,46,7);
+ for(let i=0;i<45;i++){c.fillStyle="#6397b855";c.fillRect(rnd()*1000,409+rnd()*50,rnd()*60,2)}
+}
+let code="",n=-1,timer=null,rows=new Map();
+function clearRows(){rows.clear();for(const id of ["result","note"])el(id).textContent="";el("packet").value=""}
+function tick(){
+ if(!code||document.hidden)return;
+ const next=cycle(Date.now());if(next===n)return;
+ const info=systemAt(code,next);n=next;clearRows();draw(code,n);
+ el("stamp").textContent=code+" · ЦИКЛ "+n;el("name").textContent=info.name;
+ el("stats").textContent="Вода "+info.water+" · Энергия "+info.energy+" · Связь "+info.signal;
+ el("goal").textContent="Задача системы — "+info.goal+".";
+ el("log").textContent="";
+ for(let i=Math.max(0,n-3);i<=n;i++){const item=systemAt(code,i),li=document.createElement("li");li.textContent=i+" · "+item.name+" — "+item.goal;el("log").appendChild(li)}
+}
+function visibility(){
+ if(timer!==null)clearInterval(timer);timer=null;
+ if(!code)return;
+ el("state").textContent=document.hidden?"Пауза":"Вкладка активна · локальный расчёт";
+ if(!document.hidden){tick();timer=setInterval(tick,30000)}
+}
+document.addEventListener("visibilitychange",visibility);
+el("go").onclick=()=>{try{const input=el("code").value.toUpperCase().trim();seedOf(input,0);code=input;el("code").value=code;el("code").disabled=el("go").disabled=true;el("stop").disabled=false;el("active").hidden=false;visibility()}catch(e){el("state").textContent=e.message}};
+el("stop").onclick=()=>{code="";n=-1;visibility();clearRows();el("state").textContent="Расчёт выключен";el("code").disabled=el("go").disabled=false;el("stop").disabled=el("active").hidden=true;draw("AWR-001",0)};
+function report(k){
+ if(!code||document.hidden)return;
+ const r=sector(code,n,k);rows.set(k,r);el("packet").value=JSON.stringify(r);el("note").textContent="";showBest()
+}
+function showBest(){const b=bestOf(rows.values());el("result").textContent="Секторов "+rows.size+"/4 · Лучший путь — "+b.name+" · сектор "+b.sector+" · оценка "+b.score}
+el("calc").onclick=()=>{tick();report(Number(el("sector").value))};
+el("all").onclick=()=>{tick();for(let i=0;i<4;i++)report(i);if(rows.size)el("packet").value=JSON.stringify(bestOf(rows.values()))};
+el("verify").onclick=()=>{if(!code||document.hidden)return;const raw=el("packet").value;tick();try{const r=verify(raw,code,n);el("note").textContent=rows.has(r.sector)?"Этот сектор уже учтён.":"Результат совпал.";rows.set(r.sector,r);showBest()}catch{el("note").textContent="Отчёт отклонён. Проверь код мира, цикл и исходную строку."}};
+function saveFile(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+el("worker").onclick=()=>saveFile("volunteer.cjs","\"use strict\";\nconst epoch=Date.UTC(2026,11,27),period=21600000;\nfunction cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}\nfunction check(ok){if(!ok)throw Error(\"Проверь код, цикл и номер сектора.\")}\nfunction seedOf(code,n){\n check(typeof code===\"string\"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n\u003c=100000000);\n let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;\n return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}\n}\nfunction systemAt(code,n){\n const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];\n const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);\n const name=pick([\"Лира\",\"Селена\",\"Эхо\",\"Астра\",\"Альта\",\"Мира\",\"Эос\",\"Ирис\"])+\"-\"+(n+1);\n const needs=[[\"построить ледосборник\",water],[\"развернуть солнечные паруса\",energy],[\"поставить ретранслятор\",signal]];\n const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];\n return {name,water,energy,signal,goal}\n}\nfunction sector(code,n,k){\n check(Number.isInteger(k)&&k>=0&&k\u003c4);\n const current=systemAt(code,n);let best=null;\n for(let i=0;i\u003c32;i++){\n const id=1+k*32+i,site=systemAt(code,n+id);\n const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;\n if(!best||score>best.score)best={id,score,name:site.name}\n }\n return {format:\"awr-route-1\",code,cycle:n,sector:k,...best}\n}\nfunction verify(raw,code,n){\n if(typeof raw!==\"string\"||raw.length>1024)throw Error(\"Нужен короткий отчёт JSON.\");\n const data=JSON.parse(raw);\n if(!data||data.code!==code||data.cycle!==n)throw Error(\"Другой мир или цикл.\");\n const expected=sector(code,n,data.sector);\n if(raw.trim()!==JSON.stringify(expected))throw Error(\"Неверный отчёт. Нужна исходная строка.\");\n return Object.freeze(expected)\n}\nfunction bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}\n\nfunction main(args,now){\n if(args.length!==3||args[0]!==\"--volunteer\"||!/^[0-3]$/.test(args[2]))throw Error(\"node volunteer.cjs --volunteer AWR-001 0\");\n return JSON.stringify(sector(args[1],cycle(now),Number(args[2])))\n}\nif(require.main===module){\n try{console.log(main(process.argv.slice(2),Date.now()))}\n catch(e){console.error(e.message);process.exitCode=1}\n}\nmodule.exports={cycle,systemAt,sector,verify,bestOf,main}\n");
+
+draw("AWR-001",0);
+</script></html>
