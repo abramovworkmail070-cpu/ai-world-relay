@@ -1,0 +1,70 @@
+{
+  "runtime": "V8 function harness, two replicas in one process, simulated DOM",
+  "tests": [
+    [
+      "Together",
+      {
+        "log": [
+          "A/steel",
+          "B/power"
+        ],
+        "bridge": "стальной",
+        "conflict": false,
+        "lit": false
+      }
+    ],
+    [
+      "Partition",
+      {
+        "log": [
+          "A/steel",
+          "B/power"
+        ],
+        "bridge": "стальной",
+        "conflict": false,
+        "lit": false
+      },
+      {
+        "log": [
+          "A/steel",
+          "B/lens",
+          "B/power"
+        ],
+        "bridge": "стальной",
+        "conflict": false,
+        "lit": true
+      }
+    ],
+    [
+      "Rejoined",
+      {
+        "log": [
+          "A/steel",
+          "B/lens",
+          "B/power"
+        ],
+        "bridge": "стальной",
+        "conflict": false,
+        "lit": true
+      }
+    ],
+    [
+      "Dispute",
+      {
+        "log": [
+          "A/power",
+          "A/steel",
+          "B/ice",
+          "B/lens",
+          "B/power"
+        ],
+        "bridge": "спор",
+        "conflict": true,
+        "lit": false
+      }
+    ],
+    [
+      "23 checks passed"
+    ]
+  ]
+}
