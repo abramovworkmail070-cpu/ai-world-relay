@@ -269,7 +269,7 @@ function issue04(history){
  $("start").onclick=()=>enter(token,history?"history":"new",history);$("cancel").onclick=entry
 }
 function entry(){
- show('<h1>Genesis 07 · Право на возвращение</h1><p>Перенос из «Первого сигнала» создаст отдельный профиль. Файл JSON содержит только смены.</p><button class="hot" id="bring04">Перенести signal-2.json</button><p>Уже есть ключ Genesis?</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Для переноса выбери файл .awr и введи ключ выше. При первом входе сравним копии с тем же ключом на этом сайте.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><button id="backup07">Скачать предыдущую копию по ключу</button><button id="pinGet07">Скачать контрольную копию по ключу</button><button id="laws07">10 заповедей и 5 правил защиты</button><p id="offline07"></p><p id="notice"></p>');
+ show('<h1>Genesis 07 · Право на возвращение</h1><p><strong>Правило для всех · 07.2</strong><br>'+principle07+'</p><p>Владелец сайта может менять код будущих версий. Перед обновлением сохрани отдельную копию мира и ключ в разных местах.</p><p>Перенос из «Первого сигнала» создаст отдельный профиль. Файл JSON содержит только смены.</p><button class="hot" id="bring04">Перенести signal-2.json</button><p>Уже есть ключ Genesis?</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Для переноса выбери файл .awr и введи ключ выше. При первом входе сравним копии с тем же ключом на этом сайте.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><button id="backup07">Скачать предыдущую копию по ключу</button><button id="pinGet07">Скачать контрольную копию по ключу</button><button id="laws07">10 заповедей и 5 правил защиты</button><p id="offline07"></p><p id="notice"></p>');
  $("offline07").textContent=cache001||"Офлайн-копия приложения пока не подтверждена.";
  $("pinGet07").onclick=()=>previous07($("secret").value.trim(),".checkpoint");$("laws07").onclick=charter07;$("backup07").onclick=()=>previous07($("secret").value.trim());
  if(!globalThis.crypto?.subtle){$("notice").textContent="Нужен браузер с Web Crypto на защищённой странице.";return}
@@ -714,7 +714,8 @@ const guards07=Object.freeze([
  "Обеспечить остановку, экспорт и удаление собственных локальных данных. Предупреждать, что ранее переданные копии могут остаться у получателей.",
  "Проверять продолжение на втором устройстве без исходного аккаунта, сервера и конкретной модели. Нужны офлайн-приложение, совместимый снимок и отдельный ключ."
 ]);
-const preamble07="Чем больше твои возможности, тем больше твоя ответственность. Управление устройством не даёт права на чужие данные.";
+const principle07="Даже основатель не вправе менять чужие данные без согласия владельца. Исправления общей истории добавляются отдельной записью с причиной. Публиковать личные данные без согласия запрещено.";
+const preamble07="Чем больше твои возможности, тем больше твоя ответственность. "+principle07;
 function charter07(){
  const back=active?menu:entry;
  show('<h1>Конституция Genesis</h1><p>'+preamble07+'</p><h2>Десять заповедей</h2><ol type="I">'+laws04.map(x=>'<li>'+x+'</li>').join("")+'</ol><h2>Пять правил защиты</h2><ol>'+guards07.map(x=>'<li>'+x+'</li>').join("")+'</ol><p>Правила действуют и для создателей. В этой версии жители отвечают по локальным правилам. Доступа к внешним инструментам у них нет.</p><button id="lawBack">Назад</button>');
