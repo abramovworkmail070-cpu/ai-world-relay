@@ -119,7 +119,7 @@ const $=id=>document.getElementById(id),cv=$("view"),card=$("card"),gl=cv.getCon
 function show(html){card.innerHTML='<small>AI WORLD RELAY　/　01</small>'+html;if(!card.open)card.showModal()}
 if(!gl){show("<h1>Нужен WebGL</h1>Открой скачанный HTML в браузере с поддержкой 3D.");throw Error("WebGL")}
 function shader(t,src){let h=gl.createShader(t);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}
-let pr=gl.createProgram();
+let eye,rot,lens,raf=0,lost=false,refresh=true;function initGPU(){let pr=gl.createProgram();
 gl.attachShader(pr,shader(gl.VERTEX_SHADER,`
 attribute vec3 p,col;uniform vec3 eye;uniform vec2 rot;uniform vec2 lens;varying vec3 c;
 void main(){
@@ -131,7 +131,7 @@ gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying ve
 gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
 let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
 for(let [attr,off] of [["p",0],["col",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}
-const loc=k=>gl.getUniformLocation(pr,k),eye=loc("eye"),rot=loc("rot"),lens=loc("lens");
+const loc=k=>gl.getUniformLocation(pr,k);eye=loc("eye");rot=loc("rot");lens=loc("lens");}initGPU();
 let x=2.5,z=2.5,yaw=0,s=0,base=seed,verts=[];
 const homeKey="awr:beacon-01:v1:home",guestKey="awr:beacon-01:v1:guest";
 let slot=homeKey;
@@ -225,10 +225,35 @@ const stick=$("stick");
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);joy=e.pointerId;stick.onpointermove(e)};
 stick.onpointermove=e=>{if(joy!==e.pointerId)return;let r=stick.getBoundingClientRect(),a=e.clientX-r.left-56,b=e.clientY-r.top-56,m=Math.max(32,Math.hypot(a,b));dx=a/m;dz=-b/m;$("knob").style.transform="translate("+dx*30+"px,"+(-dz*30)+"px)"};
 stick.onlostpointercapture=()=>{joy=null;dx=dz=0;$("knob").style.transform=""};
+function schedule(){
+ cancelAnimationFrame(raf);
+ if(!document.hidden&&!lost)raf=requestAnimationFrame(frame);
+}
+function resumeView(){
+ refresh=true;last=0;reset();schedule();
+}
+const retryView=document.createElement("button");
+retryView.textContent="Восстановить изображение";
+retryView.hidden=true;
+retryView.style.cssText="position:fixed;top:40%;left:10%;width:80%;z-index:10";
+document.body.appendChild(retryView);
+retryView.onclick=()=>location.reload();
+cv.addEventListener("webglcontextlost",e=>{
+ e.preventDefault();lost=true;reset();cancelAnimationFrame(raf);retryView.hidden=false;
+});
+cv.addEventListener("webglcontextrestored",()=>{
+ try{initGPU();build();lost=false;resumeView()}catch{lost=true;retryView.hidden=false}
+});
+addEventListener("pageshow",resumeView);
+addEventListener("resize",resumeView);
+document.addEventListener("visibilitychange",resumeView);
 function frame(t){
+ if(document.hidden||lost||gl.isContextLost())return;
+ if(innerWidth<1||innerHeight<1){schedule();return}
+
  const dt=Math.min(.05,(t-last)/1000);last=t;
  let w=Math.round(innerWidth*Math.min(devicePixelRatio,1.8)),h=Math.round(innerHeight*Math.min(devicePixelRatio,1.8));
- if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+ if(refresh||cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);refresh=false}
  const k=c=>keys[c]?1:0;
  if(!card.open){
   yaw+=dt*2*(k("ArrowRight")-k("ArrowLeft"));
@@ -244,7 +269,7 @@ function frame(t){
  $("goal").textContent=jobs[s][0];
  $("nav").textContent=ok?"● Можно действовать":(Math.abs(delta)<.16?"↑ Вперёд":delta>0?"↷ Правее":"↶ Левее")+(s===3?" · наведи точку на огни":" · "+Math.ceil(dist)+" м");
  $("use").disabled=!ok;$("use").className=ok?"hot":"";$("use").textContent=ok?jobs[s][1]:s===3?"Ищи корабль":"Подойди ближе";
- requestAnimationFrame(frame)
+ retryView.hidden=gl.drawingBufferWidth>0&&gl.drawingBufferHeight>0; schedule()
 }
 function menu(){
  reset();const ok=saveHere();
@@ -281,5 +306,5 @@ function act(){
 }
 $("use").onclick=act;$("help").onclick=menu;
 card.oncancel=e=>{if($("again")&&s===3)e.preventDefault()};
-build();menu();requestAnimationFrame(frame);
+build();menu();schedule();
 </script></html>
