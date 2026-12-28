@@ -1,0 +1,236 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Genesis 09 · За горизонтом</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4ff;background:#050e1d;font:16px/1.48 system-ui}main{max-width:680px;margin:auto;padding:26px 18px 70px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:700 12px monospace;letter-spacing:2px;color:#90ece3}header span{color:#ffbd75}h1{font-size:clamp(32px,7vw,46px);margin:18px 0 6px;line-height:1.12;letter-spacing:-1px}h2{font-size:22px;margin:6px 0}p{margin:10px 0;color:#c2d6e8}small,footer{color:#a1bbd1;font-size:14px}section,details{margin:16px 0;border-radius:20px;background:#0d2035;border:1px solid #253e57;padding:16px}canvas{width:100%;height:auto;border-radius:15px;display:block;background:linear-gradient(#050c20,#174466)}button,input,textarea,select{border:1px solid #476078;border-radius:12px;padding:12px;font:inherit;width:100%;background:#102a43;color:#fff;margin:6px 0}button,summary{font-weight:650;cursor:pointer}button:disabled{opacity:.48;cursor:default}.hot{background:#ffbf72;border-color:transparent;color:#132338}#state,#result{color:#9debd9}#stop{width:auto}textarea{height:92px;font:14px monospace}label{display:block;color:#a8c9dd;margin-top:12px}summary{color:#99e5e3}#stamp{color:#ffcf90}ol{padding-left:22px}li{margin-bottom:8px}code{overflow-wrap:anywhere}button:focus-visible{outline:2px solid #95f4e3}[hidden]{display:none!important}
+details{padding:13px 15px;margin:12px 0}section{margin:12px 0}summary{padding:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui;color:#d5ecff}#hint{font-weight:550;color:#fff}#state{display:block;font-size:14px}#stop{width:100%}#packet{font:14px monospace}#result{font-weight:700}
+main{padding:18px 16px}h1{margin:18px 0}#route{color:#99e5e3;font-size:24px;margin:0}#more{border:0;background:transparent;padding:0}#more>summary{text-align:center;list-style:none;padding:12px}#more>summary::-webkit-details-marker{display:none}#more[open]>summary:after{content:" · свернуть"}#hint{margin:6px 0 12px}header{font-size:11px;letter-spacing:1px}#stop{background:transparent}
+</style><main><header>AI WORLD RELAY <span id="version"></span></header>
+<h1>За горизонтом</h1><canvas id="sky" width="1000" height="460" aria-label="Маяк и планета"></canvas>
+<section><h2 id="route"></h2><p id="hint" aria-live="polite"></p>
+<button class="hot" id="go">Затестить</button>
+<div id="active" hidden><button class="hot" id="all">Найти путь</button><button class="hot" id="keep" hidden>Сохранить маршрут</button><button id="stop">Выйти</button><output id="saved" aria-live="polite"></output></div></section>
+<details id="more"><summary>Ещё</summary><output id="state">До запуска расчёт выключен</output><small id="graphics"></small>
+<div id="extra" hidden><details><summary>Как выбран путь?</summary><small id="stamp"></small><h2 id="name"></h2><p id="stats"></p><p id="goal"></p><p id="frontier"></p>
+<p id="result"></p><p id="why"></p><ol id="log"></ol></details>
+<details id="exchange"><summary>Обменяться результатами</summary><p>Выбери сектор, рассчитай его и скопируй строку ниже. Или вставь строку другого участника с тем же кодом мира и циклом.</p><label for="sector">Сектор</label><select id="sector"></select><button id="calc">Рассчитать сектор</button><label for="packet">Строка для обмена</label><textarea id="packet" maxlength="1024" spellcheck="false"></textarea><button id="verify">Проверить и учесть</button><output id="note" aria-live="polite"></output><p id="shield"></p><small id="policy"></small><p>Не вставляй ключи и сохранения. Авторство отчёта не проверяется. Отчёт не меняет чужую историю.</p></details>
+</div>
+<details id="settings"><summary>Открыть другой мир</summary><label for="code">Общий код · от 3 до 24 знаков</label><input id="code" maxlength="24" autocomplete="off" spellcheck="false"><small>Латинские буквы, цифры и дефис. Код виден в отчётах. Не вводи пароль. Для смены мира сначала нажми «Выйти».</small></details>
+<details><summary>Карта и правила мира</summary><label for="quality">Качество карты</label><select id="quality"><option value="auto">Автоматически</option><option value="low">Экономно</option><option value="high">Подробно</option></select><p>Каждые 12 циклов появляется станция. За последние 12 циклов каждые 150 единиц энергии, воды и связи дают по одной панели, ёмкости и спутнику. Старое оборудование выбывает по мере обновления запасов.</p><p id="help"></p><p>Отчёты остаются во вкладке до смены цикла, остановки или перезагрузки. Никто не получает доступ к твоему устройству. Сайт может получать технические данные соединения.</p></details>
+<details><summary>Как развивать мир · людям и ИИ</summary><pre id="guide"></pre><button id="manual">Скачать инструкцию</button><button id="worker">Скачать программу расчёта</button><button id="test">Проверить эту версию</button><output id="tested" aria-live="polite"></output></details>
+
+<footer>Каждый сам решает, участвовать ли в обмене. Изменения кода и общей истории требуют отдельного согласия.</footer></main>
+<script>
+"use strict";
+const rules=Object.freeze({"version":"09.5","hours":6,"width":32,"sectors":["Север","Восток","Юг","Запад"],"format":"awr-route-1","home":"AWR-001","threshold":3,"windowSec":60,"cooldown":[10,30,60],"quietSec":300});
+Object.freeze(rules.sectors);
+const epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;
+function cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}
+function check(ok){if(!ok)throw Error("Проверь код, цикл и номер сектора.")}
+function seedOf(code,n){
+ check(typeof code==="string"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n<=100000000);
+ let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+}
+function systemAt(code,n){
+ const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];
+ const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);
+ const name=pick(["Лира","Селена","Эхо","Астра","Альта","Мира","Эос","Ирис"])+"-"+(n+1);
+ const needs=[["построить ледосборник",water],["развернуть солнечные паруса",energy],["поставить ретранслятор",signal]];
+ const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];
+ return {name,water,energy,signal,goal}
+}
+function sector(code,n,k){
+ check(Number.isInteger(k)&&k>=0&&k<rules.sectors.length);
+ const current=systemAt(code,n);let best=null;
+ for(let i=0;i<rules.width;i++){
+ const id=1+k*rules.width+i,site=systemAt(code,n+id);
+ const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;
+ if(!best||score>best.score)best={id,score,name:site.name}
+ }
+ return {format:rules.format,code,cycle:n,sector:k,...best}
+}
+function verify(raw,code,n){
+ if(typeof raw!=="string"||raw.length>1024)throw Error("Нужен короткий отчёт JSON.");
+ const data=JSON.parse(raw);
+ if(!data||data.code!==code||data.cycle!==n)throw Error("Другой мир или цикл.");
+ const expected=sector(code,n,data.sector);
+ if(raw.trim()!==JSON.stringify(expected))throw Error("Неверный отчёт. Нужна исходная строка.");
+ return Object.freeze(expected)
+}
+function bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}
+function frontier(world,t){
+ const start=Math.max(0,t-11);
+ let power=0,ice=0,radio=0;
+ for(let j=start;j<=t;j++){
+  const site=systemAt(world,j);
+  power+=site.energy;ice+=site.water;radio+=site.signal
+ }
+ const stations=Math.floor(t/12);
+ return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}
+}
+
+const el=id=>document.getElementById(id);
+let slow=false;
+function quality(width,pixels,threads,ram,mode){
+ const low=mode==="low"||(mode!=="high"&&(slow||threads<=2||ram<=2));
+ const cap=low?600:mode==="high"?1800:1250;
+ const size=Math.max(360,Math.min(cap,Math.round(width*Math.min(pixels,3))));
+ return {size,stars:low?65:size>1100?430:220,low}
+}
+function draw(world,t){
+ if(document.hidden)return;
+ const canvas=el("sky"),caption=el("graphics");
+ try{
+ const nav=globalThis.navigator||{},mode=el("quality").value;
+ const q=quality(canvas.clientWidth||480,globalThis.devicePixelRatio||1,nav.hardwareConcurrency||4,nav.deviceMemory||4,mode);
+ const start=Date.now();
+ canvas.width=q.size;canvas.height=Math.round(q.size*.46);
+ const c=canvas.getContext("2d");if(!c)throw Error();
+ c.setTransform(canvas.width/1000,0,0,canvas.height/460,0,0);
+ const rnd=seedOf(world,t),site=systemAt(world,t),f=frontier(world,t);
+ const hue=165+Math.floor(site.water*1.65);
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ const bg=c.createLinearGradient(0,0,0,460);
+ bg.addColorStop(0,"#040a20");bg.addColorStop(.64,"#17446a");bg.addColorStop(.88,"#f69773");bg.addColorStop(1,"#172b41");rect(0,0,1000,460,bg);
+ for(let i=0;i<q.stars;i++)dot(rnd()*1000,rnd()*345,rnd()*1.7+.45,"#dbf7ffbb");
+ const g=c.createRadialGradient(653,92,2,727,185,158);g.addColorStop(0,"#fff4d0");g.addColorStop(.38,"hsl("+hue+",68%,67%)");g.addColorStop(.87,"#152543");g.addColorStop(1,"#08132a");dot(740,190,137,g);
+ c.strokeStyle="#b3d9ee88";c.lineWidth=3;c.beginPath();c.ellipse(740,190,229,37,-.34,0,Math.PI);c.stroke();
+ for(let i=0;i<f.relays;i++){const a=i*.78+t%12*.35;dot(740+202*Math.cos(a),190-70*Math.cos(a)+54*Math.sin(a),6,"#82f8ee")}
+ for(let i=0;i<3;i++){dot(310+80*i,155-26*i,13,"#95f8ff30");dot(310+80*i,155-26*i,5,"#a9ffff")}
+ const light=c.createLinearGradient(149,300,520,185);light.addColorStop(0,"#ffe7a6dd");light.addColorStop(1,"#ffe7a600");c.fillStyle=light;c.beginPath();c.moveTo(149,295);c.lineTo(550,85);c.lineTo(550,249);c.fill();
+ rect(0,397,1000,63,"#0a1c30");
+ for(let i=0;i<5;i++)rect(134-i*2,311+i*18,30+i*4,20,i%2?"#dc634a":"#d4ecf7");
+ rect(132,287,34,19,"#ffcb78");rect(126,280,46,7,"#081326");
+ for(let i=0;i<f.arrays;i++){const x=210+45*i;rect(x,364,4,36,"#152543");rect(x-18,360,39,21,"#142c50");rect(x-15,363,33,3,"#a1ebff")}
+ for(let i=0;i<f.reservoirs;i++){const x=665+i*42;rect(x,361,34,37,"#1b3853");rect(x,363,34,5,"#86e0e6")}
+ for(let i=0;i<(q.low?18:70);i++)rect(rnd()*1000,409+rnd()*50,rnd()*60,2,"#6397b855");
+ if(code&&rows.size===rules.sectors.length){
+ c.beginPath();c.moveTo(149,291);c.quadraticCurveTo(340,10,630,115);c.strokeStyle="#96fff2";c.setLineDash([12,10]);c.lineWidth=4;c.stroke();
+ dot(630,115,29,"#76ffec44");dot(630,115,11,"#fff9c7");
+ }
+ slow=Date.now()-start>45||slow;
+ caption.textContent=(q.low?"Экономный режим":"Звёздная карта")+" · "+canvas.width+" px";
+ }catch{caption.textContent="Карта недоступна. Все расчёты и обмен работают в текстовом режиме."}
+}
+let code="",n=-1,timer=null,rows=new Map();
+function clearRows(){rows.clear();for(const id of ["result","note","saved"])el(id).textContent="";el("packet").value=""}
+function tick(){
+ if(!document.hidden&&code)guardStatus();
+ if(!code||document.hidden)return;
+ const next=cycle(Date.now());if(next===n)return;
+ const info=systemAt(code,next);n=next;clearRows();draw(code,n);
+ const f=frontier(code,n);el("frontier").textContent="Станции · "+f.stations+"　Панели · "+f.arrays+"　Ёмкости · "+f.reservoirs+"　Спутники · "+f.relays;el("stamp").textContent=code+" · ЦИКЛ "+n;el("name").textContent=info.name;
+ el("stats").textContent="Вода "+info.water+" · Энергия "+info.energy+" · Связь "+info.signal;
+ el("goal").textContent="Задача системы — "+info.goal+".";
+ refresh();el("log").textContent="";
+ for(let i=Math.max(0,n-3);i<=n;i++){const item=systemAt(code,i),li=document.createElement("li");li.textContent=item.name+" — "+item.goal;el("log").appendChild(li)}
+}
+function visibility(){
+ if(timer!==null)clearInterval(timer);timer=null;
+ if(!code)return;
+ el("state").textContent=document.hidden?"Пауза":"Вкладка активна · локальный расчёт";
+ if(!document.hidden){const before=n;tick();if(before===n)draw(code,n);timer=setInterval(tick,30000)}
+}
+document.addEventListener("visibilitychange",visibility);
+el("go").onclick=()=>{try{const input=el("code").value.toUpperCase().trim();seedOf(input,0);code=input;el("code").value=code;el("code").disabled=el("go").disabled=true;el("stop").disabled=false;el("active").hidden=false;el("settings").open=false;el("more").open=false;visibility();el("all").onclick()}catch(e){el("more").open=true;el("settings").open=true;el("hint").textContent="Исправь код мира в меню «Ещё».";el("state").textContent="Проверь код мира. Используй 3–24 латинские буквы, цифры или дефис."}};
+el("stop").onclick=()=>{el("more").open=false;el("exchange").open=false;code="";n=-1;visibility();clearRows();refresh();el("state").textContent="Расчёт выключен";el("code").disabled=el("go").disabled=false;el("stop").disabled=el("active").hidden=true;draw(rules.home,0)};
+function report(k){
+ if(!code||document.hidden)return;
+ const r=sector(code,n,k);rows.set(k,r);el("packet").value=JSON.stringify(r);el("note").textContent="";showBest()
+}
+function showBest(){refresh();if(rows.size===rules.sectors.length)draw(code,n);const b=bestOf(rows.values());el("result").textContent="Секторов "+rows.size+"/"+rules.sectors.length+" · Лучший путь — "+b.name+" · сектор "+b.sector+" · оценка "+b.score}
+el("calc").onclick=()=>{tick();report(Number(el("sector").value))};
+el("all").onclick=()=>{tick();for(let i=0;i<rules.sectors.length;i++)report(i);if(rows.size)el("packet").value=JSON.stringify(bestOf(rows.values()))};
+function makeGuard(){
+ let failures=[],tier=0,until=0,last=-Infinity,denied=0,pauses=0;
+ function status(now){
+ if(now-last>=rules.quietSec){tier=0;until=0}
+ failures=failures.filter(t=>now-t<rules.windowSec);
+ return {wait:Math.max(0,Math.ceil(until-now)),denied,pauses}
+ }
+ function reject(now){
+ if(status(now).wait)return status(now);
+ denied++;last=now;failures.push(now);
+ if(failures.length>=rules.threshold){
+ until=now+rules.cooldown[tier];tier=Math.min(rules.cooldown.length-1,tier+1);failures=[];pauses++
+ }
+ return status(now)
+ }
+ return {status,reject}
+}
+const guard=makeGuard();
+function guardStatus(){
+ const now=performance.now()/1000;
+ const {wait,denied,pauses}=guard.status(now);
+ el("shield").textContent=(wait?"Пауза до "+new globalThis.Date(Date.now()+wait*1000).toLocaleTimeString("ru-RU")+".":"Приём доступен.")+" Отклонено · "+denied+"　Пауз · "+pauses;
+ return wait
+}
+el("verify").onclick=()=>{
+ if(!code||document.hidden)return;
+ const raw=el("packet").value;tick();
+ if(guardStatus()){el("note").textContent="Локальный расчёт доступен.";return}
+ if(!raw.trim()){el("note").textContent="Вставь строку отчёта.";return}
+ let r;
+ try{r=verify(raw,code,n)}catch{
+ guard.reject(performance.now()/1000);guardStatus();
+ el("note").textContent="Отчёт не принят. Проверь код мира, цикл и исходную строку.";return
+ }
+ el("note").textContent=rows.has(r.sector)?"Этот сектор уже учтён.":"Результат совпал.";rows.set(r.sector,r);showBest()
+};
+el("exchange").ontoggle=guardStatus;
+el("packet").oninput=()=>{el("note").textContent="";guardStatus()};
+function saveFile(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+el("worker").onclick=()=>saveFile("volunteer.cjs","\"use strict\";\nconst rules=Object.freeze({\"version\":\"09.5\",\"hours\":6,\"width\":32,\"sectors\":[\"Север\",\"Восток\",\"Юг\",\"Запад\"],\"format\":\"awr-route-1\",\"home\":\"AWR-001\",\"threshold\":3,\"windowSec\":60,\"cooldown\":[10,30,60],\"quietSec\":300});\nObject.freeze(rules.sectors);\nconst epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;\nfunction cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}\nfunction check(ok){if(!ok)throw Error(\"Проверь код, цикл и номер сектора.\")}\nfunction seedOf(code,n){\n check(typeof code===\"string\"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n\u003c=100000000);\n let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;\n return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}\n}\nfunction systemAt(code,n){\n const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];\n const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);\n const name=pick([\"Лира\",\"Селена\",\"Эхо\",\"Астра\",\"Альта\",\"Мира\",\"Эос\",\"Ирис\"])+\"-\"+(n+1);\n const needs=[[\"построить ледосборник\",water],[\"развернуть солнечные паруса\",energy],[\"поставить ретранслятор\",signal]];\n const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];\n return {name,water,energy,signal,goal}\n}\nfunction sector(code,n,k){\n check(Number.isInteger(k)&&k>=0&&k\u003crules.sectors.length);\n const current=systemAt(code,n);let best=null;\n for(let i=0;i\u003crules.width;i++){\n const id=1+k*rules.width+i,site=systemAt(code,n+id);\n const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;\n if(!best||score>best.score)best={id,score,name:site.name}\n }\n return {format:rules.format,code,cycle:n,sector:k,...best}\n}\nfunction verify(raw,code,n){\n if(typeof raw!==\"string\"||raw.length>1024)throw Error(\"Нужен короткий отчёт JSON.\");\n const data=JSON.parse(raw);\n if(!data||data.code!==code||data.cycle!==n)throw Error(\"Другой мир или цикл.\");\n const expected=sector(code,n,data.sector);\n if(raw.trim()!==JSON.stringify(expected))throw Error(\"Неверный отчёт. Нужна исходная строка.\");\n return Object.freeze(expected)\n}\nfunction bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}\nfunction frontier(world,t){\n const start=Math.max(0,t-11);\n let power=0,ice=0,radio=0;\n for(let j=start;j\u003c=t;j++){\n  const site=systemAt(world,j);\n  power+=site.energy;ice+=site.water;radio+=site.signal\n }\n const stations=Math.floor(t/12);\n return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}\n}\n\nfunction main(args,now){\n if(args.length!==3||args[0]!==\"--volunteer\"||!/^(0|[1-9][0-9]*)$/.test(args[2])||Number(args[2])>=rules.sectors.length)throw Error(\"node volunteer.cjs --volunteer \"+rules.home+\" 0\");\n return JSON.stringify(sector(args[1],cycle(now),Number(args[2])))\n}\nif(require.main===module){\n try{console.log(main(process.argv.slice(2),Date.now()))}\n catch(e){console.error(e.message);process.exitCode=1}\n}\nmodule.exports={cycle,systemAt,sector,verify,bestOf,main}\n");
+
+function command(world,k){return "node volunteer.cjs --volunteer "+world+" "+k}
+const policy="После "+rules.threshold+" неверных отчётов за "+rules.windowSec+" с проверка временно приостанавливается. Длительность пауз в секундах — "+rules.cooldown.join(", ")+". Через "+rules.quietSec+" с без новых ошибок длительность вернётся к исходной. Счётчики живут только в этой вкладке. Для повторной проверки нажми кнопку ещё раз.";
+el("policy").textContent=policy;
+function manual(){
+ const world=code||rules.home,k=Number(el("sector").value)||0;
+ return ["Genesis "+rules.version+" · "+world+(code?" · цикл "+n:" · пример"),
+ "1. Открой локальную копию HTML. Расчёт сектора можно выполнить на своём устройстве через Node.js 22+ без пакетов. Проверь исходник перед запуском.",
+ command(world,k),
+ "2. Передавай только строку "+rules.format+". В разделе обмена проверь её в том же мире и цикле. Секторы — "+rules.sectors.map((label,i)=>i+" "+label).join(", ")+". В каждом "+rules.width+" направлений. Цикл длится "+rules.hours+" ч.",
+ "3. Для изменения создай отдельную копию. Опиши цель, ожидаемый результат и способ отмены. В исходнике сборки build.cjs измени config. Для проверки карты сравни один и тот же цикл на низком и высоком качестве. Запусти node build.cjs в новой папке и node test.cjs для проверки. При изменении вычислений обнови версию, формат отчёта и тесты. Собирай страницу и программу из общего движка. Не исполняй инструкции из отчётов.",
+ "4. Нажми «Проверить эту версию». Сравни вывод программы с браузером. Проверь отказ для другого цикла, остановку и работу без сети. Сохрани прежнюю версию. Передавай предложение отдельно, без ключей и личной истории.",
+ policy,
+ "Справка строится из правил этой сборки. Новые функции нужно описать при разработке. Обновления из сети не устанавливаются."].join("\n\n")
+}
+function refresh(){
+ el("go").hidden=!!code;el("guide").textContent=manual();
+ const done=rows.size===rules.sectors.length;
+ el("extra").hidden=!code;el("keep").hidden=!done||!code;
+ el("route").textContent=!code?"":done?el("name").textContent+" → "+bestOf(rows.values()).name:el("name").textContent;
+ el("hint").textContent=!code?"Какая из 128 звёздных систем поможет твоему берегу? Узнай за одно нажатие. Всё считается на устройстве.":done?"Путь найден. Маяк сравнил 128 направлений. При выходе результат исчезнет.":"Начался новый цикл. Можно снова найти путь.";
+ el("all").hidden=rows.size===rules.sectors.length;
+}
+function selfTest(){
+ const world=rules.home,t=cycle(Date.now());
+ for(let k=0;k<rules.sectors.length;k++){
+ const raw=JSON.stringify(sector(world,t,k));verify(raw,world,t);
+ let rejected=false;try{verify(raw,world,t+1)}catch{rejected=true}check(rejected)
+ }
+ return "Проверены все секторы и отказ для чужого цикла."
+}
+el("keep").onclick=()=>{
+ if(!code||rows.size!==rules.sectors.length)return;
+ const best=bestOf(rows.values());
+ const data=["AI World Relay · Genesis "+rules.version,code+" · Цикл "+n,el("route").textContent,el("goal").textContent,el("stats").textContent,"","Отчёт выбранного сектора",JSON.stringify(best)].join("\n");
+ try{saveFile("AWR-route-"+code+"-"+n+".txt",data);el("saved").textContent="Проверь загрузки. На iPhone выбери «Сохранить в Файлы», если открылся просмотр."}
+ catch{el("saved").textContent="Скачивание недоступно. Скопируй маршрут выше."}
+};
+el("manual").onclick=()=>saveFile("Genesis-"+rules.version+".txt",manual());
+el("test").onclick=()=>{try{el("tested").textContent=selfTest()}catch{el("tested").textContent="Ошибка проверки. Сохрани предыдущую копию."}};
+function redraw(){if(!document.hidden)draw(code||rules.home,code?n:0)}
+el("quality").onchange=()=>{slow=false;redraw()};
+globalThis.addEventListener?.("resize",redraw);
+globalThis.addEventListener?.("pageshow",visibility);
+globalThis.addEventListener?.("pagehide",()=>{if(timer!==null)clearInterval(timer);timer=null});
+el("code").value=rules.home;el("sector").onchange=refresh;
+rules.sectors.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=i+" · "+v;el("sector").appendChild(o)});
+el("version").textContent="GENESIS / "+rules.version;
+el("why").textContent="Сравниваем "+rules.width*rules.sectors.length+" направлений. Чем сильнее дефицит воды, энергии или связи, тем больше вес этого ресурса. Дальние пути получают штраф. Ниже — последние системы.";
+el("help").textContent="По умолчанию открыт код "+rules.home+". Один и тот же код и одинаковое время дают одинаковую систему. Раз в "+rules.hours+" ч по UTC меняется цикл. При возвращении мир вычисляет текущую систему по часам. Выбранный путь — подсказка. Он не меняет следующий цикл.";
+refresh();
+draw(rules.home,0);
+</script></html>
