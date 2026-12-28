@@ -11,6 +11,9 @@ let counter=alias.charCodeAt(0)*1000;let env={TextEncoder:class{encode(){return 
 
 
 return new Function(...Object.keys(env),'alias',html.split('<script>')[1].split('</script>')[0]+`
+check(laws04.length===7&&laws04[6].startsWith("Преемственность.")&&Object.isFrozen(laws04)&&Object.isFrozen(firstLight04));
+const canon04=lightText04();
+check(canon04.includes("28 декабря 2026 года. Дмитрий Абрамов. Первый сигнал. Корабль спасён."));
 active=true;reset();storageId="test";seal=async(k,raw)=>raw;
 s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();card.close();
 slots.guest={...slots.home};archive=[slots.home];
@@ -25,6 +28,7 @@ return {
  async verifyTown(){
   await queue;
   const data=decodeState(head);
+  lightPage04();check($("lightStory").textContent===canon04&&!canon04.includes("SECRET")&&!head.includes("AWR-LIGHTHOUSE-001"));card.close();
   check(JSON.stringify(data.town)===JSON.stringify(town04));
   const {town,...v3}=data;v3.schema=3;check(!decodeState(JSON.stringify(v3)).town);
   for(const at of [0,1]){
@@ -190,6 +194,8 @@ await commit003("add",make003("Test",[[0,"hut"]]),0);
 }
 const html=require("node:fs").readFileSync(__dirname+"/index.html","utf8");
 (async()=>{
+ const getCanon=new Function(html.slice(html.indexOf("const firstLight04="),html.indexOf("function lightPage04"))+"return lightText04()");
+ require("node:assert/strict").equal(getCanon(),require("node:fs").readFileSync(__dirname+"/AWR-LIGHTHOUSE-001.txt","utf8"));
  const north=await verifyNorth(html);
  require("node:assert/strict").deepEqual(north,[12,12,4,["pilot","Alpha","Beta"]]);
  const coast=await verify(html);
