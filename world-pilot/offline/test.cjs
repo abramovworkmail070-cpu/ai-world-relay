@@ -1,6 +1,6 @@
 // Run only with trusted HTML. This DOM harness is not a security sandbox.
 const test=html=>{
-const boot=html=>{let nodes={},doc={getElementById:id=>nodes[id]??={hidden:html.includes('id="'+id+'" hidden'),textContent:id==="anchor"?html.split('id="anchor">')[1].split('</script>')[0]:"",getContext:()=>({fillRect(){}}),buttons:[],replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)}},createElement:()=>({})};for(const id of ["alias","scene","lesson","packet","timeline","extend"])doc.getElementById(id);let body=html.split("<script>")[1].split("</script>")[0];new Function("document","navigator","fetch","require","process","localStorage","tools","load","store",body)(doc,{});return nodes};
+const boot=html=>{let nodes={shared:[]},doc={getElementById:id=>nodes[id]??={hidden:html.includes('id="'+id+'" hidden'),textContent:id==="anchor"?html.split('id="anchor">')[1].split('</script>')[0]:"",getContext:()=>({fillRect(){}}),focus(){},buttons:[],replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)}},createElement:()=>({})};for(const id of ["toTask","alias","scene","lesson","packet","timeline","extend"])doc.getElementById(id);let body=html.split("<script>")[1].split("</script>")[0];new Function("document","navigator","fetch","require","process","localStorage","tools","load","store",body)(doc,{share:async v=>nodes.shared.push(v.text)});return nodes};
 function check(x){if(!x)throw Error("failed check")}
 function append(n,alias,scene,lesson){
  Object.assign(n.alias,{value:alias});n.scene.value=scene;n.lesson.value=lesson;n.append.onclick()
@@ -13,11 +13,19 @@ for(const choice of ["truth","flash"]){
  a[choice].onclick();
  check(a.task.value.includes(principle));
  append(a,"Guest-A","На мосту зажёгся фонарь","Сравнить свет до и после сигнала");
- let packet=a.packet.value;a=null;
+ check(a.task.value.includes("ход №4")&&a.task.value.includes("Guest-A"));
+ let packet=a.packet.value;const aTask=a.task.value;a=null;
  let b=boot(html);b.packet.value=packet;b.restore.onclick();check(!b.extend.hidden&&b.timeline.textContent.includes("фонарь"));
+ check(b.task.value===aTask&&b.task.value.includes(principle));
  append(b,"Guest-B","Два сигнала с берега","Повторить после заката");
  let next=b.packet.value;b=null;
  let c=boot(html);c.packet.value=next;c.restore.onclick();check(c.timeline.textContent.includes("Guest-A")&&c.timeline.textContent.includes("Guest-B")&&JSON.parse(next).drafts[1].previous===3);
+ const proposal=JSON.parse(c.task.value.slice(c.task.value.indexOf("{")));
+ check(c.task.value.includes("ход №5")&&JSON.stringify(proposal.parent.drafts)===JSON.stringify(JSON.parse(next).drafts));
+ check(proposal.parent.shore.choice===choice);
+ const original=c.task.value;
+ check(c.shared.length===0);c.restart.onclick();c.toTask.onclick();c.share.onclick();
+ check(c.shared.length===1&&c.shared[0]===original);
  for(let edit of [x=>x.shore.tunnelC=0,x=>x.beacon.charge=0,x=>x.drafts[1].previous=0,x=>x.shore.memory=[],x=>x.drafts[0].status="accepted",x=>x.base="other"]){
  let bad=JSON.parse(next);edit(bad);let d=boot(html);d.packet.value=JSON.stringify(bad);d.restore.onclick();check(d.feedback.textContent.includes("отклонена"))
  }
