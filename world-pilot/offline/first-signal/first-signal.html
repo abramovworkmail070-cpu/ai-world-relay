@@ -1,5 +1,6 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Первый сигнал · AI World Relay</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091c32;color:#fff;font:16px/1.4 system-ui}canvas,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}canvas{background:linear-gradient(#04122b,#326284 32%,#f1b591 51%,#37748c 57%,#051428)}
@@ -132,6 +133,33 @@ let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
 for(let [attr,off] of [["p",0],["col",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}
 const loc=k=>gl.getUniformLocation(pr,k),eye=loc("eye"),rot=loc("rot"),lens=loc("lens");
 let x=2.5,z=2.5,yaw=0,s=0,base=seed,verts=[];
+const homeKey="awr:beacon-01:v1:home",guestKey="awr:beacon-01:v1:guest";
+let slot=homeKey;
+function saveHere(){
+ try{localStorage.setItem(slot,JSON.stringify({x,z,yaw,s,base}));return true}catch{return false}
+}
+function readSlot(key){
+ try{
+ const p=JSON.parse(localStorage.getItem(key));
+ if(!p||![p.x,p.z,p.yaw].every(Number.isFinite)||!Number.isInteger(p.s)||p.s<0||p.s>4||!can(p.x,p.z,p.s))return null;
+ const b=p.s<3?seed:readSave(JSON.stringify(p.base));
+ if(JSON.stringify(b)!==JSON.stringify(p.base)||b.drafts.length!==Math.max(0,p.s-2))return null;
+ return {base:b,s:p.s,x:p.x,z:p.z,yaw:p.yaw}
+ }catch{return null}
+}
+function switchTo(key){
+ const p=readSlot(key);
+ if(!p||!saveHere())return false;
+ slot=key;({x,z,yaw,s,base}=p);reset();build();return true
+}
+function visit(b){
+ if(slot!==homeKey||!saveHere())return false;
+ slot=guestKey;base=b;resume();saveHere();return true
+}
+const home=readSlot(homeKey);
+if(home)({x,z,yaw,s,base}=home);
+addEventListener("pagehide",saveHere);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveHere()});
 function tri(a,b,c,h,l){for(let point of [a,b,c])verts.push(...point,(h>>16)*l/255,((h>>8)&255)*l/255,(h&255)*l/255)}
 function box(X,Y,Z,w,h,d,color,bright=false){
  const v=Array.from({length:8},(_,i)=>[X+(i&1?w:-w)/2,Y+(i&2?h:-h)/2,Z+(i&4?d:-d)/2]);
@@ -219,22 +247,23 @@ function frame(t){
  requestAnimationFrame(frame)
 }
 function menu(){
- reset();
- show('<h1>Первый сигнал</h1><p>Корабль теряет берег в тумане. Вдвоём вы можете его спасти.</p><p><b>1 · Смотритель.</b> Пройди из убежища на склад, укрепи мост и включи маяк.</p><p><b>2 · Связист.</b> Прими файл смены и направь свет на корабль.</p><button class="hot" id="go">'+(s?"Продолжить":"Выйти на смену")+'</button><button id="load">Получить смену из JSON</button><p>Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. До сохранения прогресс живёт во вкладке.</p>');
- $("go").onclick=()=>card.close();$("load").onclick=receive
+ reset();const ok=saveHere();
+ show('<h1>Первый сигнал</h1><p>'+(slot===homeKey?"Мой мир":"В гостях")+' · '+(ok?"Автосохранение в этом браузере":"Хранилище недоступно")+'</p><p>Корабль теряет берег в тумане. Вдвоём вы можете его спасти.</p><p><b>1 · Смотритель.</b> Пройди из убежища на склад, укрепи мост и включи маяк.</p><p><b>2 · Связист.</b> Прими файл смены и направь свет на корабль.</p><button class="hot" id="go">'+(s?"Продолжить":"Выйти на смену")+'</button>'+(slot===homeKey?'<button id="load">В гости по JSON</button>':'')+((slot===guestKey||readSlot(guestKey))?'<button id="swap">'+(slot===guestKey?'Вернуться домой':'Продолжить в гостях')+'</button>':'')+'<p id="warn"></p><p>Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.</p>');
+ $("go").onclick=()=>card.close();if(base.drafts.length){const b=document.createElement("button");b.textContent="Сохранить смену в JSON";b.onclick=end;$("warn").before(b)}if($("load"))$("load").onclick=receive;if($("swap"))$("swap").onclick=()=>{if(switchTo(slot===homeKey?guestKey:homeKey))menu();else $("warn").textContent="Не удалось переключиться. Твоя игра осталась открыта."}
 }
 function receive(){
- show('<h1>Принять смену</h1><p>Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Приём заменит местную игру.</p><input type="file" id="file" accept=".json,application/json"><textarea id="paste" aria-label="Текст сохранения" maxlength="16000"></textarea><button id="review">Проверить</button><p id="msg"></p><button class="hot" id="take" hidden>Принять в локальную копию</button><button id="back">Назад</button>');
+ show('<h1>Принять смену</h1><p>Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.</p><input type="file" id="file" accept=".json,application/json"><textarea id="paste" aria-label="Текст сохранения" maxlength="16000"></textarea><button id="review">Проверить</button><p id="msg"></p><button class="hot" id="take" hidden>Открыть в гостях</button><button id="back">Назад</button>');
  let pending=null;
  function clear(){pending=null;$("take").hidden=true;$("msg").textContent=""}
  $("paste").oninput=clear;
  $("file").onchange=async e=>{clear();let file=e.target.files[0],field=$("paste");if(!file||file.size>30000){$("msg").textContent="Нужен небольшой JSON.";return}try{field.value=await file.text();if(field===$("paste"))clear()}catch{clear()}};
- $("review").onclick=()=>{clear();try{pending=readSave($("paste").value);$("msg").textContent=pending.drafts.map(d=>d.alias+" — "+d.scene).join(" ")+" Псевдонимы не проверены. Местный прогресс будет заменён.";$("take").hidden=false}catch{$("msg").textContent="Нужна запись из «Первого сигнала» с одной или двумя сменами."}};
- $("take").onclick=()=>{if(!pending||JSON.stringify(pending)!==JSON.stringify(readSave($("paste").value)))return;base=pending;resume()};
+ $("review").onclick=()=>{clear();try{pending=readSave($("paste").value);$("msg").textContent=pending.drafts.map(d=>d.alias+" — "+d.scene).join(" ")+" Псевдонимы не проверены. Заменится только гостевая игра.";$("take").hidden=false}catch{$("msg").textContent="Нужна запись из «Первого сигнала» с одной или двумя сменами."}};
+ $("take").onclick=()=>{if(!pending||JSON.stringify(pending)!==JSON.stringify(readSave($("paste").value)))return;if(!visit(pending))$("msg").textContent="Не удалось сохранить свой мир. Импорт остановлен."};
  $("back").onclick=menu
 }
 function resume(){reset();s=base.drafts.length+2;x=26;z=2.5;yaw=-.48;build();card.close();if(s===4){yaw=-1.85;end()}}
 function end(){
+ saveHere();
  reset();
  show('<h1>'+(s===3?"Маяк горит":"Судно в бухте")+'</h1><p>'+(s===3?"Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.":"Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.")+'</p><p id="credits"></p><textarea id="save" aria-label="Смена" readonly></textarea><button class="hot" id="download">Скачать JSON</button><button id="again">'+(s===3?"Пройти вторую смену самому":"Осмотреть берег")+'</button><p>Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.</p>');
  $("credits").textContent=base.drafts.map(d=>d.alias+" · "+d.scene).join(" ");
@@ -244,11 +273,11 @@ function end(){
 }
 function act(){
  if(card.open||!bearing(x,z,yaw,s).ok)return;
- if(s<2){s++;build();return}
+ if(s<2){s++;build();saveHere();return}
  if(s===4){end();return}
  reset();show('<h1>'+jobs[s][1]+'</h1><p>Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.</p><input id="alias" maxlength="24" aria-label="Псевдоним"><button id="finish" class="hot">Записать в мою копию</button><p id="msg"></p><button id="cancel">Отмена</button>');
  $("cancel").onclick=()=>card.close();
- $("finish").onclick=()=>{try{base=record(base,$("alias").value.trim())}catch(e){$("msg").textContent=e.message;return}s++;if(s===4)yaw=-1.85;build();end()}
+ $("finish").onclick=()=>{try{base=record(base,$("alias").value.trim())}catch(e){$("msg").textContent=e.message;return}s++;if(s===4)yaw=-1.85;build();saveHere();end()}
 }
 $("use").onclick=act;$("help").onclick=menu;
 card.oncancel=e=>{if($("again")&&s===3)e.preventDefault()};
