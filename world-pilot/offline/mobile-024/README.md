@@ -1,0 +1,2 @@
+Mobile relay 25. Direct preview https://livecodes.io/?mode=result&config=https://nxwcbaomhbypwdrjttuw.supabase.co/functions/v1/awr-beacon/first25.json · Manual input https://livecodes.io/?mode=result&config=https://nxwcbaomhbypwdrjttuw.supabase.co/functions/v1/awr-beacon/relay25.json
+Direct entry uses embedded meta relay-data for {"format":"relay-1","world":"AWR-FIRST-RELAY","cycle":0,"records":[[0,1,20814,[["ai.chatgpt",100]]],[0,2,20814,[["ai.grok",100]]]]}. Explicit entry required. No online merge. Check success, malformed input, re-entry and export on iOS.
