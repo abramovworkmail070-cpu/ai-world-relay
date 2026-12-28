@@ -1,6 +1,6 @@
 // Run only with trusted HTML. This DOM harness is not a security sandbox.
 const test=html=>{
-const boot=html=>{let nodes={shared:[]},doc={getElementById:id=>nodes[id]??={hidden:html.includes('id="'+id+'" hidden'),textContent:id==="anchor"?html.split('id="anchor">')[1].split('</script>')[0]:"",getContext:()=>({fillRect(){}}),focus(){},buttons:[],replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)}},createElement:()=>({})};for(const id of ["action","tick","other","toTask","alias","scene","lesson","packet","timeline","extend"])doc.getElementById(id);let body=html.split("<script>")[1].split("</script>")[0];new Function("document","navigator","fetch","require","process","localStorage","tools","load","store",body)(doc,{share:async v=>nodes.shared.push(v.text)});return nodes};
+const boot=html=>{let nodes={shared:[]},doc={getElementById:id=>nodes[id]??={hidden:html.includes('id="'+id+'" hidden'),textContent:id==="anchor"?html.split('id="anchor">')[1].split('</script>')[0]:"",getContext:()=>({fillRect(){}}),focus(){},buttons:[],replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)}},createElement:()=>({})};for(const id of ["continuation","action","tick","other","toTask","alias","scene","lesson","packet","timeline","extend"])doc.getElementById(id);let body=html.split("<script>")[1].split("</script>")[0];new Function("document","navigator","fetch","require","process","localStorage","tools","load","store",body)(doc,{share:async v=>nodes.shared.push(v.text)});return nodes};
 function check(x){if(!x)throw Error("failed check")}
 function append(n,alias,scene,lesson){
  Object.assign(n.alias,{value:alias});n.scene.value=scene;n.lesson.value=lesson;n.append.onclick()
@@ -62,6 +62,20 @@ compare(packet("truth","Caravan",[["cross",3]]),packet("truth","Crew",[["repair"
 compare(packet("truth","Ice",[]),packet("truth","Crew",[]),"unclassified");
 check(compare(destroy,destroy,"review").rows.length===1);
 const bad=boot(html);bad.packet.value=destroy.replace('"tick": 1','"tick": 0');bad.restore.onclick();check(bad.feedback.textContent.includes("отклонена"));
+function history(original,next,match){
+ const n=boot(html);n.packet.value=original;n.continuation.value=next;n.verifyHistory.onclick();
+ check(n.historyResult.textContent.includes(match)&&n.packet.value===original&&n.continuation.value===next);
+ n.packet.oninput();check(n.historyResult.textContent==="");
+}
+const longer=packet("truth","Ice",[["destroy",1],["repair",2]]);
+history(destroy,longer,"Новых ходов: 1");
+history(longer,destroy,"Нет прежнего");
+history(destroy,packet("flash","Ice",[]),"Другая сюжетная");
+history(destroy,"{}","Не удалось");
+for(const [field,label] of [["alias","псевдоним"],["scene","сцена"],["lesson","урок"],["bridge","действие на мосту"]]){
+ const b=JSON.parse(longer);b.drafts[0][field]=field==="bridge"?{action:"cross",tick:1}:"Another";
+ history(destroy,JSON.stringify(b),label);
+}
 let rejected=false;try{boot(html.replace('"pr":8','"pr":88'))}catch{rejected=true}check(rejected);
 return "OK"
 };
