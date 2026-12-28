@@ -1,0 +1,161 @@
+// Run with Node on trusted local code only. Synthetic DOM, storage, rendering and encryption.
+const verify=async html=>{
+function profile(alias){
+
+
+let ev={},raf=new Map(),seq=0,draws=0,uploads=0,inits=0,db={},els={},lost=false;
+function on(n,f){(ev[n]??=[]).push(f)};function fire(n){for(let f of ev[n]||[]) f({preventDefault(){}})}
+let gl=new Proxy({isContextLost:()=>lost,drawingBufferWidth:700,drawingBufferHeight:1200,getProgramParameter:()=>true,getShaderParameter:()=>true,createProgram(){inits++;return{}},bufferData(t,data){if(!data.every(Number.isFinite))throw Error();uploads++},drawArrays(t,k,v){draws++;if(!v)throw Error()}},{get:(a,k)=>a[k]??(()=>{})});
+function el(){return {style:{},addEventListener:on,getContext:()=>gl,showModal(){this.open=true},close(){this.open=false},before(){},appendChild(){}}}
+let counter=alias.charCodeAt(0)*1000;let env={TextEncoder:class{encode(){return new Uint8Array(32)}},crypto:{getRandomValues(a){a[0]=counter>>8;a[1]=counter++;return a}},prompt:()=>alias,setInterval:()=>{},navigator:{},window:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener:on},localStorage:{getItem:k=>db[k]??null,setItem:(k,v)=>db[k]=v},innerWidth:440,innerHeight:900,devicePixelRatio:3,addEventListener:on,requestAnimationFrame:f=>{raf.set(++seq,f);return seq},cancelAnimationFrame:i=>raf.delete(i)};
+
+
+return new Function(...Object.keys(env),'alias',html.split('<script>')[1].split('</script>')[0]+`
+active=true;reset();storageId="test";seal=async(k,raw)=>raw;
+s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();card.close();
+slots.guest={...slots.home};archive=[slots.home];
+const before=JSON.stringify({slots,archive,islands});
+check(readSave(JSON.stringify(base)).drafts.length===2);
+const legacy=JSON.stringify({schema:1,serial:1,slots,archive,islands});
+check(!decodeState(legacy).growth);
+crypt001=async(kind,value,read)=>read?value.data:{data:value};
+const testSession={uid:"demo",saved:null,expires:Infinity};
+return {
+ async sync(call){session001=testSession;await queue;await relay001(session001,call)},
+ async reconnect(call){
+  session001=testSession;
+  crypto.subtle={digest:async()=>new Uint8Array(32)};
+  request001=async(path,args)=>call(args.p_rev,args.p_box);
+  navigator.onLine=false;await tick001(true);
+  navigator.onLine=true;await tick001(true);
+  check(info001.includes("синхронизированы"))
+ },
+ walk(page=pageCount()-1,far=true){
+  sail("shore",page);check(trip);x=far?19:3;frame(200);dock();card.close()
+ },
+ send:packet, receive:(p,q=packet())=>adoptCoast(p,q),
+ guest(){slot=guestKey},home(){slot=homeKey},
+ async verify(){
+  await queue;
+  const saved=decodeState(head);
+  check(!broken&&JSON.stringify({slots:saved.slots,archive:saved.archive,islands:saved.islands})===before);
+  check(JSON.stringify(saved.growth)===JSON.stringify(growth));
+  for(let i=0;i<pageCount();i++){
+   validate(shore(i));trip={id:"shore",page:i};
+   for(let p=1;p<22;p+=.25)check(clearPath(p,0));
+   trip=null
+  }
+  return growth.length
+ },
+ corrupt(){localStorage.setItem(storageId,"other")},
+ async protected(){await queue;check(broken&&localStorage.getItem(storageId)==="other")}
+}
+`)(...Object.values(env),alias)
+}
+let a=profile("Alpha"),b=profile("Beta"),c=profile("Gamma");
+let server={world:"genesis-001",rev:0,box:null},lostReply=false;
+const call=async(rev,box)=>{
+ if(box&&box.includes("Private"))throw Error("leak");
+ if(box&&rev===server.rev){
+  server={world:"genesis-001",rev:rev+1,box};
+  if(lostReply){lostReply=false;throw Error("connection lost")}
+ }
+ return {...server}
+};
+const reject=async fn=>{try{await fn()}catch{return}throw Error("should reject")};
+const d=profile("Delta"),e=profile("Echo");
+d.walk();e.walk();
+lostReply=true;await reject(()=>d.sync(call));assert(server.rev===1);
+await d.reconnect(call);assert(server.rev===1);
+await e.sync(call);await d.sync(call);
+assert(await d.verify()===2&&d.send()===e.send());
+d.walk();e.walk();await Promise.all([d.sync(call),e.sync(call)]);
+await d.sync(call);await e.sync(call);
+assert(await e.verify()===4&&await d.verify()===4&&d.send()===e.send());
+let baseline=d.send();
+d.guest();await reject(()=>d.sync(call));d.home();
+await reject(()=>d.sync(async()=>({...server,world:"wrong"})));
+await reject(()=>d.sync(async()=>({...server,box:"bad"})));
+await reject(()=>d.sync(async()=>({...server,box:server.box.replace("Delta","Impostor")})));
+assert(d.send()===baseline);
+
+function assert(ok){if(!ok)throw Error("assert")}
+let n=0;
+function refuses(fn){try{fn()}catch{n++;return}throw Error("unexpected acceptance")}
+a.walk(0,false);assert(!JSON.parse(a.send()).events.length);
+a.walk();b.walk();c.walk();
+let A=a.send(),B=b.send(),C=c.send();
+assert(!A.includes("Private"));
+a.receive(B);b.receive(A);assert(a.send()===b.send());
+a.guest();refuses(()=>a.receive(C));a.home();
+refuses(()=>a.receive(C,A));
+a.receive(C);c.receive(B);c.receive(A);
+assert(a.send()===c.send());
+let good=a.send();
+for(const bad of [B,"{}",C.replace("Gamma","Delta"),C.replace("Gamma","<script>"),C.replace('"step":1','"step":7'),"x".repeat(18001)])refuses(()=>a.receive(bad));
+assert(a.send()===good);
+a.walk();a.walk();a.walk(0);assert(await a.verify()===5);
+a.walk();b.receive(a.send());c.receive(a.send());assert(await b.verify()===6&&await c.verify()===6);
+for(let i=6;i<128;i++)a.walk();
+a.walk();assert(await a.verify()===128);
+b.corrupt();b.walk();await b.protected();
+return {events:128,shores:26,rejected:n}
+};
+// Run with Node on trusted local code only. Synthetic DOM, storage, rendering and encryption.
+const verifyNorth=async html=>{
+function profile(alias){
+
+
+let ev={},raf=new Map(),seq=0,draws=0,uploads=0,inits=0,db={},els={},lost=false;
+function on(n,f){(ev[n]??=[]).push(f)};function fire(n){for(let f of ev[n]||[]) f({preventDefault(){}})}
+let gl=new Proxy({isContextLost:()=>lost,drawingBufferWidth:700,drawingBufferHeight:1200,getProgramParameter:()=>true,getShaderParameter:()=>true,createProgram(){inits++;return{}},bufferData(t,data){if(!data.every(Number.isFinite))throw Error();uploads++},drawArrays(t,k,v){draws++;if(!v)throw Error()}},{get:(a,k)=>a[k]??(()=>{})});
+function el(){return {style:{},addEventListener:on,getContext:()=>gl,showModal(){this.open=true},close(){this.open=false},before(){},appendChild(){}}}
+let env={prompt:()=>alias,setInterval:()=>{},navigator:{},window:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener:on},localStorage:{getItem:k=>db[k]??null,setItem:(k,v)=>db[k]=v},innerWidth:440,innerHeight:900,devicePixelRatio:3,addEventListener:on,requestAnimationFrame:f=>{raf.set(++seq,f);return seq},cancelAnimationFrame:i=>raf.delete(i)};
+
+
+return new Function(...Object.keys(env),'alias',html.split('<script>')[1].split('</script>')[0]+`
+active=true;reset();storageId="test";seal=async(k,raw)=>raw;
+s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();card.close();
+const before=JSON.stringify(slots.home);
+return {walk(){sail("north");check(trip);x=19;frame(200);dock();card.close()},send:northPacket,receive:mergeNorth,async verify(){await queue;check(!broken&&JSON.stringify(slots.home)===before&&JSON.stringify(JSON.parse(head).slots.home)===before&&JSON.stringify(JSON.parse(head).islands.north)===JSON.stringify(islands.north));return validate(islands.north).size}}
+`)(...Object.values(env),alias)
+}
+let a=profile("Alpha"),b=profile("Beta"),c=profile("Gamma");
+a.walk();c.walk();let first=a.send();b.receive(first);b.walk();let second=b.send();
+if(second.includes("Private"))throw Error("leak");
+let rejects=0;
+for(let p of [first,c.send(),second.replace('"hut"','"boat"'),"{}"]){try{a.receive(p)}catch{rejects++}}
+if(rejects!==4||a.send()!==first)throw Error("conflict");
+a.receive(second);if(a.send()!==second)throw Error("sync");
+return [await a.verify(),await b.verify(),rejects,JSON.parse(second).log.map(e=>e.author)]
+};
+async function verifyCrypto(html,crypto){
+ const el=()=>({style:{},appendChild(){},before(){},addEventListener(){},showModal(){},getContext(){return new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(a,k)=>a[k]??(()=>{})})}});
+ const els={},db=new Map();
+ const env={crypto,innerWidth:440,innerHeight:900,devicePixelRatio:2,window:{},navigator:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener(){}},addEventListener(){},setInterval(){},cancelAnimationFrame(){},requestAnimationFrame(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)}};
+ const src=html.split("<script>")[1].split("</script>")[0];
+ const run=new Function(...Object.keys(env),"db",src+`
+ return (async()=>{
+ await verifyVault();
+ const code=pack(bytes(32)),{id,key}=await credentials(code);
+ const prev=id.replace(prefix,"awr.private.v1.");
+ const old=await seal(key,JSON.stringify({schema:1,serial:8,slots:{home:{x:26,z:2.5,yaw:0,s:4,base:record(record(seed,"A"),"B")}},archive:[],islands}));
+ db.set(prev,old);await enter(code,"open");await queue;check(active&&!broken);
+ addExpedition("A");await queue;
+ const testBox=await crypt001("coast/A",growth);
+ check((await crypt001("coast/A",testBox,true)).length===1);
+ let denied=false;try{await crypt001("coast/B",testBox,true)}catch{denied=true}check(denied);
+ const restored=await openBox(key,db.get(id));
+ check(db.get(prev)===old&&restored.schema===2&&restored.slots.home.s===4&&restored.growth.length===1)
+ })()
+ `);
+ await run(...Object.values(env),db)
+}
+const html=require("node:fs").readFileSync(__dirname+"/index.html","utf8");
+(async()=>{
+ const north=await verifyNorth(html);
+ require("node:assert/strict").deepEqual(north,[12,12,4,["pilot","Alpha","Beta"]]);
+ const coast=await verify(html);
+ await verifyCrypto(html,require("node:crypto").webcrypto);
+ console.log("OK",north,coast,"WebCrypto")
+})().catch(e=>{console.error(e);process.exitCode=1});
