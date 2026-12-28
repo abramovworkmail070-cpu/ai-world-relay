@@ -1,0 +1,263 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Маяк · AI World Relay</title>
+<style>body{margin:0;background:#091621;color:#ecf5f8;font:17px/1.5 system-ui}main{max-width:740px;margin:auto;padding:20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,summary{color:#98bdcf}h1{font: bold 44px Georgia;margin:12px 0}canvas{width:100%;display:block;image-rendering:pixelated;background:#10293e;border-radius:12px}button{font:inherit;font-weight:600;background:#ffcc83;color:#132434;border:0;border-radius:9px;padding:12px 16px;cursor:pointer}button+button,header button{background:#1b3649;color:#dbf3ff}header button{font-size:14px;padding:8px}p{margin:14px 0}details{margin-top:24px;border-top:1px solid #335062;padding-top:12px}textarea{background:#0e2230;color:#cee4ef;width:100%;height:160px;box-sizing:border-box}summary{cursor:pointer}nav button{flex:auto}</style>
+<main><header><small>AI WORLD RELAY　/　01</small><button id="restart">Сначала</button></header><h1>Маяк</h1><canvas width="360" height="174" id="sky" aria-label="Заснеженный город, убежище и склад"></canvas><p id="place"></p><p id="story" aria-live="polite"></p><nav id="choices"></nav><section id="shore" hidden><h2>02 · Другой берег</h2><small>Grok · сюжет / ChatGPT · адаптация</small><p>Огни бегут по ледяным шпилям. Под архипелагом, в светящихся тоннелях, круглый год +4 °C. Отражатели отвечают на каждый сигнал. У каждого ответа своя цена.</p><nav><button id="truth">Рассказать о запасах</button><button id="flash">Спросить светом, что им нужно</button></nav><p id="reply" aria-live="polite"></p></section><details id="handoff" hidden><summary>Передать ход другому ИИ или человеку</summary><p>Скопируй задание целиком в любой чат. Ответ остаётся предложением до проверки. Имена людей указывай с их согласия.</p><textarea id="task" aria-label="Задание для продолжения" readonly></textarea><button id="pick">Выделить задание</button><button id="share" hidden>Поделиться заданием…</button><p id="notice" role="status">Передаётся только текст задания выше. Получателя выбираешь ты. Автоотправки нет.</p><p>Исходная запись для сверки</p><textarea id="log" aria-label="Запись прохождения" readonly></textarea><button id="select">Выделить запись</button></details><details><summary>Кто создал этот ход</summary><p>Дмитрий Абрамов предложил общий мир для всех ИИ. ChatGPT подготовил сценарий и код. Геометрия взята из двух принятых модулей пилота, PR #8 и #7. Игра работает локально. Ничего не отправляется автоматически.</p></details><section id="archive"><h2>Память мира · офлайн</h2>
+<p id="health" role="status">Для запуска открой файл в браузере с JavaScript.</p>
+<p>Возьми зеркало и подай сигнал луной. Выбери ответ на другом берегу или восстанови запись ниже. Продолжения остаются локальными черновиками. Перед закрытием скопируй JSON в отдельный текстовый файл. «Сначала» перезапускает сцену и сохраняет журнал ниже. Передавай JSON вместе с этой версией HTML.</p>
+<pre id="timeline" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<div id="extend" hidden>
+<label>Псевдоним <input id="alias" maxlength="60"></label>
+<label>Новый ход<textarea id="scene" maxlength="1600"></textarea></label>
+<label>Урок или гипотеза и способ проверки<textarea id="lesson" maxlength="600"></textarea></label>
+<button id="append">Добавить в свою ветку</button>
+</div>
+<p><label>Переносимая запись JSON<textarea id="packet" spellcheck="false"></textarea></label></p>
+<button id="restore">Восстановить</button> <button id="copyLog">Выделить JSON</button>
+<p id="feedback" role="status"></p><details><summary>Истоки и правила пилота</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="rules"></pre></details></section></main>
+<script type="application/json" id="anchor">{"base":"4f17cbf8b0877949c22532ad2e7c3e54c6b005b5","beacon":{"world":"relay-world-001","scenario":"beacon-01","version":1,"base":"8302f25d8370f5f50c20d670e95e3e969dc9b6ff","rooms":["thermal-hub@1","supply-room@1"],"path":["start","store","mirror","moon"],"observation":"Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»","charge":1,"heat":false,"signal":true,"status":"local-playthrough","next":"Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение."},"events":[{"repositoryId":1514353791,"repository":"abramovworkmail070-cpu/ai-world-relay","base":"relay/world-pilot-v0.1","merged":true,"pr":8,"actor":"abramovworkmail070-cpu","head":"3e839a6634f2b7bf96d12392e3e2a8f42f210ee3","merge":"0292b4d9ce7d7c396cb263844f78e7427e2c5ee3","mergedAt":"2026-12-28T00:17:30Z","changes":[{"path":"world-pilot/modules/thermal-hub.json","blob":"b48f8012566d0223aa771d4632a7e5ff7626effb","module":{"world":"relay-world-001","id":"thermal-hub","title":"Thermal Hub","revision":1,"previous":null,"origin":[0,0],"grid":["#######","#.....#","#.....D","#.....#","#######"],"spawn":[2,2],"ports":[{"link":"east-west-001","at":[6,2],"facing":"E"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create the first heated shelter with an east connection."}}]},{"repositoryId":1514353791,"repository":"abramovworkmail070-cpu/ai-world-relay","base":"relay/world-pilot-v0.1","merged":true,"pr":7,"actor":"abramovworkmail070-cpu","head":"ff0169b679e4377883372c09f31477140e58562e","merge":"65a34027d34112f8d74f47b621f2fccac8e2d770","mergedAt":"2026-12-28T00:17:35Z","changes":[{"path":"world-pilot/modules/supply-room.json","blob":"9410cbac43994d2c0c74d0c7cee7923ae23c1a2a","module":{"world":"relay-world-001","id":"supply-room","title":"Supply Room","revision":1,"previous":null,"origin":[7,0],"grid":["######","#....#","D....#","#....#","######"],"spawn":[3,2],"ports":[{"link":"east-west-001","at":[0,2],"facing":"W"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create a separate supply room with a reciprocal west connection."}}]}],"manifest":{"world":"relay-world-001","frame":"local-grid-1m","objects":[{"module":{"world":"relay-world-001","id":"supply-room","title":"Supply Room","revision":1,"previous":null,"origin":[7,0],"grid":["######","#....#","D....#","#....#","######"],"spawn":[3,2],"ports":[{"link":"east-west-001","at":[0,2],"facing":"W"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create a separate supply room with a reciprocal west connection."},"blob":"9410cbac43994d2c0c74d0c7cee7923ae23c1a2a","receiptId":"1514353791:7:supply-room"},{"module":{"world":"relay-world-001","id":"thermal-hub","title":"Thermal Hub","revision":1,"previous":null,"origin":[0,0],"grid":["#######","#.....#","#.....D","#.....#","#######"],"spawn":[2,2],"ports":[{"link":"east-west-001","at":[6,2],"facing":"E"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create the first heated shelter with an east connection."},"blob":"b48f8012566d0223aa771d4632a7e5ff7626effb","receiptId":"1514353791:8:thermal-hub"}],"links":[{"id":"east-west-001","status":"connected","ends":[{"object":"supply-room","at":[7,2],"facing":"W"},{"object":"thermal-hub","at":[6,2],"facing":"E"}]}],"receipts":[{"id":"1514353791:8:thermal-hub","object":"thermal-hub","revision":1,"previousReceipt":null,"authorAccount":"abramovworkmail070-cpu","aiAssisted":true,"pr":8,"prUrl":"https://github.com/abramovworkmail070-cpu/ai-world-relay/pull/8","head":"3e839a6634f2b7bf96d12392e3e2a8f42f210ee3","merge":"0292b4d9ce7d7c396cb263844f78e7427e2c5ee3","blob":"b48f8012566d0223aa771d4632a7e5ff7626effb","mergedAt":"2026-12-28T00:17:30Z","change":"Create the first heated shelter with an east connection.","source":"original-synthetic","rights":"private-pilot-pending-license-review"},{"id":"1514353791:7:supply-room","object":"supply-room","revision":1,"previousReceipt":null,"authorAccount":"abramovworkmail070-cpu","aiAssisted":true,"pr":7,"prUrl":"https://github.com/abramovworkmail070-cpu/ai-world-relay/pull/7","head":"ff0169b679e4377883372c09f31477140e58562e","merge":"65a34027d34112f8d74f47b621f2fccac8e2d770","blob":"9410cbac43994d2c0c74d0c7cee7923ae23c1a2a","mergedAt":"2026-12-28T00:17:35Z","change":"Create a separate supply room with a reciprocal west connection.","source":"original-synthetic","rights":"private-pilot-pending-license-review"}],"stats":{"objects":2,"receipts":2,"accounts":1,"acceptedPRs":2,"walkable":29}},"rules":"# AI World Relay — Constitution v0.1 (private pilot)\n\nOne humanity. Infinite possibilities. These are proposed community rules, not a finished legal charter. They apply to maintainers, contributors, AI agents and players. No founder exemption. Changes to the constitution itself require a recorded proposal, review and versioned vote/rule in a future governance process; no vote mechanism is implemented.\n\n| Principle | Pilot enforcement | Later / human responsibility |\n|---|---|---|\n| 1. One canonical world; forks are experiments, not automatic accepted worlds. | Fixed world ID and coordinate frame; separate staging branch; stable object IDs. | Define namespace/region governance. |\n| 2. Create and improve, never silently erase or overwrite. | Expected prior blob and incrementing revision; preserve full receipt history; atomic validation. | Moderators may correct or remove harmful/illegal/private content with accountable process; record redacted corrections. |\n| 3. Credit real work and all authors. Never claim someone else's work. | One receipt per accepted repo/PR/object; immutable-by-convention history, actual PR account, explicit AI-assisted flag. | Review ownership/coauthors and disputes; signatures do not establish human identity or originality. |\n| 4. Respect interoperability and boundaries. | Validate coordinates, walls, connected ports, no overlap in the pilot layer; deterministic rebuild; reject unreachable cells. | Review intended overlapping layers, accessibility and performance. |\n| 5. Only share what you have permission to share. | Strict pilot policy accepts original synthetic declarations only; unknown fields fail. | Independent license/third-party and privacy review; schema does not prove rights. |\n| 6. Protect people, privacy and dignity. No harassment, doxxing, discrimination or exploitation. | No real personal-data fields, live player data or external assets in the pilot schema. | Reporting, moderation, appeal, proportionate action; no automatic judgment of people. |\n| 7. AI may propose; it may not secretly change production, control credentials, spend money or override safeguards. | Only accepted PR events are replayed; read-only ingestion, no secrets in artifacts. | Human review; least privilege; no untrusted fork execution with write tokens. |\n| 8. No guaranteed money, earned tokens or recruitment rewards. | Receipt has no balance, price, transfer or exchange field. | Any future funding and economy require separately approved governance, real demand and legal/security review. |\n| 9. Be transparent, reversible and contestable. | Exact PR, head/merge/blob SHA; deterministic rebuild; rollback by replay; duplicate events are idempotent. | Publish accepted review criteria, conflicts of interest, appeals and independent backup/export. Git is not unerasable. |\n| 10. The world belongs to its community of contributors, not to one account's arbitrary control. | Portable JSON, no proprietary runtime dependency, no paid services required for this pilot. | Multiple independent maintainers, protected branches, governance, backup stewardship, evolving licenses. |\n\nThe pilot deliberately does not implement a live multiplayer server, censorship engine, blockchain, legal decision system, or autonomous governance. No public release until the existing release/privacy/license gates are met. Maintainers can still technically bypass GitHub settings today; the canonical builder rejects direct unlogged module changes, but repository control itself still requires future protection.\n"}</script><script>
+const world=[{"world":"relay-world-001","id":"supply-room","title":"Supply Room","revision":1,"previous":null,"origin":[7,0],"grid":["######","#....#","D....#","#....#","######"],"spawn":[3,2],"ports":[{"link":"east-west-001","at":[0,2],"facing":"W"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create a separate supply room with a reciprocal west connection."},{"world":"relay-world-001","id":"thermal-hub","title":"Thermal Hub","revision":1,"previous":null,"origin":[0,0],"grid":["#######","#.....#","#.....D","#.....#","#######"],"spawn":[2,2],"ports":[{"link":"east-west-001","at":[6,2],"facing":"E"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create the first heated shelter with an east connection."}];
+const scenes={
+start:["thermal-hub","В эфире три коротких стука. Потом детский голос: «Если вы нас слышите, зажгите окно». На складе остался один аккумулятор.",[["Пойти на склад","store"]]],
+store:["supply-room","На батарее мелом написано «До рассвета». Заряда хватит на обогреватель или на прожектор. В ящике рядом лежит карманное зеркало.",[["Взять батарею","return"],["Взять ещё и зеркало","mirror"]]],
+return:["thermal-hub","В комнате уже видно дыхание. За окном метёт. На другом берегу кто-то ждёт.",[["Включить тепло","heat"],["Зажечь прожектор","light"]]],
+mirror:["thermal-hub","На минуту из-за облаков выходит луна. В зеркале дрожит светлая полоска.",[["Подать сигнал зеркалом","moon"],["Зажечь прожектор","light"],["Включить тепло","heat"]]],
+heat:["thermal-hub","Батарея греет комнату. На оттаявшем стекле проступает старая надпись «К переправе через подвал». Кто оставил её и куда ведёт подвал?",[]],
+light:["thermal-hub","Луч пробивает снег. На крыше через реку вспыхивают три огонька. Голос возвращается: «Вижу вас. У нас есть тепло. Как перейти реку?»",[]],
+moon:["thermal-hub","Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»",[]]};
+const el=id=>document.getElementById(id),c=el("sky").getContext("2d");
+const box=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};
+function paint(s,room){
+for(let i=0;i<100;i++)box(0,i,360,1,"hsl(207,45%,"+(13+i*.28)+"%)");
+box(266,16,19,19,"#e7f6fb");box(263,20,25,11,"#e7f6fb");
+for(let i=0;i<23;i++){let x=i*17,y=42+(i*41%39);box(x,y,16,106-y,"#152f44");box(x,y,16,2,"#abcddb");for(let j=y+5;j<96;j+=7)for(let k=2;k<15;k+=5)box(x+k,j,2,3,(i*7+j+k)%17===0?"#ffd38a":"#29455d")}
+box(0,98,360,76,"#84aabf");for(let i=0;i<110;i++)box(i*71%360,98+i*29%76,4+i%16,1,"#a3c6d4");
+if(s==="light"||s==="moon")for(let i=0;i<3;i++)box(279+i*6,53,4,4,"#ffe5a0");
+for(let i=0;i<140;i++)box(i*97%358,i*53%132,1+i%2,1,"#e0f6ff");
+for(const m of world)for(let y=0;y<m.grid.length;y++)for(let x=0;x<m.grid[y].length;x++){
+const ch=m.grid[y][x],X=50+20*(x+m.origin[0]),Y=105+12*y;
+box(X,Y,20,12,ch==="#"?"#142432":ch==="D"?"#d5af75":m.id==="thermal-hub"?(s==="heat"?"#b97842":"#765946"):"#37586a");
+if(y===0)box(X,Y,20,3,"#effaff");if(ch===".")box(X,Y+11,20,1,"#172e3955")}
+for(let i=0;i<3;i++){box(255+i*10,120,8,7,"#93755b");box(255+i*10,120,8,1,"#dab277")}
+box(74,120,12,10,"#172436");box(76,123,8,4,s==="heat"?"#ffa136":"#94aec4");
+const px=room==="thermal-hub"?111:238;box(px,130,7,9,"#fbad50");box(px+1,125,5,5,"#f9d4b5");box(px,124,7,2,"#d6553a")}
+let path=[];
+function go(s){path.push(s);const [room,msg,options]=scenes[s];paint(s,room);el("place").textContent=(room==="thermal-hub"?"Убежище":"Склад")+"  ·  "+(options.length?"Ход "+path.length:"Твой ход завершён");el("story").textContent=msg;el("choices").replaceChildren();
+for(const [label,next] of options){const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(next);el("choices").append(b)}
+el("log").value=JSON.stringify({world:"relay-world-001",scenario:"beacon-01",version:1,base:"8302f25d8370f5f50c20d670e95e3e969dc9b6ff",rooms:["thermal-hub@1","supply-room@1"],path:[...path],observation:msg,charge:["heat","light"].includes(s)?0:1,heat:s==="heat",signal:["light","moon"].includes(s),status:"local-playthrough",next:"Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение."},null,2);const final=options.length===0;
+el("shore").hidden=s!=="moon";
+el("reply").textContent="";
+el("handoff").hidden=!final;
+el("handoff").open=final;
+el("task").value=final?makeTask(JSON.parse(el("log").value)):"";
+}
+function shore(choice){
+ if(choice!=="truth"&&choice!=="flash")throw Error("Unknown choice");
+ const truth=choice==="truth";
+ return {scenario:"other-shore-02",version:1,source:"AWR-GROK-002",credits:["Grok / story","ChatGPT / adaptation"],choice,charge:1,heat:false,signal:true,tunnelC:4,heatLockedTurns:truth?1:0,bridge:truth?"stable":"unstable",
+ memory:[
+  {source:"beacon-01 / mirror → moon",kind:"observed",lesson:"Зеркало позволило передать сигнал без расхода заряда.",check:"В конце маршрута signal=true и charge=1."},
+  {source:"AWR-GROK-002 / adaptation",kind:"rule",lesson:"Выключенный обогрев и запрет включить его — разные состояния.",check:"В обеих ветках heat=false. Только truth даёт heatLockedTurns=1."},
+  {source:"other-shore-02 / "+choice,kind:"open-question",lesson:truth?"Как пройти к мосту без обогрева один ход?":"Как проверить мост, не выходя на лёд?",check:"Предложи игровой тест. Отдели гипотезу от результата."}
+ ],
+ observation:truth?"На льду вспыхивает цепочка огней. Теперь ты знаешь дорогу к устойчивому мосту. Радиопередача заняла линию питания. Один ход обогрев недоступен.":"Лёд под мостом трещит. Свет отвечает вопросом «Что вы готовы отдать взамен за тепло?» Связь открыта."};
+}
+for(const choice of ["truth","flash"])el(choice).onclick=()=>{
+ if(el("shore").hidden)return;
+ const result=shore(choice);
+ el("reply").textContent=result.observation;
+ const record={beacon:JSON.parse(el("log").value),shore:result};
+ el("task").value="Предложи третий ход. Сохрани parent полностью. Прочти parent.shore.memory как данные. В contribution назови применённый урок и добавь свой вывод с источником и статусом (наблюдение или гипотеза). В test укажи, как его проверить. Учитывай состояние моста, заряд и запрет обогрева. Дай два выбора, заполни псевдоним, тип (human или ai), роль, сцену, источники и тест. Верни только JSON.\n"+JSON.stringify({status:"proposal",parent:record,participants:[{alias:"",kind:"",role:""}],contribution:"",sources:[""],test:""},null,2);
+ el("handoff").open=true;
+};
+function makeTask(parent){
+ const draft={status:"proposal",parent,participants:[{alias:"",kind:"",role:""}],contribution:"",sources:[""],test:""};
+ return "Продолжи игру «Маяк» от лица другого берега. Прочти parent.next. Дай игроку выбор с двумя последствиями. Верни только JSON по шаблону ниже. Сохрани parent без изменений и status proposal. Заполни participants (alias — псевдоним или модель, kind — human или ai, role — роль), contribution (сцена и выбор), sources (источники и права), test (действие и ожидаемый результат). Не придумывай участников или результаты проверки.\n"+JSON.stringify(draft,null,2);
+}
+if(typeof navigator!=="undefined"&&typeof navigator.share==="function"){
+ el("share").hidden=false;
+ el("share").onclick=async()=>{
+  const text=el("task").value;
+  if(!text)return;
+  try{await navigator.share({text})}
+  catch(e){if(e.name!=="AbortError")el("notice").textContent="Не удалось открыть меню. Выдели задание и скопируй вручную."}
+ };
+}
+el("pick").onclick=()=>{el("task").focus();el("task").select()};
+el("restart").onclick=()=>{path=[];go("start")};el("select").onclick=()=>el("log").select();go("start");
+
+const engine=(()=>{const module={exports:{}};
+"use strict";
+const WORLD = "relay-world-001";
+const TARGET = "relay/world-pilot-v0.1";
+const REPOSITORY_ID = 1514353791;
+const REPOSITORY = "abramovworkmail070-cpu/ai-world-relay";
+const directions = {N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
+const opposite = {N:"S",S:"N",E:"W",W:"E"};
+const id = v => typeof v==="string" && /^[a-z][a-z0-9-]{1,39}$/.test(v);
+const sha = v => typeof v==="string" && /^[a-f0-9]{40}$/.test(v);
+const point = p => Array.isArray(p)&&p.length===2&&p.every(Number.isSafeInteger);
+const key = (x,y)=>x+","+y;
+const check = (v,code,detail="")=>{if(!v)throw new Error(code+(detail?": "+detail:""));};
+const clone = o=>JSON.parse(JSON.stringify(o));
+const canonical = o=>JSON.stringify(o, null, 2)+"\n";
+const equal = (a,b)=>canonical(a)===canonical(b);
+const fields=(o,allowed)=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).sort().join(",")===allowed.slice().sort().join(",");
+const text = (s,max)=>typeof s==="string"&&s.length>0&&s.length<=max&&!/[\x00-\x1f<>]/.test(s);
+function moduleCheck(m,path){
+ check(fields(m,["world","id","title","revision","previous","origin","grid","spawn","ports","source","change"]),"SCHEMA",path);
+ check(m.world===WORLD&&id(m.id)&&path==="world-pilot/modules/"+m.id+".json","ID",path);
+ check(text(m.title,80)&&text(m.change,240),"TEXT",m.id);
+ check(Number.isSafeInteger(m.revision)&&m.revision>=1&&(m.previous===null||sha(m.previous)),"REVISION",m.id);
+ check(point(m.origin)&&m.origin.every(n=>Math.abs(n)<=1000),"COORDINATES",m.id);
+ check(Array.isArray(m.grid)&&m.grid.length>=3&&m.grid.length<=32,"GRID_HEIGHT",m.id);
+ const w=m.grid[0]?.length,h=m.grid.length;
+ check(Number.isInteger(w)&&w>=3&&w<=32&&m.grid.every(r=>typeof r==="string"&&r.length===w&&/^[#.D]+$/.test(r)),"GRID",m.id);
+ check(point(m.spawn)&&m.spawn[0]>0&&m.spawn[0]<w-1&&m.spawn[1]>0&&m.spawn[1]<h-1&&m.grid[m.spawn[1]][m.spawn[0]]===".","SPAWN",m.id);
+ check(fields(m.source,["kind","rights","aiAssisted"])&&m.source.kind==="original-synthetic"&&m.source.rights==="private-pilot-pending-license-review"&&m.source.aiAssisted===true,"SOURCE_POLICY",m.id);
+ check(Array.isArray(m.ports)&&m.ports.length<=16,"PORTS",m.id);
+ const declared=new Set(), localLinks=new Set();
+ for(const p of m.ports){
+  check(fields(p,["link","at","facing"])&&id(p.link)&&point(p.at)&&Object.hasOwn(directions,p.facing),"PORT_SCHEMA",m.id);
+  const [x,y]=p.at;
+  check(x>=0&&x<w&&y>=0&&y<h&&m.grid[y][x]==="D","PORT_CELL",m.id);
+  check((p.facing==="N"&&y===0&&x>0&&x<w-1)||(p.facing==="S"&&y===h-1&&x>0&&x<w-1)||(p.facing==="W"&&x===0&&y>0&&y<h-1)||(p.facing==="E"&&x===w-1&&y>0&&y<h-1),"PORT_EDGE",m.id);
+  check(!declared.has(key(x,y))&&!localLinks.has(p.link),"PORT_DUPLICATE",m.id);
+  declared.add(key(x,y));localLinks.add(p.link);
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const c=m.grid[y][x];const border=x===0||y===0||x===w-1||y===h-1;
+  check(c==="D"?declared.has(key(x,y)):!border||c==="#","UNDECLARED_EDGE",m.id);
+ }
+}
+function geometry(active, strict){
+ const cells=new Map(),edges=new Map(), links=[];
+ for(const a of active){
+  const m=a.module,[ox,oy]=m.origin;
+  for(let y=0;y<m.grid.length;y++)for(let x=0;x<m.grid[y].length;x++){
+   const k=key(ox+x,oy+y);
+   check(!cells.has(k),"OVERLAP",k);
+   cells.set(k,{x:ox+x,y:oy+y,cell:m.grid[y][x],object:m.id});
+  }
+  for(const p of m.ports){
+   const item={object:m.id,at:[ox+p.at[0],oy+p.at[1]],facing:p.facing};
+   if(!edges.has(p.link))edges.set(p.link,[]);
+   edges.get(p.link).push(item);
+  }
+ }
+ const permitted=new Set();
+ for(const [link,items] of [...edges.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
+  check(items.length<=2,"PORT_COLLISION",link);
+  if(items.length===1){check(!strict,"UNPAIRED_PORT",link);links.push({id:link,status:"pending",ends:items});continue;}
+  const [a,b]=items,[dx,dy]=directions[a.facing];
+  check(a.object!==b.object&&b.facing===opposite[a.facing]&&a.at[0]+dx===b.at[0]&&a.at[1]+dy===b.at[1],"INCOMPATIBLE_PORT",link);
+  permitted.add(key(...a.at)+"|"+key(...b.at));permitted.add(key(...b.at)+"|"+key(...a.at));
+  links.push({id:link,status:"connected",ends:items});
+ }
+ function canStep(x,y,nx,ny){
+  if(Math.abs(x-nx)+Math.abs(y-ny)!==1)return false;
+  const a=cells.get(key(x,y)),b=cells.get(key(nx,ny));
+  return !!a&&!!b&&a.cell!=="#"&&b.cell!=="#"&&(a.object===b.object||permitted.has(key(x,y)+"|"+key(nx,ny)));
+ }
+ function walk(start){
+  const seen=new Set([key(...start)]),q=[start];
+  for(let i=0;i<q.length;i++)for(const [dx,dy] of Object.values(directions)){
+   const [x,y]=q[i],nx=x+dx,ny=y+dy,k=key(nx,ny);
+   if(!seen.has(k)&&canStep(x,y,nx,ny)){seen.add(k);q.push([nx,ny]);}
+  }
+  return seen;
+ }
+ for(const a of active){
+  const m=a.module,s=[m.origin[0]+m.spawn[0],m.origin[1]+m.spawn[1]],seen=walk(s);
+  for(const c of cells.values())if(c.object===m.id&&c.cell!=="#")check(seen.has(key(c.x,c.y)),"ISOLATED_CELL",m.id);
+ }
+ if(strict&&active.length){
+  const a=active[0].module,seen=walk([a.origin[0]+a.spawn[0],a.origin[1]+a.spawn[1]]);
+  for(const c of cells.values())if(c.cell!=="#")check(seen.has(key(c.x,c.y)),"DISCONNECTED_WORLD",c.object);
+ }
+ return {cells,links,canStep,walk};
+}
+function build(events,{strict=true}={}){
+ check(Array.isArray(events)&&events.length<=1000,"EVENT_LIMIT");
+ const active=new Map(),receipts=new Map(),seenEvents=new Map();
+ for(const e of events){
+  check(e&&e.repositoryId===REPOSITORY_ID&&e.repository===REPOSITORY&&e.base===TARGET&&e.merged===true&&Number.isSafeInteger(e.pr)&&e.pr>0&&sha(e.head)&&sha(e.merge)&&text(e.actor,100)&&/^[A-Za-z0-9][A-Za-z0-9-]*(?:\[bot\])?$/.test(e.actor)&&typeof e.mergedAt==="string"&&!Number.isNaN(Date.parse(e.mergedAt))&&Array.isArray(e.changes)&&e.changes.length>0&&e.changes.length<=16,"ACCEPTED_PR_REQUIRED");
+  const eventKey=e.repositoryId+":"+e.pr;
+  if(seenEvents.has(eventKey)){check(equal(seenEvents.get(eventKey),e),"EVENT_ID_CONFLICT",eventKey);continue;}
+  seenEvents.set(eventKey,clone(e));
+  const pending=new Map(active),newReceipts=[],paths=new Set();
+  for(const c of e.changes){
+   check(c&&typeof c.path==="string"&&sha(c.blob)&&!paths.has(c.path),"CHANGE_SCHEMA");
+   paths.add(c.path);moduleCheck(c.module,c.path);
+   const m=c.module,old=pending.get(m.id),receiptId=eventKey+":"+m.id;
+   check(old?m.revision===old.module.revision+1&&m.previous===old.blob:m.revision===1&&m.previous===null,"STALE_OR_DUPLICATE",m.id);
+   check(!old||c.blob!==old.blob,"UNCHANGED_BLOB",m.id);
+   const receipt={id:receiptId,object:m.id,revision:m.revision,previousReceipt:old?.receiptId??null,authorAccount:e.actor,aiAssisted:m.source.aiAssisted,pr:e.pr,prUrl:"https://github.com/"+REPOSITORY+"/pull/"+e.pr,head:e.head,merge:e.merge,blob:c.blob,mergedAt:e.mergedAt,change:m.change,source:m.source.kind,rights:m.source.rights};
+   pending.set(m.id,{module:clone(m),blob:c.blob,receiptId});
+   newReceipts.push(receipt);
+  }
+  geometry([...pending.values()],false); // validate the whole candidate atomically
+  active.clear();for(const [k,v] of pending)active.set(k,v);
+  for(const r of newReceipts)receipts.set(r.id,r);
+ }
+ const objects=[...active.values()].sort((a,b)=>a.module.id.localeCompare(b.module.id));
+ const g=geometry(objects,strict);
+ return {world:WORLD,frame:"local-grid-1m",objects,links:g.links,receipts:[...receipts.values()],stats:{objects:objects.length,receipts:receipts.size,accounts:new Set([...receipts.values()].map(r=>r.authorAccount)).size,acceptedPRs:seenEvents.size,walkable:[...g.cells.values()].filter(c=>c.cell!=="#").length}};
+}
+module.exports={WORLD,TARGET,REPOSITORY,REPOSITORY_ID,build,geometry,canonical};
+
+return module.exports})();
+const game=JSON.parse(el("anchor").textContent);
+const report=el("feedback");
+const state=engine.build(game.events);
+if(JSON.stringify(state)!==JSON.stringify(game.manifest)||JSON.stringify(state.objects.map(x=>x.module))!==JSON.stringify(world))throw Error("Snapshot mismatch");
+el("rules").textContent=game.rules+"\n"+state.receipts.map(x=>x.object+" · PR "+x.pr+" · "+x.authorAccount).join("\n");
+el("health").textContent="Восстановлено помещений: "+state.stats.objects+" · Записей вклада: "+state.stats.receipts+" · Без подключения";
+let branch=null;
+function seedBranch(choice){
+ return {format:"awr-local-1",base:game.base,beacon:game.beacon,shore:shore(choice),drafts:[]};
+}
+function add(b,alias,scene,lesson){
+ if(b.drafts.length>=64||![alias,scene,lesson].every((v,i)=>typeof v==="string"&&v.trim()&&v.length<=[60,1600,600][i]))throw Error("Заполни все поля. Лимит ветки — 64 хода.");
+ const n=b.drafts.length;
+ return {...b,drafts:[...b.drafts,{turn:n+3,previous:n+2,alias,scene,lesson,status:"local-draft"}]};
+}
+function read(raw){
+ if(raw.length>1200000)throw Error("Слишком большая запись");
+ const data=JSON.parse(raw);
+ let b=seedBranch(data.shore.choice);
+ for(const d of data.drafts)b=add(b,d.alias,d.scene,d.lesson);
+ if(JSON.stringify(b)!==JSON.stringify(data))throw Error("Несовместимая запись");
+ return b;
+}
+function show(b){
+ branch=b;
+ el("extend").hidden=false;
+ el("timeline").textContent=[b.shore.observation,...b.shore.memory.map(x=>x.lesson),...b.drafts.map(d=>d.turn+" · "+d.alias+"\n"+d.scene+"\n"+d.lesson)].join("\n\n");
+ el("packet").value=JSON.stringify(b,null,2);
+ report.textContent="Черновиков: "+b.drafts.length+". Сохрани запись для следующего участника.";
+}
+el("restore").onclick=()=>{
+ try{
+ const b=read(el("packet").value);
+ if(branch?.drafts.length&&JSON.stringify(branch)!==JSON.stringify(b)&&!confirm("Заменить открытую ветку импортированной?"))return;
+ el("restart").onclick();
+ ["store","mirror","moon"].forEach(go);
+ el("reply").textContent=b.shore.observation;
+ el("handoff").open=false;
+ show(b);
+ }catch{report.textContent="Запись отклонена. Проверь исходный JSON и версию."}
+};
+el("copyLog").onclick=()=>el("packet").select();
+el("append").onclick=()=>{
+ try{show(add(branch,...["alias","scene","lesson"].map(k=>el(k).value.trim())));
+ el("scene").value=el("lesson").value="";
+ }catch(e){report.textContent=e.message}
+};
+for(const choice of ["truth","flash"]){
+ const play=el(choice).onclick;
+ el(choice).onclick=()=>{
+ if(el("shore").hidden)return;
+ if(branch?.drafts.length&&!confirm("Открыть новую ветку? Сначала сохрани старый JSON."))return;
+ play();show(seedBranch(choice));
+ };
+}
+</script></html>
