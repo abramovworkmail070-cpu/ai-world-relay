@@ -93,9 +93,9 @@ a.receive(second);if(a.send()!==second)throw Error("sync");
 return [await a.verify(),await b.verify(),rejects,JSON.parse(second).log.map(e=>e.author)]
 };
 async function verifyCrypto(html,crypto){
- const el=()=>({style:{},addEventListener(){},showModal(){},getContext(){return new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(a,k)=>a[k]??(()=>{})})}});
+ const el=()=>({style:{},appendChild(){},before(){},addEventListener(){},showModal(){},getContext(){return new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(a,k)=>a[k]??(()=>{})})}});
  const els={},db=new Map();
- const env={crypto,innerWidth:440,innerHeight:900,devicePixelRatio:2,window:{},navigator:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener(){}},addEventListener(){},setInterval(){},requestAnimationFrame(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)}};
+ const env={crypto,innerWidth:440,innerHeight:900,devicePixelRatio:2,window:{},navigator:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener(){}},addEventListener(){},setInterval(){},cancelAnimationFrame(){},requestAnimationFrame(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)}};
  const src=html.split("<script>")[1].split("</script>")[0];
  const run=new Function(...Object.keys(env),"db",src+`
  return (async()=>{
