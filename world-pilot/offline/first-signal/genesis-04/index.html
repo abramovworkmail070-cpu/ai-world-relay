@@ -93,12 +93,18 @@ function record(base,name){
  if(!n)d.bridge={action:"repair",tick:1};
  return {...base,drafts:[...base.drafts,d]};
 }
+function sameRecord04(a,b){
+ if(a===b)return true;
+ if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+ const keys=Object.keys(b);
+ return Object.keys(a).length===keys.length&&keys.every(k=>Object.hasOwn(a,k)&&sameRecord04(a[k],b[k]))
+}
 function readSave(raw){
  if(raw.length>16000)throw Error();
  const data=JSON.parse(raw);
  if(!Array.isArray(data.drafts)||!data.drafts.length||data.drafts.length>2)throw Error();
  let b=seed;for(const d of data.drafts)b=record(b,d.alias);
- if(JSON.stringify(data)!==JSON.stringify(b))throw Error();
+ if(!sameRecord04(data,b))throw Error();
  return b;
 }
 function wall(x,z){if(x===12&&z===2)return false;return rooms.some(([o,g])=>g[z]?.[x-o]==="#")}
@@ -239,15 +245,31 @@ function saveHere(){
  }).catch(()=>{broken=true}).finally(()=>{pending--;status()});
  return true
 }
+function bring04(){
+ show('<h1>Мой первый сигнал</h1><p>Выбери сам файл signal-2.json в «Файлах». Смены откроются в новом профиле. Старый мир останется на месте.</p><input type="file" id="source04" accept=".json,application/json"><button id="review04" class="hot">Проверить смены</button><p id="notice" role="status"></p><button id="cancel">Назад</button>');
+ $("cancel").onclick=entry;
+ $("review04").onclick=async()=>{
+  const el=$("source04"),note=$("notice"),f=el.files[0];
+  try{
+   check(f&&f.size<30000);
+   const b=readSave(await f.text());
+   if(el!==$("source04")||el.files[0]!==f||busy)return;
+   issue04(b)
+  }catch{note.textContent="Выбери исходный JSON одной или двух смен. Ничего не записано."}
+ }
+}
+function issue04(history){
+ if(busy)return;
+ const token=pack(bytes(32));
+ show('<h1>Сохрани ключ</h1><p id="summary04"></p><p>Скопируй ключ в менеджер паролей отдельно от файла .awr. Без ключа восстановить копию нельзя.</p><textarea id="token" readonly></textarea><button id="start" class="hot">Ключ сохранён · начать</button><button id="cancel">Отмена</button><p id="notice"></p>');
+ $("summary04").textContent=history?"Смены · "+history.drafts.length+" · "+history.drafts.map(d=>d.alias).join(" / "):"Новый мир";
+ $("token").value=token;$("token").onclick=e=>e.target.select();
+ $("start").onclick=()=>enter(token,history?"history":"new",history);$("cancel").onclick=entry
+}
 function entry(){
- show('<h1>Genesis · Мир № 001</h1><p>Два берега · офлайн. Жители доступны после двух смен. Обмен планами вручную. Храни новую копию .awr отдельно от старой. Старый мир откроется в отдельной копии. Для новых берегов скачай обновлённый файл .awr и сохрани ключ. Храни его отдельно от зашифрованного файла. Без ключа восстановить мир нельзя.</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Перенос на другое устройство · выбери файл .awr и введи ключ выше.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><p id="notice"></p>');
+ show('<h1>Genesis 04 · Два берега</h1><p>Перенос из «Первого сигнала» создаст отдельный профиль. Файл JSON содержит только смены.</p><button class="hot" id="bring04">Перенести signal-2.json</button><p>Уже есть ключ Genesis?</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Перенос на другое устройство · выбери файл .awr и введи ключ выше.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><p id="notice"></p>');
  if(!globalThis.crypto?.subtle){$("notice").textContent="Нужен браузер с Web Crypto на защищённой странице.";return}
- $("create").onclick=()=>{
-  const token=pack(bytes(32));
-  show('<h1>Сохрани ключ</h1><p>Скопируй его в менеджер паролей. Любой, у кого есть ключ и файл, может открыть мир.</p><textarea id="token" readonly></textarea><button id="start" class="hot">Ключ сохранён · начать</button><button id="cancel">Отмена</button><p id="notice"></p>');
-  $("token").value=token;$("token").onclick=e=>e.target.select();
-  $("start").onclick=()=>enter(token,"new");$("cancel").onclick=entry
- };
+ $("create").onclick=()=>issue04(null);$("bring04").onclick=bring04;
  $("unlock").onclick=()=>enter($("secret").value.trim(),"open");
  $("recover").onclick=()=>enter($("secret").value.trim(),"file",$("portable").files[0])
 }
@@ -274,9 +296,17 @@ async function enter(code,mode,file){
   let raw=old;
   if(mode==="open"&&old===null)raw=localStorage.getItem(id.replace(prefix,"awr.evolution.003."))??localStorage.getItem(id.replace(prefix,"awr.genesis.001."))??localStorage.getItem(id.replace(prefix,"awr.coast.v2."))??localStorage.getItem(id.replace(prefix,"awr.private.v1."));
   if(mode==="file"){check(file&&file.size<135000);raw=await file.text()}
+  if(mode==="history"){
+   const story=readSave(JSON.stringify(file));
+   const initial={schema:4,serial:1,town:{people:[],mail:[]},slots:{home:{x:26,z:2.5,yaw:story.drafts.length===2?-1.85:-.48,s:story.drafts.length+2,base:story}},archive:[],islands,growth:[],ledger:[]};
+   raw=await seal(key,JSON.stringify(initial))
+  }
   const data=mode==="new"?null:await openBox(key,raw);
   check(note===$("notice")&&localStorage.getItem(id)===old);
-  if(raw&&old===null)localStorage.setItem(id,raw);
+  if(raw&&old===null){
+   const write=()=>{check(note===$("notice")&&localStorage.getItem(id)===null);localStorage.setItem(id,raw);check(localStorage.getItem(id)===raw)};
+   if(navigator.locks)await navigator.locks.request(id,write);else write()
+  }
   storageId=id;vaultKey=key;head=raw;
   if(data){
    slots=data.slots;archive=data.archive;serial=data.serial;
@@ -1061,7 +1091,7 @@ function frame(t){if(!active)return;
 function menu(){if(!active||writingPort)return;if(trip){dock();return}
  reset();const ok=saveHere();
  show('<h1>Первый сигнал</h1><p>'+(slot===homeKey?"Мой мир":"В гостях")+' · '+(ok?"Защищённое автосохранение":"Хранилище недоступно")+'</p><p>Корабль теряет берег в тумане. Вдвоём вы можете его спасти.</p><p><b>1 · Смотритель.</b> Пройди из убежища на склад, укрепи мост и включи маяк.</p><p><b>2 · Связист.</b> Прими файл смены и направь свет на корабль.</p><button class="hot" id="go">'+(s?"Продолжить":"Выйти на смену")+'</button>'+(slot===homeKey?'<button id="load">В гости по JSON</button>':'')+((slot===guestKey||readSlot(guestKey))?'<button id="swap">'+(slot===guestKey?'Вернуться домой':'Продолжить в гостях')+'</button>':'')+'<p id="warn"></p><p>Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.</p>');
- privateMenu();if(s===4&&slot===homeKey)for(const id of Object.keys(islands).sort()){
+ privateMenu();if(s===4&&slot===homeKey)$("warn").textContent="Корабль в бухте · две смены. Скачай защищённую копию .awr.";if(s===4&&slot===homeKey)for(const id of Object.keys(islands).sort()){
  const b=document.createElement("button");b.textContent="На остров · "+id;b.onclick=()=>sail(id);$("warn").before(b)}
  $("go").onclick=()=>card.close();if(base.drafts.length){const b=document.createElement("button");b.textContent="Поделиться сменой · открытый JSON";b.onclick=end;$("warn").before(b)}if($("load"))$("load").onclick=receive;if($("swap"))$("swap").onclick=()=>{if(switchTo(slot===homeKey?guestKey:homeKey))menu();else $("warn").textContent="Не удалось переключиться. Твоя игра осталась открыта."}
 }
