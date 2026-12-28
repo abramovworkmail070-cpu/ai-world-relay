@@ -1,0 +1,6 @@
+# Genesis 27.1 · Mobile controls hotfix
+Base: Genesis 27, fc62193b4c892e4636782f97af4e44a9ab6fc6c7. The guest starter and relay formats remain unchanged, no shared-world state migration. Swipe right rotates right; swipe left rotates left. Pointer release, cancellation, lost capture, second finger and hidden-tab resets are handled. Coarse-pointer devices use a lower render pixel ratio (1.25) and no MSAA; frame-time cap increases from 60 ms to 100 ms. Perceived responsiveness on physical iOS is not yet measured. Use the existing joystick for movement, drag the scene for look.
+
+Run `node test.cjs`. Existing four regression scenarios and a 16-assertion control test each for coarse and fine pointers passed in V8 with mocked browser/WebGL, not on physical iOS. The original source failed direction regression. Live browser sessions timed out; no live play or Safari acceptance claimed. Guest changes remain temporary; export the relay before leaving.
+
+Separate public static test preview in the existing Supabase project: https://livecodes.io/?mode=result&config=https://nxwcbaomhbypwdrjttuw.supabase.co/functions/v1/awr-genesis27-controls/shore27-1.json . Previous awr-beacon v17 untouched. The edge function only serves static config and HTML; no database or writes.
