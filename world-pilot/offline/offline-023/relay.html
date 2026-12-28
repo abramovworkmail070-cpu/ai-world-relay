@@ -1,0 +1,838 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';frame-src 'self'; connect-src 'none';base-uri 'none';form-action 'none'"><title>AI World Relay · Offline 23</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4ff;background:#050e1d;font:16px/1.48 system-ui}main{max-width:680px;margin:auto;padding:26px 18px 70px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:700 12px monospace;letter-spacing:2px;color:#90ece3}header span{color:#ffbd75}h1{font-size:clamp(32px,7vw,46px);margin:18px 0 6px;line-height:1.12;letter-spacing:-1px}h2{font-size:22px;margin:6px 0}p{margin:10px 0;color:#c2d6e8}small,footer{color:#a1bbd1;font-size:14px}section,details{margin:16px 0;border-radius:20px;background:#0d2035;border:1px solid #253e57;padding:16px}canvas{width:100%;height:auto;border-radius:15px;display:block;background:linear-gradient(#050c20,#174466)}button,input,textarea,select{border:1px solid #476078;border-radius:12px;padding:12px;font:inherit;width:100%;background:#102a43;color:#fff;margin:6px 0}button,summary{font-weight:650;cursor:pointer}button:disabled{opacity:.48;cursor:default}.hot{background:#ffbf72;border-color:transparent;color:#132338}#state,#result{color:#9debd9}#stop{width:auto}textarea{height:92px;font:14px monospace}label{display:block;color:#a8c9dd;margin-top:12px}summary{color:#99e5e3}#stamp{color:#ffcf90}ol{padding-left:22px}li{margin-bottom:8px}code{overflow-wrap:anywhere}button:focus-visible{outline:2px solid #95f4e3}[hidden]{display:none!important}
+details{padding:13px 15px;margin:12px 0}section{margin:12px 0}summary{padding:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui;color:#d5ecff}#hint{font-weight:550;color:#fff}#state{display:block;font-size:14px}#stop{width:100%}#packet{font:14px monospace}#result{font-weight:700}
+main{padding:18px 16px}h1{margin:18px 0}#route{color:#99e5e3;font-size:24px;margin:0}#more{border:0;background:transparent;padding:0}#more>summary{text-align:center;list-style:none;padding:12px}#more>summary::-webkit-details-marker{display:none}#more[open]>summary:after{content:" −"}#hint{margin:6px 0 12px}header{font-size:11px;letter-spacing:1px}#stop{background:transparent}
+#route{font:600 14px system-ui;color:#91caca}#mission{font-size:21px;font-weight:750;line-height:1.2;margin:8px 0}#delta{display:block;color:#ffcf91;font-size:15px}#hint{font-size:16px;line-height:1.37;margin:9px 0}#meter{display:block;height:7px;overflow:hidden;border-radius:8px;background:#263f55;margin:10px 0}#fill{display:block;height:100%;background:#90ece3}#keep,#stop{width:49%;font-size:15px;padding:10px 2px}#stop{float:right}#active small{display:block;clear:both;font-size:13px}h1{font-size:clamp(25px,6.8vw,38px);margin:12px 0}header{padding-right:28px;letter-spacing:.5px}main{padding:14px}section{padding:14px}#saved{overflow-wrap:anywhere}#people{padding:10px;font-size:15px;overflow-wrap:anywhere}#people details{padding:8px}#people pre{max-height:270px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui}#by{color:#92e7da;overflow-wrap:anywhere}#people button{white-space:normal;overflow-wrap:anywhere}#problem{color:#ffc57f}#sky{touch-action:pan-y}#turn{width:auto;font-size:13px;padding:5px 10px;margin-left:6px}#safe{font-size:13px}header{padding-right:0}header #lang{width:auto}#version{display:none}#join{background:transparent;border:0;text-align:center;padding:0;margin:6px 0 0}#join[open]{text-align:left}#keep,#stop{border:0;background:transparent;color:#a1bbd1}#pass{color:#97f2e7}#go,#grow,#pass{font-size:18px}#by{font-size:13px}#relayBox{margin-top:12px}#more>summary{padding:4px}#intro20{display:none;font-size:15px;line-height:1.35;margin:10px 0;padding-left:22px}#intro20 li::marker{font-weight:700;color:#90ece3}#commons:has(#enter18:not([hidden])) #intro20{display:block}#commons:has(#enter18:not([hidden])) :is(#district,#shoreKind,#objective,#progress20){display:none}#intro20 span{display:none}html[lang="ru"] #intro20 span[lang="ru"]{display:inline}html[lang="en"] #intro20 span[lang="en"]{display:inline}html[lang="es"] #intro20 span[lang="es"]{display:inline}html[lang="zh"] #intro20 span[lang="zh"]{display:inline}.i21 span{display:none}html[lang="ru"] .i21 span[lang="ru"]{display:inline}html[lang="en"] .i21 span[lang="en"]{display:inline}html[lang="es"] .i21 span[lang="es"]{display:inline}html[lang="zh"] .i21 span[lang="zh"]{display:inline}#walk{position:fixed;inset:0;z-index:101;background:linear-gradient(#041028,#285478 31%,#ffa97b 46%,#36748b 48%,#112438);touch-action:none}#vista{width:100%;height:100%;touch-action:none}#map21,#make21,#pad,#hud21{position:absolute;width:auto}#map21{top:12px;left:14px}#hud21{left:14px;top:82px;padding:12px 16px;background:#061626df;border-radius:16px;max-width:90%;overflow-wrap:anywhere}#info21{color:#ffcf91}#pad{bottom:9%;left:5%;width:108px;height:108px;background:#0b2138aa;border:2px solid #fff9;border-radius:50%;touch-action:none}#nub{width:42px;height:42px;background:#a0f4eb;border-radius:50%;margin:31px}#make21{bottom:11%;right:4%;max-width:50%}#create21{border:0;padding:0;text-align:center}#source21{color:#97e6dd;background:transparent;border:0}</style></head><body><main><header>AI WORLD RELAY <span id="version"></span> · OFFLINE 23<select id="lang" aria-label="Language / Язык" style="background:#102a43;color:#fff;max-width:145px;border:1px solid #476078;border-radius:12px;padding:8px;font-size:16px;margin:6px 0"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option></select></header>
+<h1>Возвращение домой</h1><canvas id="sky" width="1000" height="460" aria-label="Маяк и планета"></canvas>
+<div style="display:flex;align-items:center;justify-content:space-between"><small>2D · AI World Relay</small><button hidden class="i21" id="tour21" style="width:auto;padding:8px 14px;color:#90ece3"><span lang="ru">Гулять в 3D →</span><span lang="en">Walk in 3D →</span><span lang="es">Pasear en 3D →</span><span lang="zh">3D 漫步 →</span></button></div><section id="commons" hidden>
+<div id="shoreKind" style="color:#90ece3;font-size:14px"></div>
+<h2 id="district"></h2><div id="progress20" style="background:#243e55;border-radius:6px;overflow:hidden"><div id="bar18" style="height:6px;background:#90ece3;width:0"></div></div>
+<ol id="intro20"><li><span lang="ru">Исследуй общий мир людей и ИИ. С карты можно спуститься на берег в 3D.</span><span lang="en">Explore a world built by people and AI. Walk the coast in 3D.</span><span lang="es">Explora en 3D un mundo de personas e IA.</span><span lang="zh">探索人类与 AI 共建的世界，走进 3D 海岸。</span></li><li><span lang="ru">Построй дом и передай маяк. Другие смогут продолжить с твоего места.</span><span lang="en">Build a home and pass the beacon. Others can continue where you left off.</span><span lang="es">Construye una casa y pasa el faro. Otros pueden continuar.</span><span lang="zh">建一座房子，传递灯塔，让他人接着建设。</span></li><li><span lang="ru">Создай свой мир. Открой код, измени его и поделись своей версией.</span><span lang="en">Create your world. Read the code, change it and share your version.</span><span lang="es">Crea tu mundo. Abre el código, modifícalo y comparte tu versión.</span><span lang="zh">创建自己的世界，阅读并修改代码，分享你的版本。</span></li></ol><p id="objective"></p><output id="notice18" style="color:#ffcb86;display:block" aria-live="polite"></output>
+<button id="enter18" class="hot">Войти в мир</button><button id="build18" class="hot" hidden>Развить мир</button><button id="share18" hidden>Передать маяк</button>
+<details id="create21"><summary class="i21"><span lang="ru">Создать свой мир</span><span lang="en">Create your world</span><span lang="es">Crear mi mundo</span><span lang="zh">创建世界</span></summary><input id="seed21" placeholder="NOVA-01" maxlength="24" aria-label="World ID"><small class="i21"><span lang="ru">3–24 латинские буквы, цифры или дефис. Тот же код откроет местную копию. Сохрани снимок перед выходом.</span><span lang="en">Use 3–24 letters A–Z, digits or hyphens. Reuse the code for this local copy. Export before leaving.</span><span lang="es">Usa 3–24 letras A–Z, números o guiones. Guarda una copia antes de salir.</span><span lang="zh">输入 3–24 位英文字母、数字或连字符。同一代码打开本地副本，退出前请导出。</span></small><button id="new21" class="i21"><span lang="ru">Открыть личный берег</span><span lang="en">Open personal coast</span><span lang="es">Abrir mi costa</span><span lang="zh">打开个人海岸</span></button></details><textarea id="link18" aria-label="URL" readonly hidden style="height:72px"></textarea>
+<small id="policy18"></small><div id="log18" style="line-height:1.75;font-size:14px;color:#99e5e3"></div></section><section id="local18"><small id="world21"></small><h2 id="route"></h2><div id="mission"></div><div id="meter" hidden><span id="fill"></span></div><output id="delta"></output><p id="hint" aria-live="polite"></p>
+<button class="hot" id="go"><span class="i21"><span lang="ru">Начать эстафету</span><span lang="en">Start a relay</span><span lang="es">Iniciar relevo</span><span lang="zh">开始接力</span></span></button><p><span class="i21"><span lang="ru">Построй дом и передай берег дальше. Сохрани файл до выхода. Общий берег живёт отдельно.</span><span lang="en">Build a home and pass the shore on. Save before leaving. The online shore is separate.</span><span lang="es">Construye una casa y pasa la costa. Guarda antes de salir. La costa en línea es independiente.</span><span lang="zh">建一座房子，传递海岸。退出前请保存。线上海岸独立运行。</span></span></p><details id="join"><summary>Принять маяк</summary><p id="inv"></p><button class="hot" id="visit" hidden>Продолжить в гостях</button><details><summary>Посмотреть авторов</summary><pre id="previewNames" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><label><span class="i21"><span lang="ru">Открой файл как данные. Не запускай чужой HTML.</span><span lang="en">Import as data. Never run unknown HTML.</span><span lang="es">Importa como datos. No ejecutes HTML desconocido.</span><span lang="zh">仅导入数据。请勿运行陌生的 HTML。</span></span><input type="file" id="file23" accept=".json,.html,.txt"></label><textarea id="incoming" maxlength="47000" aria-label="Код эстафеты" placeholder="Вставь сообщение или код эстафеты"></textarea><button id="parseRelay">Проверить код</button></details>
+<div id="active" hidden><button class="hot" id="all">Найти путь</button><button class="hot" id="grow" hidden>Развить мир</button><button id="pass">Передать маяк</button><small>Копия для гостя с постройками и псевдонимами этого цикла, включая спорные.</small><div id="relayBox" hidden><p><span class="i21"><span lang="ru">Передай скачанный HTML или скопируй код ниже в «Принять маяк». В нём есть псевдонимы.</span><span lang="en">Share the HTML or paste this code into Receive the beacon. Includes aliases.</span><span lang="es">Envía el HTML o pega el código en Recibir el faro. Incluye alias.</span><span lang="zh">分享 HTML 或将下方代码粘贴到接收灯塔。含昵称。</span></span></p><button id="capsule">JSON ↓</button><textarea readonly id="outgoing" aria-label="Передача"></textarea><output id="sent"></output></div><output id="by"></output><details id="people"><summary id="caption">Вклад и память</summary>
+<p>Одна постройка даёт 100 единиц вклада. Первая отмечена как основание. Укажи соавтора до следующего шага.</p>
+<label>Твой псевдоним<input id="nick" placeholder="Гость" maxlength="24"></label>
+<label>ИИ, если помогал<input id="partner" placeholder="Необязательно" maxlength="24"></label>
+<label>Доля ИИ<select id="portion"><option value="50">50%</option><option value="40">40%</option><option value="60">60%</option></select></label>
+<small>Латиница, цифры, дефис и _. Псевдонимы и роли не проверяются. Одинаковые имена одной роли суммируются.</small>
+<output id="problem"></output><div id="review" hidden><p id="dispute"></p><div id="options"></div><button id="later">Следующий спор</button></div>
+<h3>Всего / за 90 дней</h3><pre id="totals"></pre>
+<details><summary>Последние 100 построек</summary><pre id="events"></pre></details>
+<output id="security"></output><button id="rescan">Проверить журнал</button>
+<details hidden><summary>Перенести вклад</summary><p>Снимок содержит псевдонимы и все варианты. Решения по спорам остаются на устройстве. После переноса спор можно решить заново.</p>
+<button id="downloadBook">Скачать снимок</button><button id="exportBook">Выделить текст снимка</button>
+<label>Вставь снимок этого мира<textarea id="transfer" maxlength="1000000"></textarea></label>
+<button id="inspect">Сверить</button><pre id="summary"></pre><button id="accept" hidden>Добавить в мою копию</button></details>
+<details hidden><summary>Связь с узлом</summary><p>Только в веб-сборке. Пока берег открыт, проверять версию на этом сайте каждые 5 минут. Сервер увидит IP и обычные данные запроса. Журнал остаётся здесь.</p><button hidden disabled id="link">Разрешить связь с этим сайтом</button><output id="net"></output></details></details><button id="keep" hidden>Отчёт ↓</button><button id="stop">Выйти</button><small><span hidden id="memory"></span></small><output id="saved" aria-live="polite"></output></div></section><div hidden id="stage" style="position:fixed;inset:0;background:#071730;z-index:99"><button id="return3" style="height:54px;margin:0">← Вернуться на берег</button><iframe title="Первый сигнал" id="frame3" style="border:0;width:100%;height:calc(100% - 54px)"></iframe></div>
+<details id="more"><summary>Ещё</summary><label hidden><input id="mode18" type="checkbox" style="width:auto"> Мой мир</label><section id="classic"><button id="launch3" style="background:none;border:0;color:#90ece3;width:auto;font-size:14px;padding:10px 0;margin:0">Открыть 3D · Первый сигнал →</button><small>Склад, мост и маяк. У этого эпизода своё сохранение.</small><button id="save3">Скачать 3D-эпизод</button><button hidden id="saveBoth">Скачать оба мира одним файлом</button></section><small id="safe"></small><button id="turn">Сменить ракурс</button><div hidden id="localTools18"><output id="state">До запуска расчёт выключен</output><small id="graphics"></small>
+<div id="extra" hidden><details><summary>Как выбран путь?</summary><small id="stamp"></small><h2 id="name"></h2><p id="stats"></p><p id="goal"></p><p id="frontier"></p>
+<p id="result"></p><p id="why"></p><ol id="log"></ol></details>
+<details id="exchange"><summary>Обменяться результатами</summary><p>Выбери сектор, рассчитай его и скопируй строку ниже. Или вставь строку другого участника с тем же кодом мира и циклом.</p><label for="sector">Сектор</label><select id="sector"></select><button id="calc">Рассчитать сектор</button><label for="packet">Строка для обмена</label><textarea id="packet" maxlength="1024" spellcheck="false"></textarea><button id="verify">Проверить и учесть</button><output id="note" aria-live="polite"></output><p id="shield"></p><small id="policy"></small><p>Не вставляй ключи и сохранения. Авторство отчёта не проверяется. Отчёт не меняет чужую историю.</p></details>
+</div>
+<details id="settings"><summary>Открыть другой мир</summary><label for="code">Общий код · от 3 до 24 знаков</label><input id="code" maxlength="24" autocomplete="off" spellcheck="false"><small>Латинские буквы, цифры и дефис. Код виден в отчётах. Не вводи пароль. Для смены мира сначала нажми «Выйти».</small></details>
+<details><summary>Карта и правила мира</summary><label for="quality">Качество карты</label><select id="quality"><option value="auto">Автоматически</option><option value="low">Экономно</option><option value="high">Подробно</option></select><p>В этой истории четыре подготовленных дома принимают один катер. Запасы и дома относятся только к твоей копии. Берег выбирает самый дефицитный ресурс и добавляет 18 единиц за постройку. До 12 построек. Отчёт не восстанавливает мир. Каждые 12 циклов появляется станция. За последние 12 циклов каждые 150 единиц энергии, воды и связи дают по одной панели, ёмкости и спутнику. Старое оборудование выбывает по мере обновления запасов.</p><p id="help"></p><p>Отчёты остаются во вкладке до смены цикла, остановки или перезагрузки. Никто не получает доступ к твоему устройству. Сайт может получать технические данные соединения.</p></details>
+<details><summary>Как развивать мир · людям и ИИ</summary><pre id="guide"></pre><button id="manual">Скачать инструкцию</button><button id="worker">Скачать программу расчёта</button><button id="test">Проверить эту версию</button><output id="tested" aria-live="polite"></output></div></details><footer>Каждый сам решает, участвовать ли в обмене. Изменения кода и общей истории требуют отдельного согласия.</footer><button class="i21" id="source21"><span lang="ru">Открыть код</span><span lang="en">Open source code</span><span lang="es">Abrir código</span><span lang="zh">打开代码</span></button><div hidden id="sourceBox"><textarea id="code21" readonly aria-label="HTML"></textarea><button id="download21">↓ HTML</button><small class="i21"><span lang="ru">Меняй свою копию. Для отдельной публикации подключи свой сервер. Встроенный адрес ведёт на общий берег.</span><span lang="en">Edit your copy. Use your own backend for a fork. The built-in endpoint writes to the shared coast.</span><span lang="es">Modifica tu copia y usa tu propio servidor. El original apunta a la costa común.</span><span lang="zh">修改副本时请使用自己的服务器，内置地址连接共同海岸。</span></small></div><p><a style="color:#90ece3" target="_blank" rel="noopener noreferrer" href="https://livecodes.io/?mode=result&config=https://nxwcbaomhbypwdrjttuw.supabase.co/functions/v1/awr-beacon/global.json"><span class="i21"><span lang="ru">Общий берег онлайн ↗</span><span lang="en">Online shore ↗</span><span lang="es">Costa en línea ↗</span><span lang="zh">线上海岸 ↗</span></span></a></p></main><div hidden id="walk" tabindex="0"><canvas id="vista"></canvas><button id="map21" class="i21"><span lang="ru">← Карта</span><span lang="en">← Map</span><span lang="es">← Mapa</span><span lang="zh">← 地图</span></button><div id="hud21"><div id="sign21"></div><small id="info21"></small></div><div id="pad"><div id="nub"></div></div><button id="make21" class="hot i21"><span lang="ru">Развить мир</span><span lang="en">Grow the world</span><span lang="es">Desarrollar el mundo</span><span lang="zh">建设世界</span></button></div>
+<script>
+"use strict";
+const initialHTML="<!doctype html>"+(document.documentElement?.outerHTML||"").replace(/(^<html[^>]*><head><meta charset="utf-8">)<meta name="relay-data" content="[^"]*">/i,"$1");const el=id=>document.getElementById(id);
+const locale=(function setup(data){
+ const codes=Object.keys(data.names),preferred=(globalThis.navigator?.language||'ru').split('-')[0];
+ let lang=codes.includes(preferred)?preferred:'en';
+ try{const x=localStorage.getItem('awr-language');if(codes.includes(x))lang=x}catch{}
+ const originals=new WeakMap();
+ function tr(raw){
+ if(lang==='ru'||!/[а-яё]/i.test(raw))return raw;
+ for(const row of data.rows)if(raw.includes(row[0]))raw=raw.replaceAll(row[0],()=>row[codes.indexOf(lang)]||row[0]);
+ return raw
+ }
+ function paint(node){
+ if(node.nodeType===3){
+ if(!node.parentElement||node.parentElement.closest('script,style,textarea,pre#guide,select#lang,#credits,.i21,#intro20,#hud21'))return;
+ const prev=originals.get(node),raw=prev&&prev.last===node.data?prev.raw:node.data;
+ if(!/[а-яё]/i.test(raw))return;
+ const last=tr(raw);originals.set(node,{raw,last});if(node.data!==last)node.data=last;return
+ }
+ if(node.nodeType!==1||node.matches('script,style,select#lang'))return;
+ if(node.placeholder){const raw=originals.get(node)?.raw||node.placeholder;originals.set(node,{raw});node.placeholder=tr(raw)}
+ if(node.matches("textarea"))return;for(const child of node.childNodes)paint(child)
+ }
+ function update(){
+ document.documentElement.lang=lang;
+ const select=document.getElementById("lang");
+ if(select)select.value=lang;
+ paint(document.body)
+ }
+ document.addEventListener('change',e=>{
+ if(e.target.id!=='lang'||!codes.includes(e.target.value))return;
+ lang=e.target.value;try{localStorage.setItem('awr-language',lang)}catch{}update()
+ });
+ if(document.body&&globalThis.MutationObserver){
+ new MutationObserver(list=>{for(const r of list){if(r.type==='characterData')paint(r.target);else for(const item of r.addedNodes)paint(item)}const sel=document.getElementById('lang');if(sel&&sel.value!==lang)sel.value=lang}).observe(document.body,{subtree:true,characterData:true,childList:true});
+ update()
+ }
+ return {tr,get:()=>lang}
+})({"names":{"ru":"Русский","en":"English","es":"Español","zh":"简体中文"},"rows":[["Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.","Open or paste this episode’s JSON to preview it. Only the guest slot will be replaced.","Abre o pega el JSON para revisarlo. Solo se reemplazará la visita anterior.","打开或粘贴本章的 JSON 进行预览。只会替换访客存档。"],["Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.","The captain sent a recording. Three stars flashed back in rhythm. Who answered from the dark?","El capitán envió una grabación. Tres estrellas respondieron al mismo ritmo. ¿Quién contestó desde la oscuridad?","船长传来录音。三颗星以同样的节奏闪烁。是谁在黑暗中回应？"],["Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.","Move on the left. Drag to turn. Desktop controls are WASD, arrows and E. Save a finished shift as JSON.","Muévete a la izquierda y desliza para girar. En ordenador usa WASD, flechas y E. Guarda el turno en JSON.","左侧移动，滑动转向。电脑可用 WASD、方向键和 E。完成后可保存为 JSON。"],["После шторма три катера ждут у маяка. Подготовь дома, чтобы семьи смогли вернуться. Каждые четыре дома встречают один катер.","Three boats are waiting after the storm. Build four homes to bring in one boat. Then pass the beacon to someone else.","Tres barcos esperan tras la tormenta. Prepara cuatro casas para que llegue un barco. Después pasa el faro a otra persona.","风暴过后，三艘船在等待。每建四座房子就能接回一艘船。然后把灯塔传给下一个人。"],["Передаются код мира, постройки и псевдонимы этого цикла, включая спорные. Получатель продолжит на своей копии.","Shares the world code, buildings and aliases for this cycle, including disputes. The recipient gets a separate copy.","Se comparten el código, los edificios y los alias de este ciclo, incluso los disputados. El destinatario recibe una copia independiente.","分享本轮世界代码、建筑、昵称和争议。对方会收到独立副本。"],["Одна постройка даёт 100 единиц вклада. Первая отмечена как основание. Укажи соавтора до следующего шага.","Each building gives 100 points. The first is marked as the foundation. Add a coauthor before the next step.","Cada edificio aporta 100 puntos. El primero marca la fundación. Añade un coautor antes del siguiente paso.","每座建筑计 100 分。首座标为奠基。下一步前可添加合作者。"],["Каждый сам решает, участвовать ли в обмене. Изменения кода и общей истории требуют отдельного согласия.","Sharing is optional. Changing code or shared history requires separate consent.","Compartir es opcional. Cambiar el código o la historia común requiere otro consentimiento.","分享完全自愿。更改代码或共同历史需要另行同意。"],["Латиница, цифры, дефис и _. Псевдонимы и роли не проверяются. Одинаковые имена одной роли суммируются.","Use A–Z, numbers, - or _. Aliases and roles are unverified. Matching names in the same role are grouped.","Usa A–Z, números, - o _. Los alias y roles no se verifican. Se agrupan alias iguales del mismo rol.","只用英文字母、数字、- 或 _。昵称和角色未经验证。同角色同名者合并统计。"],["Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.","Choose an alias without personal details. Names are unverified.","Elige un alias sin datos personales. No se verifica la identidad.","请选择不含个人信息的昵称。身份未经验证。"],["«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.","Dawn has docked. All 12 families are home. The beacon still shines for others.","Alba llegó al muelle. Las 12 familias están en casa. El faro sigue brillando.","晨曦号靠岸了。12 户家庭全部回家。灯塔仍为他人照亮前路。"],["Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.","Local draft. Copy the text to share aliases and moves.","Borrador local. Copia el texto para compartir alias y turnos.","本地草稿。复制文本即可分享昵称和行动。"],["Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.","Pass this episode and JSON to the next keeper. Look for three lights.","Pasa el episodio y el JSON al siguiente participante. Busca tres luces.","将本章和 JSON 交给下一位守塔人。留意三道光。"],["Копия для гостя с постройками и псевдонимами этого цикла, включая спорные.","Shares a separate copy with this cycle’s buildings and aliases, including disputes.","Comparte una copia con edificios y alias del ciclo, incluso los disputados.","分享本轮建筑和昵称的独立副本，包括争议记录。"],["Передай сообщение целиком. В нём ссылка на мир и код этой смены.","Send the entire message with the link and turn code.","Envía todo el mensaje con el enlace y el código.","请发送包含链接和接力码的完整消息。"],["Сохранение на устройстве неполное. Скопируй снимок до закрытия.","Storage incomplete. Export before closing.","Guardado incompleto. Exporta antes de cerrar.","存储不完整。关闭前请导出。"],["Нужна запись из «Первого сигнала» с одной или двумя сменами.","Expected a First Signal file with one or two shifts.","Se necesita un archivo de Primera señal con uno o dos turnos.","请选择包含一班或两班记录的《第一个信号》文件。"],["Корабль теряет берег в тумане. Вдвоём вы можете его спасти.","A ship is lost in fog. Together you can guide it home.","Un barco se pierde en la niebla. Juntos podéis guiarlo a casa.","一艘船在雾中迷航。你们可以一起引导它回家。"],["Псевдонимы не проверены. Заменится только гостевая игра.","Aliases unverified. Only the guest slot changes.","Alias sin verificar. Solo cambia la visita.","昵称未经验证。只更改访客存档。"],["Не удалось проверить приглашение. Свой берег доступен.","Invalid invitation. Your own coast is available.","Invitación no válida. Tu costa está disponible.","邀请无效。仍可进入自己的海岸。"],["Пройди из убежища на склад, укрепи мост и включи маяк.","Reach the warehouse, repair the bridge and light the beacon.","Ve al almacén, repara el puente y enciende el faro.","前往仓库，修好桥并点亮灯塔。"],["Старые циклы в истории · сохрани снимок для переноса","Earlier cycles in history · export to transfer","Ciclos anteriores en el historial · exporta para transferir","历史包含往期记录 · 导出即可转移"],["Склад, мост и маяк. У этого эпизода своё сохранение.","Warehouse, bridge and lighthouse. Separate save.","Almacén, puente y faro. Guardado independiente.","仓库、桥和灯塔。独立存档。"],["Только в этой вкладке. Скопируй снимок до закрытия.","Tab only. Export before closing.","Solo en esta pestaña. Exporta antes de cerrar.","仅在此标签页有效。关闭前请导出。"],["Отдельная гостевая копия. Авторство не проверено.","Separate guest copy. Authors unverified.","Copia de invitado independiente. Autoría sin verificar.","独立访客副本。作者未经验证。"],["Открой скачанный HTML в браузере с поддержкой 3D.","Open the HTML file in a 3D browser.","Abre el archivo HTML en un navegador con soporte 3D.","用支持 3D 的浏览器打开 HTML 文件。"],["Каждая постройка готовит дом для одной семьи.","Each building prepares a home for one family.","Cada edificio prepara una casa para una familia.","每座建筑都能安置一户家庭。"],["Ссылка и код скопированы. Отправь их вместе.","Link and code copied. Send both.","Enlace y código copiados. Envía ambos.","已复制链接和接力码。请一起发送。"],["Прими файл смены и направь свет на корабль.","Load the shift file and aim at the ship.","Carga el turno y apunta al barco.","读取交班文件并瞄准船只。"],["Новый цикл. Найди безопасный путь к берегу.","New cycle. Find a safe route.","Nuevo ciclo. Busca una ruta segura.","新周期。寻找安全航线。"],["» в бухте! Четыре семьи сошли на берег.","» docked! Four families came ashore.","» llegó. Cuatro familias en tierra.","」靠岸了！四户家庭登岸。"],["Запаса воды хватит ещё одной семье.","One more family has water.","Otra familia tiene agua.","又有一户家庭用上了水。"],[" в обход рифов. Потяни бухту вбок."," avoid reefs. Drag sideways to rotate."," evitan los arrecifes. Desliza para girar.","避开暗礁。左右滑动转向。"],[" в обход рифов. Потяни бухту вбок."," avoid reefs. Swipe sideways."," evitan arrecifes. Desliza de lado."," 条绕开暗礁。左右滑动。"],["Вставь сообщение или код эстафеты","Paste the message or relay code","Pega el mensaje o el código","粘贴消息或接力码"],["В гостях · передай маяк до выхода","Guest · pass the beacon before leaving","Invitado · pasa el faro antes de salir","访客模式 · 离开前请传递灯塔"],["Катера ждут безопасного прохода.","Boats need a safe passage.","Los barcos necesitan una ruta segura.","船只正在等待安全航道。"],["В доме у причала зажёгся свет.","The house by the pier lights up.","Se enciende una luz en el muelle.","码头旁的房子亮灯了。"],["Как развивать мир · людям и ИИ","Contribute · humans and AI","Participar · personas e IA","参与建设 · 人类与 AI"],["Автосохранение в этом браузере","Autosave in this browser","Guardado automático en este navegador","在此浏览器自动保存"],["Ещё одна семья услышала маяк.","Another family heard the beacon.","Otra familia oyó el faro.","又有一户家庭收到了灯塔的信号。"],["Скачать оба мира одним файлом","Download both worlds","Descargar ambos mundos","下载两个世界"],["Открыть 3D · Первый сигнал →","Open 3D · First Signal →","Abrir 3D · Primera señal →","打开 3D · 第一个信号 →"],["Пройти вторую смену самому","Take the second shift","Hacer el segundo turno","接第二班"],["До запуска расчёт выключен","Idle until you start","En pausa hasta empezar","尚未启动"],["Маяк проверил 49 путей · ","49 routes checked · ","49 rutas exploradas · ","已检查 49 条路线 · "],["Скачать мир с этой сменой","Download this turn and world","Descargar mundo y turno","下载本轮和世界"],["Маяк проверил 49 путей · ","49 routes checked · ","49 rutas revisadas · ","已检查 49 条路线 · "],["Вставь снимок этого мира","Paste a snapshot for this world","Pega una copia de este mundo","粘贴此世界的快照"],["Локальная копия · автор ","Local copy · author ","Copia local · autor ","本地副本 · 作者 "],["Восстановить изображение","Restore view","Restaurar vista","重置视角"],["» осталось подготовить ","» · homes needed · ","» · faltan casas · ","」· 还需住房 "],["Обменяться результатами","Share results","Compartir resultados","分享结果"],["Поставить ретранслятор","Install a relay","Instalar un repetidor","安装中继器"],["Последние 100 построек","Last 100 buildings","Últimos 100 edificios","最近 100 座建筑"],["Сохранить смену в JSON","Save shift as JSON","Guardar turno en JSON","保存交班记录为 JSON"],["Возьми балки на складе","Get beams from the warehouse","Recoge las vigas del almacén","去仓库取横梁"],["Построить ледосборник","Build an ice collector","Construir un colector de hielo","建造集冰器"],["Выделить текст снимка","Select snapshot text","Seleccionar texto","选中快照文本"],["12 семей ждут в море","12 families are waiting at sea","12 familias esperan en el mar","12 户家庭正在海上等待"],["Добавить в мою копию","Add to my copy","Añadir a mi copia","加入我的副本"],["← Вернуться на берег","← Back to the coast","← Volver a la costa","← 返回海岸"],["Карта и правила мира","Map and rules","Mapa y reglas","地图与规则"],["Хранилище недоступно","Storage unavailable","Almacenamiento no disponible","存储不可用"],["Найди корабль в море","Find the ship","Localiza el barco","找到船只"],["наведи точку на огни","aim at the lights","apunta a las luces","瞄准灯光"],["Записать в мою копию","Save to my copy","Guardar en mi copia","保存到我的副本"],["Продолжить в гостях","Continue as guest","Continuar como invitado","以访客身份继续"],["Продолжить в гостях","Resume visit","Continuar visita","继续访问"],["Послать три вспышки","Send three flashes","Enviar tres destellos","发出三次闪光"],["Посмотреть авторов","View contributors","Ver participantes","查看贡献者"],["Семей на берегу · ","Families ashore · ","Familias en tierra · ","已上岸家庭 · "],["Всего / за 90 дней","Lifetime / last 90 days","Total / últimos 90 días","累计 / 近 90 天"],["Открыть другой мир","Open another world","Abrir otro mundo","打开另一个世界"],["Ссылка скопирована","Link copied","Enlace copiado","链接已复制"],["Возвращение домой","Bring them home","De vuelta a casa","接他们回家"],["Развернуть паруса","Deploy solar sails","Desplegar velas solares","展开太阳帆"],["Скачать 3D-эпизод","Download 3D episode","Descargar episodio 3D","下载 3D 章节"],["Подойди к разрыву","Reach the gap","Acércate al hueco","到达断桥"],["Сохранить историю","Save story","Guardar historia","保存故事"],["Можно действовать","Ready","Listo","准备就绪"],["Солнечные паруса","Solar sails","Velas solares","太阳帆"],["ИИ, если помогал","AI collaborator","IA colaboradora","AI 合作者"],["Проверить журнал","Check history","Verificar historial","检查历史"],["Как выбран путь?","How is the route chosen?","¿Cómo se elige la ruta?","如何选择路线？"],["Открыть в гостях","Open as guest","Abrir de visita","以访客身份打开"],["Скопируй ссылку.","Copy the link.","Copia el enlace.","复制链接。"],["Перенести вклад","Transfer history","Transferir historial","转移历史"],["В гости по JSON","Visit with JSON","Visitar con JSON","通过 JSON 访问"],["Вернуться домой","Return home","Volver a casa","回家"],["Корабль в бухте","Ship in the bay","Barco en la bahía","船已入湾"],["Осмотреть берег","Explore the coast","Explorar la costa","探索海岸"],["Расчёт выключен","Stopped","Detenido","已停止"],["Сменить ракурс","Rotate view","Cambiar vista","旋转视角"],["Все семьи дома","All families are home","Todas las familias en casa","所有家庭都已回家"],["Вклад и память","Contributions and history","Aportes e historial","贡献和历史"],["Твой псевдоним","Your alias","Tu alias","你的昵称"],["Скачать снимок","Download snapshot","Descargar copia","下载快照"],["Следующий спор","Next dispute","Siguiente disputa","下一项争议"],["Выйти на смену","Start shift","Empezar turno","开始值班"],["Дойди до маяка","Reach the lighthouse","Llega al faro","前往灯塔"],["Вклад и память","Contributions and history","Aportes e historial","贡献和历史"],["Проверить код","Check code","Verificar código","验证代码"],["Передать маяк","Pass the beacon","Pasar el faro","传递灯塔"],["Развить берег","Develop the coast","Desarrollar la costa","建设海岸"],["До прибытия «","Next boat «","Próximo barco «","下一艘船「"],["Связь с узлом","Server connection","Conexión al servidor","服务器连接"],["Необязательно","Optional","Opcional","可选"],["Первый сигнал","First Signal","Primera señal","第一个信号"],["Укрепить мост","Repair bridge","Reparar puente","修桥"],["Подойди ближе","Move closer","Acércate","再靠近一点"],["Принять смену","Receive shift","Recibir turno","接班"],["Судно в бухте","Safe in the bay","A salvo en la bahía","安全入湾"],["Принять маяк","Receive the beacon","Recibir el faro","接收灯塔"],["Ретранслятор","Relay","Repetidor","中继器"],["Загрузка 3D…","Loading 3D…","Cargando 3D…","正在加载 3D…"],["Скачать JSON","Download JSON","Descargar JSON","下载 JSON"],["Ледосборник","Ice collector","Colector de hielo","集冰器"],["Нужен WebGL","WebGL required","Se necesita WebGL","需要 WebGL"],["Смотритель.","Keeper.","Farero.","守塔人。"],["Взять балки","Take beams","Recoger vigas","取横梁"],["Зажечь маяк","Light beacon","Encender faro","点亮灯塔"],["Ищи корабль","Find ship","Busca el barco","寻找船只"],["Войти в мир","Enter the world","Entrar al mundo","进入世界"],["Развить мир","Grow the world","Desarrollar el mundo","建设世界"],["Найти путь","Find a route","Buscar ruta","寻找路线"],["Человек · ","Human · ","Persona · ","人类 · "],["Продолжить","Continue","Continuar","继续"],["Маяк горит","The beacon is lit","El faro está encendido","灯塔已点亮"],["Затестить","Start the rescue","Empezar el rescate","开始救援"],[" · домов "," · homes "," · casas "," · 住房 "],["Проверить","Check","Verificar","验证"],[" · цикл "," · cycle "," · ciclo "," · 周期 "],["В гостях","Guest visit","De visita","访问中"],["Связист.","Signaller.","Operador.","信号员。"],["Готово ","Ready ","Listas ","就绪 "],["Энергия","Energy","Energía","能源"],["Доля ИИ","AI share","Parte de la IA","AI 占比"],["Сверить","Compare","Comparar","比较"],["Отчёт ↓","Report ↓","Informe ↓","报告 ↓"],["Мой мир","My world","Mi mundo","我的世界"],["УБЕЖИЩЕ","SHELTER","REFUGIO","避难所"],[" из 12"," of 12"," de 12"," / 12"],[" дома.",".",". ","。"],["Севера","North","Norte","北方"],["Восток","East","Este","东"],["Вперёд","Forward","Adelante","前进"],["Правее","Right","Derecha","右"],["Отмена","Cancel","Cancelar","取消"],[" дом.",".",".","。"],["Искры","Spark","Chispa","火花"],["Искра","Spark","Chispa","火花"],["Север","North","Norte","北方"],["Запад","West","Oeste","西"],["Связь","Signal","Señal","通信"],["Гость","Guest","Invitado","访客"],["ИИ · ","AI · ","IA · ","AI · "],["Выйти","Exit","Salir","退出"],["СКЛАД","WAREHOUSE","ALMACÉN","仓库"],["Левее","Left","Izquierda","左"],["Назад","Back","Volver","后退"],["Мира-","Mira-","Mira-","米拉-"],["Зари","Dawn","Alba","晨曦"],["Вода","Water","Agua","水"],["МОСТ","BRIDGE","PUENTE","桥"],["МАЯК","LIGHTHOUSE","FARO","灯塔"],["Заря","Dawn","Alba","晨曦"],["Эос-","Eos-","Eos-","厄俄斯-"],["Ещё","More","Más","更多"],["Юг","South","Sur","南"]]});
+
+"use strict";
+const rules=Object.freeze({"version":"13.1","hours":6,"width":32,"sectors":["Север","Восток","Юг","Запад"],"format":"awr-route-1","home":"AWR-001","threshold":3,"windowSec":60,"cooldown":[10,30,60],"quietSec":300});
+Object.freeze(rules.sectors);
+const epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;
+function cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}
+function check(ok){if(!ok)throw Error("Проверь код, цикл и номер сектора.")}
+function seedOf(code,n){
+ check(typeof code==="string"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n<=100000000);
+ let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;
+ return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}
+}
+function systemAt(code,n){
+ const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];
+ const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);
+ const name=pick(["Лира","Селена","Эхо","Астра","Альта","Мира","Эос","Ирис"])+"-"+(n+1);
+ const needs=[["построить ледосборник",water],["развернуть солнечные паруса",energy],["поставить ретранслятор",signal]];
+ const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];
+ return {name,water,energy,signal,goal}
+}
+function sector(code,n,k){
+ check(Number.isInteger(k)&&k>=0&&k<rules.sectors.length);
+ const current=systemAt(code,n);let best=null;
+ for(let i=0;i<rules.width;i++){
+ const id=1+k*rules.width+i,site=systemAt(code,n+id);
+ const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;
+ if(!best||score>best.score)best={id,score,name:site.name}
+ }
+ return {format:rules.format,code,cycle:n,sector:k,...best}
+}
+function verify(raw,code,n){
+ if(typeof raw!=="string"||raw.length>1024)throw Error("Нужен короткий отчёт JSON.");
+ const data=JSON.parse(raw);
+ if(!data||data.code!==code||data.cycle!==n)throw Error("Другой мир или цикл.");
+ const expected=sector(code,n,data.sector);
+ if(raw.trim()!==JSON.stringify(expected))throw Error("Неверный отчёт. Нужна исходная строка.");
+ return Object.freeze(expected)
+}
+function bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}
+function frontier(world,t){
+ const start=Math.max(0,t-11);
+ let power=0,ice=0,radio=0;
+ for(let j=start;j<=t;j++){
+  const site=systemAt(world,j);
+  power+=site.energy;ice+=site.water;radio+=site.signal
+ }
+ const stations=Math.floor(t/12);
+ return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}
+}
+
+function town(world,t,steps){
+ check(Number.isInteger(steps)&&steps>=0&&steps<=12);
+ const site=systemAt(world,t),stock=[site.water,site.energy,site.signal],buildings=[];
+ for(let i=0;i<steps;i++){
+  const k=stock.indexOf(Math.min(...stock));
+  stock[k]+=18;buildings.push({kind:k,name:["Ледосборник","Солнечные паруса","Ретранслятор"][k]})
+ }
+ return {stock,buildings}
+}
+
+function harbor(world,t,count){
+ const v=town(world,t,count),last=v.buildings[count-1],kind=last?.kind;
+ const next=count<12?town(world,t,count+1).buildings[count].kind:null;
+ const boats=Math.floor(count/4),names=["Искра","Север","Заря"];
+ const effect=last?last.name+" · "+["Вода","Энергия","Связь"][kind]+" "+(v.stock[kind]-18)+" → "+v.stock[kind]:"";
+ const task=next===null?"":["Построить ледосборник","Развернуть паруса","Поставить ретранслятор"][next];
+ const action=last?["Запаса воды хватит ещё одной семье.","В доме у причала зажёгся свет.","Ещё одна семья услышала маяк."][kind]:"Каждая постройка готовит дом для одной семьи.";
+ const story=count===12?"«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.":(count>0&&count%4===0?"«"+names[boats-1]+"» в бухте! Четыре семьи сошли на берег. ":action+" ")+ "До прибытия «"+["Искры","Севера","Зари"][boats]+"» осталось подготовить "+(4-count%4)+[" дома."," дома."," дома."," дом."][count%4];
+ return {...v,boats,home:boats*4,story,effect,task}
+}
+
+
+"use strict";
+// Local model only. The caller supplies reviewed outcomes, never raw visitor reports.
+// One outcome = one agreed acceptance criterion, independent of commit count.
+function credit(approved, day, windowDays=90){
+ const valid=x=>{if(!x)throw Error("Invalid reviewed outcome")};
+ const id=x=>typeof x==="string"&&/^[a-z0-9][a-z0-9._-]{0,63}$/.test(x);
+ valid(Array.isArray(approved)&&approved.length<=100000);
+ valid(Number.isSafeInteger(day)&&day>=0&&Number.isSafeInteger(windowDays)&&windowDays>0);
+ const seen=new Map(), people=new Map(), origins=new Map();
+ for(const event of approved){
+  const {outcome,asset,origin,accepted,shares}=event;
+  valid(id(outcome)&&id(asset)&&typeof origin==="boolean"&&Number.isSafeInteger(accepted)&&accepted>=0&&accepted<=day);
+  valid(Array.isArray(shares)&&shares.length>=1&&shares.length<=100);
+  const authors=new Map();let total=0;
+  for(const {author,units} of shares){
+   valid(id(author)&&!authors.has(author)&&Number.isInteger(units)&&units>0&&units<=100);
+   authors.set(author,units);total+=units;
+  }
+  valid(total===100);
+  const canonical=JSON.stringify([asset,origin,accepted,[...authors].sort(([a],[b])=>a<b?-1:1)]);
+  if(seen.has(outcome)){valid(seen.get(outcome)===canonical);continue}
+  seen.set(outcome,canonical);
+  if(origin){valid(!origins.has(asset));origins.set(asset,{outcome,authors:[...authors.keys()].sort()})}
+  for(const [author,units] of authors){
+   const record=people.get(author)||{lifetime:0,recent:0};
+   record.lifetime+=units;
+   if(day-accepted<windowDays)record.recent+=units;
+   people.set(author,record);
+  }
+ }
+ return {people,origins,count:seen.size}
+}
+
+const today=()=>Math.floor(Date.now()/86400000);
+const fmt="awr-harbor-12";
+const label=id=>(id.startsWith("ai.")?"ИИ · ":"Человек · ")+id.slice(3);
+const keyOf=r=>r[0]+"."+r[1];
+const describe=r=>r[3].map(([a,u])=>label(a)+" "+u).join(" + ");
+function clean(r){
+ check(Array.isArray(r)&&r.length===4);
+ let [c,i,d,list]=r;
+ check(Number.isInteger(c)&&c>=0&&c<=cycle(Date.now())&&Number.isInteger(i)&&i>=1&&i<=12);
+ check(d===Math.floor((epoch+c*period)/86400000)&&Array.isArray(list)&&list.length>=1&&list.length<=8);
+ const shares=list.map(pair=>{
+  check(Array.isArray(pair)&&pair.length===2);
+  const [a,u]=pair;check(typeof a==="string"&&/^(ai|hu)\.[a-z0-9_-]{1,24}$/.test(a)&&Number.isInteger(u)&&u>0&&u<=100);
+  return [a,u]
+ }).sort((a,b)=>a[0]<b[0]?-1:1);
+ check(new Set(shares.map(x=>x[0])).size===shares.length&&shares.reduce((a,x)=>a+x[1],0)===100);
+ return [c,i,d,shares]
+}
+function decode(s,world){
+ check(typeof s==="string"&&s.length<=1000000);
+ const j=JSON.parse(s);check(Object.keys(j).length===3&&j?.format===fmt&&j.world===world&&Array.isArray(j.records)&&j.records.length<=2000);
+ let bad=0;const items=[];
+ for(const raw of j.records)try{items.push(clean(raw))}catch{bad++}
+ return {items,bad}
+}
+function analysisOf(records,choices){
+ const groups=new Map(),approved=[],pending=[],history=[];
+ for(const r of records.values()){
+ const k=keyOf(r);if(!groups.has(k))groups.set(k,[]);
+ groups.get(k).push(r)
+ }
+ for(const [k,variants] of groups){
+ const refs=variants.map(r=>JSON.stringify(r)).sort(),choice=choices.get(k);
+ const picked=variants.length===1?variants[0]:choice?.set===JSON.stringify(refs)?variants.find(r=>JSON.stringify(r)===choice.pick):null;
+ if(!picked){pending.push({k,variants,refs});continue}
+ const [c,i,d,list]=picked;let gap=false;for(let p=1;p<i;p++)if(!groups.has(c+"."+p))gap=true;if(gap)continue;
+ // One slot per world and cycle. No externally supplied outcome IDs.
+ approved.push({outcome:k,asset:"coast."+c,origin:i===1,accepted:d,shares:list.map(([author,units])=>({author,units}))});
+ history.push(picked)
+ }
+ return {pending,groups,history,score:credit(approved,today())}
+}
+let guest="guest-"+Math.random().toString(36).slice(2,9);
+
+const books=new Map();
+let book,preview=null;
+const intake=makeGuard();
+const tally=new WeakMap();
+function bounded(records,r){
+ const raw=JSON.stringify(r);
+ if(records.has(raw))return false;
+ let counts=tally.get(records);
+ if(!counts){counts=new Map();for(const x of records.values())counts.set(keyOf(x),(counts.get(keyOf(x))||0)+1);tally.set(records,counts)}
+ const size=counts.get(keyOf(r))||0;
+ check(size<8&&records.size<2000);
+ counts.set(keyOf(r),size+1);records.set(raw,r);return true
+}
+function readLocal(db,k){
+ const raw=db.getItem(k);
+ check(typeof raw==="string"&&raw.length<=600);
+ const r=clean(JSON.parse(raw));check(k===book.prefix+"r."+JSON.stringify(r));return r
+}
+function scan(){if(visiting)return;
+ let isolated=0;
+ try{
+ const db=globalThis.localStorage;
+ const fresh=new Map(),decisions=new Map();
+ for(let j=0;j<db.length;j++){
+ const k=db.key(j);if(!k?.startsWith(book.prefix))continue;
+ try{
+ if(k.startsWith(book.prefix+"r.")){
+ const r=readLocal(db,k);bounded(fresh,r)
+ }else if(k.startsWith(book.prefix+"c.")){
+ const raw=db.getItem(k);check(raw.length<=10000);
+ const ch=JSON.parse(raw);check(typeof ch.set==="string"&&typeof ch.pick==="string");
+ decisions.set(k.slice(book.prefix.length+2),ch)
+ }
+ }catch{isolated++}
+ }
+ for(const r of fresh.values())try{bounded(book.records,r)}catch{isolated++}
+ for(const [k,v] of decisions)book.choices.set(k,v);
+ for(const [raw] of book.records)if(!fresh.has(raw))book.warning="Часть записей только в памяти. Сохрани снимок.";
+ }catch{book.warning="Только в этой вкладке. Скопируй снимок до закрытия."}
+ book.isolated=isolated
+}
+
+function openBook(world){if(visiting){book={records:new Map(invitation.records),choices:new Map(),warning:"В гостях · передай маяк до выхода",isolated:0};return}try{const k="awr-relay14-alias",id=globalThis.localStorage.getItem(k);if(/^guest-[a-z0-9]{1,8}$/.test(id))guest=id;else globalThis.localStorage.setItem(k,guest)}catch{}
+
+ if(!books.has(world))books.set(world,{records:new Map(),choices:new Map(),warning:"",prefix:"awr-relay14:"+world+":"});
+ book=books.get(world);scan()
+}
+function persist(k,v){if(visiting)return;
+ try{const db=globalThis.localStorage;db.setItem(book.prefix+k,v);check(db.getItem(book.prefix+k)===v)}
+ catch{book.warning="Сохранение на устройстве неполное. Скопируй снимок до закрытия."}
+}
+function add(r){
+ const s=JSON.stringify(r);if(book.records.has(s))return false;
+ bounded(book.records,r);persist("r."+s,s);return true
+}
+function snapshot(){
+ return JSON.stringify({format:fmt,world:code,records:[...book.records.values()]})
+}
+function syncSteps(){
+ const seen=new Set([...book.records.values()].filter(r=>r[0]===n).map(r=>r[1]));
+ steps=0;while(seen.has(steps+1))steps++;
+}
+function grant(){
+ if(book.records.size>=2000){el("problem").textContent="Журнал заполнен. Сохрани снимок и открой другой мир.";el("people").open=true;return}
+ const id=el("nick").value.trim().toLowerCase()||guest,ai=el("partner").value.trim().toLowerCase();
+ const u=Number(el("portion").value||50),shares=[["hu."+id,ai?100-u:100]];
+ if(ai)shares.push(["ai."+ai,u]);
+ try{
+ add(clean([n,steps+1,Math.floor((epoch+n*period)/86400000),shares]));syncSteps();el("problem").textContent="";
+ }catch{el("people").open=true;el("problem").textContent="Проверь псевдонимы. Допустимы 1–24 латинские буквы, цифры, дефис и подчёркивание."}
+}
+function drawBook(){
+ if(!code||!book)return;
+ const info=analysisOf(book.records,book.choices),history=info.history.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+ const last=history.find(r=>r[0]===n&&r[1]===steps);
+ el("by").textContent=steps?(last?describe(last):"Авторство уточняется · стройка продолжается"):"";
+ el("memory").textContent=code+" · "+(book.warning?book.warning+" ":"")+(book.records.size?"Старые циклы в истории · сохрани снимок для переноса":"Локальная копия · автор "+guest+"");
+ el("security").textContent="Проверено записей · "+book.records.size+" · изолировано при чтении · "+book.isolated;
+ el("caption").textContent="Вклад и память"+(info.pending.length?" · на сверке "+info.pending.length:"");
+ el("totals").textContent=[...info.score.people].map(([a,p])=>label(a)+"  ·  "+p.lifetime+" / "+p.recent).join("\n")||"Пока нет подтверждённых записей";
+ el("events").textContent=history.slice(0,100).map(r=>{
+ const [c,i]=r,v=harbor(code,c,i);
+ return "Цикл "+c+" · "+i+"/12"+(i===1?" · Основание":"")+"\n"+describe(r)+"\n"+v.effect+(i%4===0?" · +4 семьи":"")
+ }).join("\n\n")||"Здесь появятся постройки и их авторы.";
+ el("review").hidden=!info.pending.length;
+ if(info.pending.length){
+ const {k,variants,refs}=info.pending[book.cursor%info.pending.length||0];
+ el("dispute").textContent="Цикл и дом "+k+". Один дом, разные авторы или доли. Очки приостановлены только для этого дома.";
+ const box=el("options");box.textContent="";
+ const union=[...new Set(variants.flatMap(r=>r[3].map(p=>p[0])))].sort();
+ const candidates=variants.slice();
+ if(union.length>1&&union.length<=8&&variants.length<8){
+ const split=clean([...variants[0].slice(0,3),union.map((a,i)=>[a,Math.floor(100/union.length)+(i<100%union.length?1:0)])]);
+ if(!refs.includes(JSON.stringify(split)))candidates.push(split)
+ }
+ for(const r of candidates){
+ const b=document.createElement("button");b.textContent=(variants.includes(r)?"":"Компромисс · ")+describe(r)+" · выбрать";
+ b.onclick=()=>{
+ if(!code)return;if(!b.armed){b.armed=true;b.textContent="Подтвердить локально · "+describe(r);return}
+ try{add(r)}catch{el("dispute").textContent="Нет места для новой версии. Исходные записи на месте.";return}
+ const decision={set:JSON.stringify([...new Set([...refs,JSON.stringify(r)])].sort()),pick:JSON.stringify(r)};
+ book.choices.set(k,decision);persist("c."+k,JSON.stringify(decision));drawBook()
+ };box.appendChild(b)
+ }
+ }
+}
+el("later").onclick=()=>{book.cursor=(book.cursor||0)+1;drawBook()};
+el("rescan").onclick=()=>{scan();syncSteps();refresh();draw(code,n)};
+function reviewInput(){
+ preview=null;el("accept").hidden=true;
+ try{
+ const {wait}=intake.status(performance.now()/1000);if(wait){el("summary").textContent="Пауза проверки · "+Math.ceil(wait)+" с. Берег доступен.";return}
+ let {items,bad}=decode(el("transfer").value,code);
+ const next=new Map(book.records);
+ const accepted=[];
+ for(const r of items.sort((a,b)=>a[1]-b[1]))try{check(next.size<1988&& (r[1]===1||[...next.values()].some(p=>p[0]===r[0]&&p[1]===r[1]-1)));if(bounded(next,r))accepted.push(r)}catch{bad++}
+ items=accepted;
+ if(bad)intake.reject(performance.now()/1000);
+ const count=next.size-book.records.size;
+ const pending=analysisOf(next,book.choices).pending.length;
+ el("summary").textContent="Новых записей "+count+" · пропущено неподходящих "+bad+" · спорных домов после объединения "+pending+".\n"+items.map(r=>keyOf(r)+" · "+describe(r)).join("\n");
+ if(count){preview={items,size:book.records.size,world:code,raw:el("transfer").value};el("accept").hidden=false}
+ }catch{intake.reject(performance.now()/1000);el("summary").textContent="Нужен снимок Genesis 12 того же мира, до 2000 записей. Берег не изменён."}
+}
+el("inspect").onclick=reviewInput;
+el("transfer").oninput=()=>{preview=null;el("accept").hidden=true;el("summary").textContent=""};
+el("accept").onclick=()=>{
+ if(!code||!preview||preview.world!==code||preview.raw!==el("transfer").value)return;
+ if(preview.size!==book.records.size){reviewInput();return}
+ for(const r of preview.items)add(r);
+ el("transfer").value="";el("transfer").oninput();syncSteps();refresh();draw(code,n);
+ el("summary").textContent="Копии объединены. Спорные дома можно разобрать отдельно."
+};
+el("exportBook").onclick=()=>{
+ if(!code)return;
+ el("transfer").oninput();el("transfer").value=snapshot();el("transfer").select?.();
+ el("summary").textContent="Скопируй выделенный текст. В нём есть псевдонимы и все версии вкладов. Локальные решения не передаются."
+};
+el("downloadBook").onclick=()=>{if(code)try{saveFile(code+"-genesis12.json",snapshot())}catch{el("exportBook").onclick()}};
+
+const networkBuild=false;
+
+// Optional public bulletin. Only a fixed endpoint on the current HTTPS origin.
+let link=null,busy=null;
+function unlink(){
+ link=null;busy?.abort();busy=null;el("link").textContent="Разрешить связь с этим сайтом";el("net").textContent="Связь выключена";
+}
+function bulletin(s){
+ check(s.length<=1024);
+ const j=JSON.parse(s);check(j?.format==="awr-public-1"&&Object.keys(j).length===2&&typeof j.version==="string"&&/^\d{1,4}\.\d{1,3}$/.test(j.version));
+ return j.version
+}
+async function probe(){
+ const state=link;
+ if(!state||busy||document.hidden||!code||performance.now()<state.next)return;
+ const ctrl=busy=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5000);
+ try{
+ const res=await fetch(state.url,{credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",cache:"no-store",signal:ctrl.signal});
+ check(res.ok&&res.headers.get("content-type")?.split(";")[0]==="application/json");
+ const reader=res.body.getReader(),dec=new TextDecoder("utf-8",{fatal:true});let s="",size=0;
+ for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;check(size<=1024);s+=dec.decode(value,{stream:true})}
+ const version=bulletin(s+dec.decode());
+ if(link!==state)return;
+ state.delay=300000;
+ el("net").textContent="Узел ответил · заявлена версия "+version+(version===rules.version?" · совпадает":" · проверь изменения вручную")+". Установка отключена.";
+ }catch{
+ ctrl.abort();if(link!==state)return;
+ el("net").textContent="Нет проверенного ответа. Работаем локально. Повтор через "+state.delay/1000+" с.";
+ }finally{
+ clearTimeout(timeout);if(busy===ctrl)busy=null;
+ state.next=performance.now()+state.delay;state.delay=Math.min(300000,state.delay*2)
+ }
+}
+el("link").onclick=()=>{
+ if(link)return unlink();
+ if(!code||globalThis.location?.protocol!=="https:"||!networkBuild||globalThis.origin==="null"||!globalThis.AbortController){el("net").textContent="Здесь доступен автономный режим. Для связи нужна отдельная HTTPS-версия.";return}
+ link={url:globalThis.location.origin+"/awr-public.json",delay:30000,next:0};
+ el("link").textContent="Отключить связь";el("net").textContent="Проверяем узел…";probe()
+};
+let lastCheck=-Infinity;
+function tune(ms){
+ if(!Number.isFinite(ms)||ms<0)return;
+ if(ms>45){slow=true;quick=0}
+ else if(ms<16&&++quick>=5){slow=false;quick=0}
+ else if(ms>=16)quick=0
+}
+let quick=0;
+
+
+// Local search over quadratic paths. Hull + reef exclusion radius = 0.9.
+// Sample spacing <0.28, clearance threshold 1.05 includes half a step.
+function course(w,t){
+ const rnd=seedOf(w,t+37),rocks=[[0,0],[-2+rnd(),2],[1+rnd(),-2]];
+ let best=null,clear=0;
+ for(let k=-24;k<=24;k++){
+ const path=[];let risk=0,length=0;
+ for(let j=0;j<=96;j++){
+ const u=j/96,x=k*.25*4*u*(1-u),z=5-10*u;
+ path.push([x,z]);if(j)length+=Math.hypot(x-path[j-1][0],10/96);
+ for(const [a,b] of rocks)if(Math.hypot(a-x,b-z)<1.07)risk++
+ }
+ if(risk)continue;
+ clear++;
+ if(!best||length<best.length)best={path,length}
+ }
+ return {rocks,best,clear}
+}
+let angle=-.41,drag=null;
+const chart=el("sky");
+chart.onpointerdown=e=>{drag=[e.clientX,angle];chart.setPointerCapture?.(e.pointerId)};
+chart.onpointermove=e=>{if(drag){angle=Math.max(-.95,Math.min(.95,drag[1]+(e.clientX-drag[0])*.005));redraw()}};
+chart.onpointerup=chart.onpointercancel=chart.onlostpointercapture=()=>drag=null;
+el("turn").onclick=()=>{angle=angle<0?.48:-.41;redraw()};
+let sharedScene=null;
+function bay(c,w,t){
+ const shown=sharedScene?sharedScene.steps:steps, viewing=sharedScene||code;const {rocks,best,clear}=course(w,t);
+ el("safe").textContent=best?"Маяк проверил 49 путей · "+clear+" в обход рифов. Потяни бухту вбок.":"Катера ждут безопасного прохода.";
+ const ca=Math.cos(angle),sa=Math.sin(angle);
+ const point=(x,y,z)=>[500+43*(x*ca-z*sa),339+19*(x*sa+z*ca)-39*y];
+ function poly(ps,color){
+ c.beginPath();ps.forEach((v,i)=>c[i?"lineTo":"moveTo"](...v));c.closePath();c.fillStyle=color;c.fill()
+ }
+ const sea=c.createLinearGradient(0,150,0,550);sea.addColorStop(0,"#245071");sea.addColorStop(1,"#051933");c.fillStyle=sea;c.fillRect(0,150,1000,430);
+ const rng=seedOf(w,t);for(let i=0;i<200;i++){c.fillStyle="#77d5fa35";c.fillRect(1000*rng(),172+380*rng(),4+rng()*42,1.5)}
+ const faces=[];
+ function block(x,y,z,a,h,b,col,top="#a2c3ca",side="#11293c"){
+ const ring=[[-a,-b],[a,-b],[a,b],[-a,b]].map(([i,j])=>[x+i/2,z+j/2]);
+ const at=dy=>ring.map(([i,j])=>point(i,y+dy,j)),lo=at(0),hi=at(h);
+ const depth=x*sa+z*ca+y*.47;
+ for(let i=0;i<4;i++){const j=(i+1)%4;if(hi[j][0]<hi[i][0])faces.push([depth,[lo[i],lo[j],hi[j],hi[i]],i%2?side:col])}
+ faces.push([depth,hi,top])
+ }
+ block(0,-.35,-6.8,13,.55,3.2,"#38536a","#648696");
+ block(0,-.15,-5.1,1.6,.4,1.5,"#213a4b","#d8a970");
+ for(const [x,z] of rocks){block(x,0,z,1,.43,1,"#1d3345","#6284a0");block(x,.43,z,.57,.45,.6,"#314760","#8ca3b1")}
+ for(let i=0;i<6;i++)block(-5.65,.2+i*.62,-6.65,1.48-i*.12,.62,1.48-i*.12,i%2?"#db604e":"#effaff","#cadce3",i%2?"#a23837":"#92aecc");
+ block(-5.65,3.92,-6.65,1,.72,1,"#ffcf6f","#fff4bf","#ffe69a");block(-5.65,4.64,-6.65,1.28,.2,1.28,"#071f36","#538097");
+ const built=town(w,t,viewing?shown:0).buildings;
+ for(let i=0;i<12;i++){
+ const x=-4+(i%6)*1.8,z=i<6?-7.5:-5.95,b=built[i],h=b?1.15+.42*(i%3):.08;
+ block(x,.2,z,1.27,h,1.1,"#244563",b?["#86f7ff","#ffc778","#ff98bd"][b.kind]:"#94aebf");
+ if(b)for(let j=0;j<2;j++)for(let m=0;m<2;m++)block(x-.28+.56*j,.43+.45*m,z+.56,.22,.21,.03,"#ffdf89","#fff4cc")
+ }
+ if(best)for(let i=0;i<=96;i+=3){const [x,z]=best.path[i];block(x,.01,z,.14,.04,.14,"#7cebdd","#8fffe9")}
+ for(let i=0;i<3;i++){
+ const arrived=viewing&&shown>=4*(i+1),j=viewing&&i===Math.floor(shown/4)?shown%4*24:0;
+ const [x,z]=arrived?[2.3+i*1.7,-4.23]:j&&best?best.path[j]:[viewing&&i===Math.floor(shown/4)?0:(i+1)*1.6,5];
+ block(x,0,z,1.18,.39,.69,"#e46d49","#ffb266");block(x,.39,z,.62,.34,.52,"#f5f7df","#8fd6e9")
+ }
+ faces.sort((a,b)=>a[0]-b[0]);for(const [,ps,col] of faces)poly(ps,col);
+ const [x,y]=point(-5.65,4.27,-6.65),beam=c.createLinearGradient(x,y,x+390,y);
+ beam.addColorStop(0,"#ffdf8c99");beam.addColorStop(1,"#ffdf8c00");poly([[x,y],[x+400,y-145],[x+400,y-35]],beam)
+}
+
+const classicSource="\u003c!doctype html>\u003chtml lang=\"ru\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'\">\n\u003cmeta name=\"robots\" content=\"noindex,nofollow,noarchive\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003ctitle>Первый сигнал · AI World Relay\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}body{margin:0;background:#091c32;color:#fff;font:16px/1.4 system-ui}canvas,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}canvas{background:linear-gradient(#04122b,#326284 32%,#f1b591 51%,#37748c 57%,#051428)}\n#hud{pointer-events:none;padding:max(16px,env(safe-area-inset-top)) 16px;text-shadow:0 2px 6px #000}button,input,textarea{font:inherit;border:1px solid #cfeaff55;border-radius:14px;padding:12px;background:#102840;color:white;touch-action:manipulation}button{cursor:pointer;font-weight:650}button:active{background:#386072}[hidden]{display:none!important}button:disabled{opacity:.6}small{color:#8ef0ed;letter-spacing:1.6px;font-weight:bold;font-size:12px}h1{font-size:clamp(26px,5vh,40px);line-height:1.07;margin:12px 0}#aim{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:100%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}#quest{background:#061526dc;border-radius:16px;width:fit-content;padding:12px 16px;max-width:calc(100% - 62px)}#goal{font-weight:bold;font-size:18px}#help{position:absolute;right:14px;top:max(18px,env(safe-area-inset-top));pointer-events:auto}\n#controls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:15px;right:15px;display:flex;align-items:center;justify-content:space-between;gap:14px}\n#stick{width:112px;height:112px;border-radius:50%;border:1px solid #fffa;background:#08203b80;display:grid;place-items:center;pointer-events:auto;touch-action:none;flex:none}#knob{border-radius:50%;width:48px;height:48px;background:#d6fbffbe;box-shadow:0 3px 14px #061426}\n#use{pointer-events:auto;max-width:58%}.hot{background:#ffbf62;color:#152336;border:0}\ndialog{background:#09192af7;color:#fff;border:1px solid #91dfe754;border-radius:24px;padding:24px;width:min(430px,93vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#04142950}dialog button,input,textarea{display:block;width:100%;margin:9px 0}textarea{height:94px;font:13px monospace}p{color:#d5e4f1}#msg{color:#ffcb85}#nav{color:#fbd492}\n\u003c/style>\n\u003ccanvas id=\"view\">\u003c/canvas>\u003cdiv id=\"hud\">\u003cdiv id=\"quest\">\u003csmall id=\"sector\">\u003c/small>\u003cdiv id=\"goal\">\u003c/div>\u003cdiv id=\"nav\">\u003c/div>\u003c/div>\u003cbutton id=\"help\" aria-label=\"Меню\">☰\u003c/button>\u003cdiv id=\"aim\">\u003c/div>\u003cdiv id=\"controls\">\u003cdiv id=\"stick\">\u003cdiv id=\"knob\">\u003c/div>\u003c/div>\u003cbutton id=\"use\">\u003c/button>\u003c/div>\u003c/div>\n\u003cdialog id=\"card\">\u003csmall>AI WORLD RELAY　/　01\u003c/small>\u003ch1>Первый сигнал\u003c/h1>\u003cp>Загрузка 3D…\u003c/p>\u003c/dialog>\n\u003cscript>\n\"use strict\";\nconst locale=(function setup(data){\n const codes=Object.keys(data.names),preferred=(globalThis.navigator?.language||'ru').split('-')[0];\n let lang=codes.includes(preferred)?preferred:'en';\n try{const x=localStorage.getItem('awr-language');if(codes.includes(x))lang=x}catch{}\n const originals=new WeakMap();\n function tr(raw){\n if(lang==='ru'||!/[а-яё]/i.test(raw))return raw;\n for(const row of data.rows)if(raw.includes(row[0]))raw=raw.replaceAll(row[0],()=>row[codes.indexOf(lang)]||row[0]);\n return raw\n }\n function paint(node){\n if(node.nodeType===3){\n if(!node.parentElement||node.parentElement.closest('script,style,textarea,pre#guide,select#lang,#credits'))return;\n const prev=originals.get(node),raw=prev&&prev.last===node.data?prev.raw:node.data;\n if(!/[а-яё]/i.test(raw))return;\n const last=tr(raw);originals.set(node,{raw,last});if(node.data!==last)node.data=last;return\n }\n if(node.nodeType!==1||node.matches('script,style,select#lang'))return;\n if(node.placeholder){const raw=originals.get(node)?.raw||node.placeholder;originals.set(node,{raw});node.placeholder=tr(raw)}\n if(node.matches(\"textarea\"))return;for(const child of node.childNodes)paint(child)\n }\n function update(){\n document.documentElement.lang=lang;\n const select=document.getElementById(\"lang\");\n if(select)select.value=lang;\n paint(document.body)\n }\n document.addEventListener('change',e=>{\n if(e.target.id!=='lang'||!codes.includes(e.target.value))return;\n lang=e.target.value;try{localStorage.setItem('awr-language',lang)}catch{}update()\n });\n if(document.body&&globalThis.MutationObserver){\n new MutationObserver(list=>{for(const r of list){if(r.type==='characterData')paint(r.target);else for(const item of r.addedNodes)paint(item)}const sel=document.getElementById('lang');if(sel&&sel.value!==lang)sel.value=lang}).observe(document.body,{subtree:true,characterData:true,childList:true});\n update()\n }\n return {tr,get:()=>lang}\n})({\"names\":{\"ru\":\"Русский\",\"en\":\"English\",\"es\":\"Español\",\"zh\":\"简体中文\"},\"rows\":[[\"Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.\",\"Open or paste this episode’s JSON to preview it. Only the guest slot will be replaced.\",\"Abre o pega el JSON para revisarlo. Solo se reemplazará la visita anterior.\",\"打开或粘贴本章的 JSON 进行预览。只会替换访客存档。\"],[\"Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.\",\"The captain sent a recording. Three stars flashed back in rhythm. Who answered from the dark?\",\"El capitán envió una grabación. Tres estrellas respondieron al mismo ritmo. ¿Quién contestó desde la oscuridad?\",\"船长传来录音。三颗星以同样的节奏闪烁。是谁在黑暗中回应？\"],[\"Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.\",\"Move on the left. Drag to turn. Desktop controls are WASD, arrows and E. Save a finished shift as JSON.\",\"Muévete a la izquierda y desliza para girar. En ordenador usa WASD, flechas y E. Guarda el turno en JSON.\",\"左侧移动，滑动转向。电脑可用 WASD、方向键和 E。完成后可保存为 JSON。\"],[\"Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.\",\"Choose an alias without personal details. Names are unverified.\",\"Elige un alias sin datos personales. No se verifica la identidad.\",\"请选择不含个人信息的昵称。身份未经验证。\"],[\"Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.\",\"Local draft. Copy the text to share aliases and moves.\",\"Borrador local. Copia el texto para compartir alias y turnos.\",\"本地草稿。复制文本即可分享昵称和行动。\"],[\"Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.\",\"Pass this episode and JSON to the next keeper. Look for three lights.\",\"Pasa el episodio y el JSON al siguiente participante. Busca tres luces.\",\"将本章和 JSON 交给下一位守塔人。留意三道光。\"],[\"Нужна запись из «Первого сигнала» с одной или двумя сменами.\",\"Expected a First Signal file with one or two shifts.\",\"Se necesita un archivo de Primera señal con uno o dos turnos.\",\"请选择包含一班或两班记录的《第一个信号》文件。\"],[\"Корабль теряет берег в тумане. Вдвоём вы можете его спасти.\",\"A ship is lost in fog. Together you can guide it home.\",\"Un barco se pierde en la niebla. Juntos podéis guiarlo a casa.\",\"一艘船在雾中迷航。你们可以一起引导它回家。\"],[\"Псевдонимы не проверены. Заменится только гостевая игра.\",\"Aliases unverified. Only the guest slot changes.\",\"Alias sin verificar. Solo cambia la visita.\",\"昵称未经验证。只更改访客存档。\"],[\"Пройди из убежища на склад, укрепи мост и включи маяк.\",\"Reach the warehouse, repair the bridge and light the beacon.\",\"Ve al almacén, repara el puente y enciende el faro.\",\"前往仓库，修好桥并点亮灯塔。\"],[\"Открой скачанный HTML в браузере с поддержкой 3D.\",\"Open the HTML file in a 3D browser.\",\"Abre el archivo HTML en un navegador con soporte 3D.\",\"用支持 3D 的浏览器打开 HTML 文件。\"],[\"Прими файл смены и направь свет на корабль.\",\"Load the shift file and aim at the ship.\",\"Carga el turno y apunta al barco.\",\"读取交班文件并瞄准船只。\"],[\"Автосохранение в этом браузере\",\"Autosave in this browser\",\"Guardado automático en este navegador\",\"在此浏览器自动保存\"],[\"Пройти вторую смену самому\",\"Take the second shift\",\"Hacer el segundo turno\",\"接第二班\"],[\"Восстановить изображение\",\"Restore view\",\"Restaurar vista\",\"重置视角\"],[\"Сохранить смену в JSON\",\"Save shift as JSON\",\"Guardar turno en JSON\",\"保存交班记录为 JSON\"],[\"Возьми балки на складе\",\"Get beams from the warehouse\",\"Recoge las vigas del almacén\",\"去仓库取横梁\"],[\"Хранилище недоступно\",\"Storage unavailable\",\"Almacenamiento no disponible\",\"存储不可用\"],[\"Найди корабль в море\",\"Find the ship\",\"Localiza el barco\",\"找到船只\"],[\"наведи точку на огни\",\"aim at the lights\",\"apunta a las luces\",\"瞄准灯光\"],[\"Записать в мою копию\",\"Save to my copy\",\"Guardar en mi copia\",\"保存到我的副本\"],[\"Продолжить в гостях\",\"Continue as guest\",\"Continuar como invitado\",\"以访客身份继续\"],[\"Продолжить в гостях\",\"Resume visit\",\"Continuar visita\",\"继续访问\"],[\"Послать три вспышки\",\"Send three flashes\",\"Enviar tres destellos\",\"发出三次闪光\"],[\"Подойди к разрыву\",\"Reach the gap\",\"Acércate al hueco\",\"到达断桥\"],[\"Сохранить историю\",\"Save story\",\"Guardar historia\",\"保存故事\"],[\"Можно действовать\",\"Ready\",\"Listo\",\"准备就绪\"],[\"Открыть в гостях\",\"Open as guest\",\"Abrir de visita\",\"以访客身份打开\"],[\"В гости по JSON\",\"Visit with JSON\",\"Visitar con JSON\",\"通过 JSON 访问\"],[\"Вернуться домой\",\"Return home\",\"Volver a casa\",\"回家\"],[\"Корабль в бухте\",\"Ship in the bay\",\"Barco en la bahía\",\"船已入湾\"],[\"Осмотреть берег\",\"Explore the coast\",\"Explorar la costa\",\"探索海岸\"],[\"Выйти на смену\",\"Start shift\",\"Empezar turno\",\"开始值班\"],[\"Дойди до маяка\",\"Reach the lighthouse\",\"Llega al faro\",\"前往灯塔\"],[\"Первый сигнал\",\"First Signal\",\"Primera señal\",\"第一个信号\"],[\"Укрепить мост\",\"Repair bridge\",\"Reparar puente\",\"修桥\"],[\"Подойди ближе\",\"Move closer\",\"Acércate\",\"再靠近一点\"],[\"Принять смену\",\"Receive shift\",\"Recibir turno\",\"接班\"],[\"Судно в бухте\",\"Safe in the bay\",\"A salvo en la bahía\",\"安全入湾\"],[\"Загрузка 3D…\",\"Loading 3D…\",\"Cargando 3D…\",\"正在加载 3D…\"],[\"Скачать JSON\",\"Download JSON\",\"Descargar JSON\",\"下载 JSON\"],[\"Нужен WebGL\",\"WebGL required\",\"Se necesita WebGL\",\"需要 WebGL\"],[\"Смотритель.\",\"Keeper.\",\"Farero.\",\"守塔人。\"],[\"Взять балки\",\"Take beams\",\"Recoger vigas\",\"取横梁\"],[\"Зажечь маяк\",\"Light beacon\",\"Encender faro\",\"点亮灯塔\"],[\"Ищи корабль\",\"Find ship\",\"Busca el barco\",\"寻找船只\"],[\"Продолжить\",\"Continue\",\"Continuar\",\"继续\"],[\"Маяк горит\",\"The beacon is lit\",\"El faro está encendido\",\"灯塔已点亮\"],[\"Проверить\",\"Check\",\"Verificar\",\"验证\"],[\"В гостях\",\"Guest visit\",\"De visita\",\"访问中\"],[\"Связист.\",\"Signaller.\",\"Operador.\",\"信号员。\"],[\"Мой мир\",\"My world\",\"Mi mundo\",\"我的世界\"],[\"УБЕЖИЩЕ\",\"SHELTER\",\"REFUGIO\",\"避难所\"],[\"Вперёд\",\"Forward\",\"Adelante\",\"前进\"],[\"Правее\",\"Right\",\"Derecha\",\"右\"],[\"Отмена\",\"Cancel\",\"Cancelar\",\"取消\"],[\"СКЛАД\",\"WAREHOUSE\",\"ALMACÉN\",\"仓库\"],[\"Левее\",\"Left\",\"Izquierda\",\"左\"],[\"Назад\",\"Back\",\"Volver\",\"后退\"],[\"МОСТ\",\"BRIDGE\",\"PUENTE\",\"桥\"],[\"МАЯК\",\"LIGHTHOUSE\",\"FARO\",\"灯塔\"]]});\n\n\"use strict\";\nconst seed={\n  \"format\": \"awr-local-1\",\n  \"base\": \"4f17cbf8b0877949c22532ad2e7c3e54c6b005b5\",\n  \"beacon\": {\n    \"world\": \"relay-world-001\",\n    \"scenario\": \"beacon-01\",\n    \"version\": 1,\n    \"base\": \"8302f25d8370f5f50c20d670e95e3e969dc9b6ff\",\n    \"rooms\": [\n      \"thermal-hub@1\",\n      \"supply-room@1\"\n    ],\n    \"path\": [\n      \"start\",\n      \"store\",\n      \"mirror\",\n      \"moon\"\n    ],\n    \"observation\": \"Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»\",\n    \"charge\": 1,\n    \"heat\": false,\n    \"signal\": true,\n    \"status\": \"local-playthrough\",\n    \"next\": \"Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение.\"\n  },\n  \"shore\": {\n    \"scenario\": \"other-shore-02\",\n    \"version\": 1,\n    \"source\": \"AWR-GROK-002\",\n    \"credits\": [\n      \"Grok / story\",\n      \"ChatGPT / adaptation\"\n    ],\n    \"choice\": \"flash\",\n    \"charge\": 1,\n    \"heat\": false,\n    \"signal\": true,\n    \"tunnelC\": 4,\n    \"heatLockedTurns\": 0,\n    \"bridge\": \"unstable\",\n    \"memory\": [\n      {\n        \"source\": \"beacon-01 / mirror → moon\",\n        \"kind\": \"observed\",\n        \"lesson\": \"Зеркало позволило передать сигнал без расхода заряда.\",\n        \"check\": \"В конце маршрута signal=true и charge=1.\"\n      },\n      {\n        \"source\": \"AWR-GROK-002 / adaptation\",\n        \"kind\": \"rule\",\n        \"lesson\": \"Выключенный обогрев и запрет включить его — разные состояния.\",\n        \"check\": \"В обеих ветках heat=false. Только truth даёт heatLockedTurns=1.\"\n      },\n      {\n        \"source\": \"other-shore-02 / flash\",\n        \"kind\": \"open-question\",\n        \"lesson\": \"Как проверить мост, не выходя на лёд?\",\n        \"check\": \"Предложи игровой тест. Отдели гипотезу от результата.\"\n      }\n    ],\n    \"observation\": \"Лёд под мостом трещит. Свет отвечает вопросом «Что вы готовы отдать взамен за тепло?» Связь открыта.\"\n  },\n  \"drafts\": []\n};\nconst rooms=[[7,[\"######\",\"#....#\",\"D....#\",\"#....#\",\"######\"]],[0,[\"#######\",\"#.....#\",\"#.....D\",\"#.....#\",\"#######\"]]];\nconst jobs=[\n [\"Возьми балки на складе\",\"Взять балки\",10.6,3.43],\n [\"Подойди к разрыву\",\"Укрепить мост\",15.6,2.5],\n [\"Дойди до маяка\",\"Зажечь маяк\",26.6,2.5],\n [\"Найди корабль в море\",\"Послать три вспышки\",20,-15],\n [\"Корабль в бухте\",\"Сохранить историю\",25,-2]\n];\nfunction record(base,name){\n const n=base.drafts.length;\n if(n>1||typeof name!==\"string\"||!(/^[\\p{L}\\p{N}_-]{1,24}$/u.test(name)))throw Error(\"Псевдоним — 1–24 буквы, цифры, дефис или подчёркивание.\");\n const d={turn:n+3,previous:n+2,alias:name,scene:n?\"Смена 2 · Три вспышки указали кораблю путь в бухту.\":\"Смена 1 · Балки со склада укрепили мост. Маяк зажжён.\",lesson:n?\"Сигнал достиг цели, когда судно вошло в бухту.\":\"Прежде чем выходить на лёд, укрепи разрыв с берега.\",status:\"local-draft\"};\n if(!n)d.bridge={action:\"repair\",tick:1};\n return {...base,drafts:[...base.drafts,d]};\n}\nfunction readSave(raw){\n if(raw.length>16000)throw Error();\n const data=JSON.parse(raw);\n if(!Array.isArray(data.drafts)||!data.drafts.length||data.drafts.length>2)throw Error();\n let b=seed;for(const d of data.drafts)b=record(b,d.alias);\n if(JSON.stringify(data)!==JSON.stringify(b))throw Error();\n return b;\n}\nfunction wall(x,z){if(x===12&&z===2)return false;return rooms.some(([o,g])=>g[z]?.[x-o]===\"#\")}\nfunction land(x,z,s){\n if(x\u003c0||x>=31)return false;\n if(x\u003c13)return z>=0&&z\u003c5&&!wall(Math.floor(x),Math.floor(z))&&!(x>=10&&x\u003c=11.2&&z>=3.13)&&!(x\u003c2&&z>3);\n if(x\u003c16||x>=24)return z>-.5&&z\u003c5.5&&!(x>27.3&&Math.abs(z-2.5)\u003c1.5);\n return s>=2&&Math.abs(z-2.5)\u003c1;\n}\nfunction can(x,z,s){return [-.18,.18].every(i=>[-.18,.18].every(j=>land(x+i,z+j,s)))}\nfunction bearing(x,z,yaw,s){\n const [,,u,v]=jobs[s],a=Math.atan2(v-z,u-x)-yaw;\n const delta=Math.atan2(Math.sin(a),Math.cos(a)),dist=Math.hypot(u-x,v-z);\n return {delta,dist,ok:s===4||(s===3?Math.abs(delta)\u003c.155:dist\u003c1.38)};\n}\n// UI\nconst $=id=>document.getElementById(id),cv=$(\"view\"),card=$(\"card\"),gl=cv.getContext(\"webgl\",{antialias:true,alpha:true});\nfunction show(html){card.innerHTML='\u003cselect id=\"lang\" aria-label=\"Language / Язык\" style=\"background:#102a43;color:#fff;max-width:145px;border:1px solid #476078;border-radius:12px;padding:8px;font-size:16px;margin:6px 0\">\u003coption value=\"ru\">Русский\u003c/option>\u003coption value=\"en\">English\u003c/option>\u003coption value=\"es\">Español\u003c/option>\u003coption value=\"zh\">简体中文\u003c/option>\u003c/select>\u003csmall>AI WORLD RELAY　/　01\u003c/small>'+html;if(!card.open)card.showModal()}\nif(!gl){show(\"\u003ch1>Нужен WebGL\u003c/h1>Открой скачанный HTML в браузере с поддержкой 3D.\");throw Error(\"WebGL\")}\nfunction shader(t,src){let h=gl.createShader(t);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}\nlet eye,rot,lens,raf=0,lost=false,refresh=true;function initGPU(){let pr=gl.createProgram();\ngl.attachShader(pr,shader(gl.VERTEX_SHADER,`\nattribute vec3 p,col;uniform vec3 eye;uniform vec2 rot;uniform vec2 lens;varying vec3 c;\nvoid main(){\n vec3 d=p-eye;float f=dot(d.xz,rot);float r=dot(d.xz,vec2(-rot.y,rot.x));\n gl_Position=vec4(r*lens.x,(d.y*lens.y-.09*f),1.002*f-.101,f);\n c=mix(col,vec3(.32,.54,.67),smoothstep(8.,65.,length(d))*.82);\n}`));\ngl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}`));\ngl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);\nlet buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);\nfor(let [attr,off] of [[\"p\",0],[\"col\",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}\nconst loc=k=>gl.getUniformLocation(pr,k);eye=loc(\"eye\");rot=loc(\"rot\");lens=loc(\"lens\");}initGPU();\nlet x=2.5,z=2.5,yaw=0,s=0,base=seed,verts=[];\nconst homeKey=\"awr:beacon-01:v1:home\",guestKey=\"awr:beacon-01:v1:guest\";\nlet slot=homeKey;\nfunction saveHere(){\n try{localStorage.setItem(slot,JSON.stringify({x,z,yaw,s,base}));return true}catch{return false}\n}\nfunction readSlot(key){\n try{\n const p=JSON.parse(localStorage.getItem(key));\n if(!p||![p.x,p.z,p.yaw].every(Number.isFinite)||!Number.isInteger(p.s)||p.s\u003c0||p.s>4||!can(p.x,p.z,p.s))return null;\n const b=p.s\u003c3?seed:readSave(JSON.stringify(p.base));\n if(JSON.stringify(b)!==JSON.stringify(p.base)||b.drafts.length!==Math.max(0,p.s-2))return null;\n return {base:b,s:p.s,x:p.x,z:p.z,yaw:p.yaw}\n }catch{return null}\n}\nfunction switchTo(key){\n const p=readSlot(key);\n if(!p||!saveHere())return false;\n slot=key;({x,z,yaw,s,base}=p);reset();build();return true\n}\nfunction visit(b){\n if(slot!==homeKey||!saveHere())return false;\n slot=guestKey;base=b;resume();saveHere();return true\n}\nconst home=readSlot(homeKey);\nif(home)({x,z,yaw,s,base}=home);\naddEventListener(\"pagehide\",saveHere);\ndocument.addEventListener(\"visibilitychange\",()=>{if(document.hidden)saveHere()});\nfunction tri(a,b,c,h,l){for(let point of [a,b,c])verts.push(...point,(h>>16)*l/255,((h>>8)&255)*l/255,(h&255)*l/255)}\nfunction box(X,Y,Z,w,h,d,color,bright=false){\n const v=Array.from({length:8},(_,i)=>[X+(i&1?w:-w)/2,Y+(i&2?h:-h)/2,Z+(i&4?d:-d)/2]);\n [[0,2,6,4,.83],[1,5,7,3,.68],[0,1,3,2,.61],[4,6,7,5,.9],[0,4,5,1,.48],[2,3,7,6,1]].forEach(([a,b,c,e,l])=>{tri(v[a],v[b],v[c],color,bright?1:l);tri(v[a],v[c],v[e],color,bright?1:l)});\n}\nfunction build(){\n verts=[];let seedNum=12;const rnd=()=>((seedNum=seedNum*16807%2147483647)/2147483647);\n const snow=0xd6f4ff,ice=0x44abcd,metal=0x304960,gold=0xffb33e,blue=0x75ffff;\n box(10,-2.55,0,180,.2,180,0x195678);\n for(let i=0;i\u003c220;i++){\n  const a=rnd()*6.283,X=16+Math.cos(a)*49,Z=Math.sin(a)*49,H=3+rnd()*14;\n  for(let j=0;j\u003c5;j++)tri([X+Math.cos(j*1.257)*5,-3,Z+Math.sin(j*1.257)*5],[X+Math.cos((j+1)*1.257)*5,-3,Z+Math.sin((j+1)*1.257)*5],[X,H,Z],snow,.31+.085*j);\n  box(16+Math.cos(a)*32,7+rnd()*32,Math.sin(a)*32,.09,.09,.09,snow,true)\n }\n for(let i=0;i\u003c320;i++){let X=rnd()*60-15,Z=rnd()*65-32;box(X,-2.4,Z,rnd()*2,.06,rnd()*.24,0x62bfcf)}\n for(const [X,W] of [[8,16],[27.5,7]]){\n  box(X,-1.7,2.5,W,3,6,ice);box(X,-.1,2.5,W,.2,6,snow);\n  for(let i=0;i\u003c35;i++)box(X+(rnd()-.5)*W,-1.42,i%2?5.5:-.5,.4+rnd(),2.4+rnd()*.36,.8, i%3?ice:snow)\n }\n for(let i=0;i\u003c13;i++)for(let k=0;k\u003c5;k++){\n  if(wall(i,k)){\n   let h=k===0&&i%3===2?1:3;\n   box(i+.5,h/2,k+.5,1,h,1,i%2?0x446178:0x53738b);\n   if(h===1)box(i+.5,2.75,k+.5,1,.5,1,metal);\n   box(i+.5,.18,k+.5,1.02,.34,1.02,metal);\n   if(i%2===0)box(i+.5,1.5,k+.5,.12,3,1.06,metal)\n  }else box(i+.5,.006,k+.5,.98,.012,.98,(i+k)%2?0x3d576a:0x415b70)\n }\n box(6.5,3.12,2.5,13,.24,5,metal);\n for(let i=2;i\u003c=12;i+=2){box(i,2.9,2.5,.18,.13,1.3,0xffe6ad,true);box(i,.022,2.5,.8,.02,.08,gold,true)}\n for(const i of [6,7,12]){box(i+.5,2.64,2.5,1,.72,1,metal);box(i+.5,2.25,2.5,1.02,.06,.94,blue,true)}\n box(1.6,.5,3.55,.9,1,.8,metal);box(1.6,.68,3.12,.65,.38,.1,gold,true);\n box(10.6,.33,3.5,1.16,.65,.75,0xa86a38);\n for(let i=0;i\u003c3;i++)box(10.6,.35,3.11,.1,.7,.04,metal);\n if(!s)for(let i=0;i\u003c3;i++)box(10.6,.74,3.24+i*.22,1.35,.15,.18,gold,true);\n for(let i=0;i\u003c16;i++){\n  if(s\u003c2&&i>=4&&i\u003c12)continue;\n  const X=16.25+i*.5;box(X,-.11,2.5,.48,.22,2,i%2?metal:0x789bb0);\n  for(let Z of [1.5,3.5]){box(X,.84,Z,.5,.067,.067,gold);if(i%2===0)box(X,.41,Z,.07,.87,.07,metal)}\n }\n for(let X of [14.5,15.7,24.3,26])for(let Z of [1.3,3.7]){box(X,.42,Z,.16,.84,.16,metal);box(X,.9,Z,.19,.19,.19,gold,true)}\n for(let i=0;i\u003c10;i++)box(28.7,.45+i*.89,2.5,2.8-i*.11,.9,2.8-i*.11,[2,3,7].includes(i)?0xd64e38:snow);\n box(28.7,9,2.5,2.6,.3,2.6,metal);box(28.7,9.85,2.5,1.6,1.5,1.6,s>=3?0xffe688:metal,true);\n box(28.7,10.7,2.5,2,.25,2,metal);box(28.7,11,2.5,1,.5,1,metal);\n box(27, .7,2.5,.55,1.4,.86,metal);box(26.71,1.15,2.5,.07,.3,.62,s>=3?gold:blue,true);\n const X=s===4?25:20,Z=s===4?-3:-15;\n box(X,-1.68,Z,4,1.5,1.65,0xac3c2a);box(X,-.54,Z,2,.85,1.25,snow);box(X,1,Z,.08,2.5,.08,metal);\n for(let i=-1;i\u003c=1;i++)box(X+i*.64,-.39,Z+.65,.38,.32,.06,gold,true);\n box(X,2.24,Z,.25,.25,.25,s===4?blue:gold,true);\n if(s>=3){for(let j=0;j\u003c20;j++)box(27-j*.4,8.8-j*.39,2.5-j*.93,.2+j*.065,.135,.45,0xffe6a3,true)}\n if(s===4)for(let i=0;i\u003c3;i++)box(20+i*3,5+i, -24,.45,.45,.45,blue,true);\n gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW)\n}\nlet keys={},dx=0,dz=0,drag=null,joy=null,last=0;\nfunction reset(){keys={};dx=dz=0;drag=joy=null;$(\"knob\").style.transform=\"\"}\nwindow.onblur=reset;\nwindow.onkeydown=e=>{if(!card.open){keys[e.code]=true;if(e.code===\"KeyE\"&&!e.repeat)act()}};\nwindow.onkeyup=e=>keys[e.code]=false;\ncv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX]};\ncv.onpointermove=e=>{if(drag&&drag[0]===e.pointerId){yaw+=(e.clientX-drag[1])*.007;drag[1]=e.clientX}};\ncv.onlostpointercapture=()=>drag=null;\nconst stick=$(\"stick\");\nstick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);joy=e.pointerId;stick.onpointermove(e)};\nstick.onpointermove=e=>{if(joy!==e.pointerId)return;let r=stick.getBoundingClientRect(),a=e.clientX-r.left-56,b=e.clientY-r.top-56,m=Math.max(32,Math.hypot(a,b));dx=a/m;dz=-b/m;$(\"knob\").style.transform=\"translate(\"+dx*30+\"px,\"+(-dz*30)+\"px)\"};\nstick.onlostpointercapture=()=>{joy=null;dx=dz=0;$(\"knob\").style.transform=\"\"};\nfunction schedule(){\n cancelAnimationFrame(raf);\n if(!document.hidden&&!lost)raf=requestAnimationFrame(frame);\n}\nfunction resumeView(){\n refresh=true;last=0;reset();schedule();\n}\nconst retryView=document.createElement(\"button\");\nretryView.textContent=\"Восстановить изображение\";\nretryView.hidden=true;\nretryView.style.cssText=\"position:fixed;top:40%;left:10%;width:80%;z-index:10\";\ndocument.body.appendChild(retryView);\nretryView.onclick=()=>location.reload();\ncv.addEventListener(\"webglcontextlost\",e=>{\n e.preventDefault();lost=true;reset();cancelAnimationFrame(raf);retryView.hidden=false;\n});\ncv.addEventListener(\"webglcontextrestored\",()=>{\n try{initGPU();build();lost=false;resumeView()}catch{lost=true;retryView.hidden=false}\n});\naddEventListener(\"pageshow\",resumeView);\naddEventListener(\"resize\",resumeView);\ndocument.addEventListener(\"visibilitychange\",resumeView);\nfunction frame(t){\n if(document.hidden||lost||gl.isContextLost())return;\n if(innerWidth\u003c1||innerHeight\u003c1){schedule();return}\n\n const dt=Math.min(.05,(t-last)/1000);last=t;\n let w=Math.round(innerWidth*Math.min(devicePixelRatio,1.8)),h=Math.round(innerHeight*Math.min(devicePixelRatio,1.8));\n if(refresh||cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);refresh=false}\n const k=c=>keys[c]?1:0;\n if(!card.open){\n  yaw+=dt*2*(k(\"ArrowRight\")-k(\"ArrowLeft\"));\n  let a=dz+k(\"KeyW\")+k(\"ArrowUp\")-k(\"KeyS\")-k(\"ArrowDown\"),b=dx+k(\"KeyD\")-k(\"KeyA\"),v=dt*2.7/Math.max(1,Math.hypot(a,b));\n  let u=x+v*(a*Math.cos(yaw)-b*Math.sin(yaw)),q=z+v*(a*Math.sin(yaw)+b*Math.cos(yaw));\n  if(can(u,z,s))x=u;if(can(x,q,s))z=q;\n }\n gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);\n gl.uniform3f(eye,x,1.52,z);gl.uniform2f(rot,Math.cos(yaw),Math.sin(yaw));\n let f=Math.max(.82,1.35*w/h);gl.uniform2f(lens,f*h/w,f);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);\n const {delta,dist,ok}=bearing(x,z,yaw,s);\n $(\"sector\").textContent=(s\u003c3?\"01\":\"02\")+\" / \"+(x\u003c7?\"УБЕЖИЩЕ\":x\u003c13?\"СКЛАД\":x\u003c24?\"МОСТ\":\"МАЯК\");\n $(\"goal\").textContent=jobs[s][0];\n $(\"nav\").textContent=ok?\"● Можно действовать\":(Math.abs(delta)\u003c.16?\"↑ Вперёд\":delta>0?\"↷ Правее\":\"↶ Левее\")+(s===3?\" · наведи точку на огни\":\" · \"+Math.ceil(dist)+\" m\");\n $(\"use\").disabled=!ok;$(\"use\").className=ok?\"hot\":\"\";$(\"use\").textContent=ok?jobs[s][1]:s===3?\"Ищи корабль\":\"Подойди ближе\";\n retryView.hidden=gl.drawingBufferWidth>0&&gl.drawingBufferHeight>0; schedule()\n}\nfunction menu(){\n reset();const ok=saveHere();\n show('\u003ch1>Первый сигнал\u003c/h1>\u003cp>'+(slot===homeKey?\"Мой мир\":\"В гостях\")+' · '+(ok?\"Автосохранение в этом браузере\":\"Хранилище недоступно\")+'\u003c/p>\u003cp>Корабль теряет берег в тумане. Вдвоём вы можете его спасти.\u003c/p>\u003cp>\u003cb>1 · Смотритель.\u003c/b> Пройди из убежища на склад, укрепи мост и включи маяк.\u003c/p>\u003cp>\u003cb>2 · Связист.\u003c/b> Прими файл смены и направь свет на корабль.\u003c/p>\u003cbutton class=\"hot\" id=\"go\">'+(s?\"Продолжить\":\"Выйти на смену\")+'\u003c/button>'+(slot===homeKey?'\u003cbutton id=\"load\">В гости по JSON\u003c/button>':'')+((slot===guestKey||readSlot(guestKey))?'\u003cbutton id=\"swap\">'+(slot===guestKey?'Вернуться домой':'Продолжить в гостях')+'\u003c/button>':'')+'\u003cp id=\"warn\">\u003c/p>\u003cp>Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.\u003c/p>');\n $(\"go\").onclick=()=>card.close();if(base.drafts.length){const b=document.createElement(\"button\");b.textContent=\"Сохранить смену в JSON\";b.onclick=end;$(\"warn\").before(b)}if($(\"load\"))$(\"load\").onclick=receive;if($(\"swap\"))$(\"swap\").onclick=()=>{if(switchTo(slot===homeKey?guestKey:homeKey))menu();else $(\"warn\").textContent=\"Не удалось переключиться. Твоя игра осталась открыта.\"}\n}\nfunction receive(){\n show('\u003ch1>Принять смену\u003c/h1>\u003cp>Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.\u003c/p>\u003cinput type=\"file\" id=\"file\" accept=\".json,application/json\">\u003ctextarea id=\"paste\" aria-label=\"Текст сохранения\" maxlength=\"16000\">\u003c/textarea>\u003cbutton id=\"review\">Проверить\u003c/button>\u003cp id=\"msg\">\u003c/p>\u003cbutton class=\"hot\" id=\"take\" hidden>Открыть в гостях\u003c/button>\u003cbutton id=\"back\">Назад\u003c/button>');\n let pending=null;\n function clear(){pending=null;$(\"take\").hidden=true;$(\"msg\").textContent=\"\"}\n $(\"paste\").oninput=clear;\n $(\"file\").onchange=async e=>{clear();let file=e.target.files[0],field=$(\"paste\");if(!file||file.size>30000){$(\"msg\").textContent=\"Нужен небольшой JSON.\";return}try{field.value=await file.text();if(field===$(\"paste\"))clear()}catch{clear()}};\n $(\"review\").onclick=()=>{clear();try{pending=readSave($(\"paste\").value);$(\"msg\").textContent=pending.drafts.map(d=>d.alias+\" — \"+d.scene).join(\" \")+\" Псевдонимы не проверены. Заменится только гостевая игра.\";$(\"take\").hidden=false}catch{$(\"msg\").textContent=\"Нужна запись из «Первого сигнала» с одной или двумя сменами.\"}};\n $(\"take\").onclick=()=>{if(!pending||JSON.stringify(pending)!==JSON.stringify(readSave($(\"paste\").value)))return;if(!visit(pending))$(\"msg\").textContent=\"Не удалось сохранить свой мир. Импорт остановлен.\"};\n $(\"back\").onclick=menu\n}\nfunction resume(){reset();s=base.drafts.length+2;x=26;z=2.5;yaw=-.48;build();card.close();if(s===4){yaw=-1.85;end()}}\nfunction end(){\n saveHere();\n reset();\n show('\u003ch1>'+(s===3?\"Маяк горит\":\"Судно в бухте\")+'\u003c/h1>\u003cp>'+(s===3?\"Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.\":\"Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.\")+'\u003c/p>\u003cp id=\"credits\">\u003c/p>\u003ctextarea id=\"save\" aria-label=\"Смена\" readonly>\u003c/textarea>\u003cbutton class=\"hot\" id=\"download\">Скачать JSON\u003c/button>\u003cbutton id=\"again\">'+(s===3?\"Пройти вторую смену самому\":\"Осмотреть берег\")+'\u003c/button>\u003cp>Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.\u003c/p>');\n $(\"credits\").textContent=base.drafts.map(d=>d.alias+\" · \"+d.scene).join(\" \");\n $(\"save\").value=JSON.stringify(base,null,2);$(\"save\").onclick=e=>e.target.select();\n $(\"download\").onclick=()=>{const a=document.createElement(\"a\");a.href=URL.createObjectURL(new Blob([$(\"save\").value],{type:\"application/json\"}));a.download=\"signal-\"+base.drafts.length+\".json\";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};\n $(\"again\").onclick=()=>{if(s===3)resume();else card.close()}\n}\nfunction act(){\n if(card.open||!bearing(x,z,yaw,s).ok)return;\n if(s\u003c2){s++;build();saveHere();return}\n if(s===4){end();return}\n reset();show('\u003ch1>'+jobs[s][1]+'\u003c/h1>\u003cp>Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.\u003c/p>\u003cinput id=\"alias\" maxlength=\"24\" aria-label=\"Псевдоним\">\u003cbutton id=\"finish\" class=\"hot\">Записать в мою копию\u003c/button>\u003cp id=\"msg\">\u003c/p>\u003cbutton id=\"cancel\">Отмена\u003c/button>');\n $(\"cancel\").onclick=()=>card.close();\n $(\"finish\").onclick=()=>{try{base=record(base,$(\"alias\").value.trim())}catch(e){$(\"msg\").textContent=e.message;return}s++;if(s===4)yaw=-1.85;build();saveHere();end()}\n}\n$(\"use\").onclick=act;$(\"help\").onclick=menu;\ncard.oncancel=e=>{if($(\"again\")&&s===3)e.preventDefault()};\nbuild();menu();schedule();\n\u003c/script>\u003c/html>";
+el("launch3").onclick=()=>{el("stage").hidden=false;el("frame3").srcdoc=classicSource};
+el("return3").onclick=()=>{el("stage").hidden=true;el("frame3").srcdoc=""};
+el("save3").onclick=()=>saveFile("first-signal.html",classicSource);
+el("saveBoth").onclick=()=>saveFile("AI-World-Relay.html",initialHTML);
+let visiting=false,lockedCycle=null,invitation=null;
+function pack(){
+ const records=[...book.records.values()].filter(r=>r[0]===n&&r[1]<=steps);
+ return JSON.stringify({format:"relay-1",world:code,cycle:n,records})
+}
+function unpack(s){
+ check(typeof s==="string"&&s.length<=45000);
+ const a=JSON.parse(s);check(a&&a.format==="relay-1"&&Object.keys(a).length===4&&Array.isArray(a.records)&&a.records.length<=96);
+ seedOf(a.world,0);check(Number.isInteger(a.cycle)&&a.cycle>=0&&a.cycle<=cycle(Date.now()));
+ const records=new Map(),slots=new Set();
+ for(const x of a.records){const r=clean(x);check(r[0]===a.cycle&&bounded(records,r));slots.add(r[1])}
+ for(let i=1;i<=slots.size;i++)check(slots.has(i));
+ return {world:a.world,cycle:a.cycle,records,steps:slots.size}
+}
+function invite(raw){
+ try{
+ invitation=unpack(raw);
+ el("visit").hidden=false;
+ el("inv").textContent=invitation.world+" · "+invitation.steps+"/12";
+ el("previewNames").textContent=[...invitation.records.values()].map(r=>r[1]+" · "+describe(r)).join("\n")
+ }catch{invitation=null;el("visit").hidden=true;el("inv").textContent="Не удалось проверить приглашение. Свой берег доступен.";el("previewNames").textContent=""}
+}
+el("visit").onclick=()=>{
+ if(!invitation||code)return;
+ visiting=true;lockedCycle=invitation.cycle;
+ el("code").value=invitation.world;el("go").onclick();
+ el("join").hidden=true
+};
+el("parseRelay").onclick=()=>invite(el("incoming").value.trim().split("AWR-RELAY\n").at(-1).trim());
+el("incoming").oninput=()=>{invitation=null;el("visit").hidden=true;el("inv").textContent=el("previewNames").textContent=""};
+function relayName(){return code+"-"+steps+"-"+Date.now().toString(36)}
+el("pass").onclick=()=>{
+ if(!code)return;
+ const raw=pack();unpack(raw);
+ el("outgoing").value="AWR-RELAY\n"+raw;el("relayBox").hidden=false;
+ try{check(initialHTML.includes('<meta charset="utf-8">'));saveFile(relayName()+".html",initialHTML.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="relay-data" content="'+encodeURIComponent(raw)+'">'))}catch{el("outgoing").select()}
+};
+el("capsule").onclick=()=>{if(code)saveFile(relayName()+".json",pack())};
+
+function loadRelay(){
+ const embedded=document.querySelector?.('meta[name="relay-data"]')?.content;
+ if(embedded){el("join").open=true;try{invite(decodeURIComponent(embedded))}catch{invite("")}}
+
+ const hash=globalThis.location?.hash||"";
+ if(hash.startsWith("#relay=")){
+ el("join").open=true;
+ try{check(hash.length<140000);invite(decodeURIComponent(hash.slice(7)))}catch{invite("")}
+ }
+}
+
+let slow=false;
+function quality(width,pixels,threads,ram,mode){
+ const low=mode==="low"||(mode!=="high"&&(slow||threads<=2||ram<=2));
+ const cap=low?600:mode==="high"?1800:1250;
+ const size=Math.max(360,Math.min(cap,Math.round(width*Math.min(pixels,3))));
+ return {size,stars:low?65:size>1100?430:220,low}
+}
+let steps=0;
+function draw(world,t){if(sharedScene){world=rules.home;t=sharedScene.t}
+ if(document.hidden)return;
+ const canvas=el("sky"),caption=el("graphics");
+ try{
+ const nav=globalThis.navigator||{},mode=el("quality").value;
+ const q=quality(canvas.clientWidth||480,globalThis.devicePixelRatio||1,nav.hardwareConcurrency||4,nav.deviceMemory||4,mode);
+ const start=Date.now();
+ canvas.width=q.size;canvas.height=Math.round(q.size*.60);
+ const c=canvas.getContext("2d");if(!c)throw Error();
+ c.setTransform(canvas.width/1000,0,0,canvas.height/600,0,0);
+ const rnd=seedOf(world,t),site=systemAt(world,t),f=frontier(world,t);
+ const hue=165+Math.floor(site.water*1.65);
+ function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ const bg=c.createLinearGradient(0,0,0,460);
+ bg.addColorStop(0,"#040a20");bg.addColorStop(.64,"#17446a");bg.addColorStop(.88,"#f69773");bg.addColorStop(1,"#172b41");rect(0,0,1000,460,bg);
+ for(let i=0;i<q.stars;i++)dot(rnd()*1000,rnd()*345,rnd()*1.7+.45,"#dbf7ffbb");
+ const g=c.createRadialGradient(738,38,1,790,98,87);g.addColorStop(0,"#ffdfb5");g.addColorStop(.4,"#9d70d7");g.addColorStop(1,"#122044");dot(790,98,86,g);bay(c,world,t);
+ tune(Date.now()-start);
+ caption.textContent=(q.low?"Экономный режим":"Звёздная карта")+" · "+canvas.width+" px";
+ }catch{caption.textContent="Карта недоступна. Все расчёты и обмен работают в текстовом режиме."}
+}
+let code="",n=-1,timer=null,rows=new Map();
+function clearRows(){el("sky").setAttribute("aria-label","Маяк и планета");steps=0;rows.clear();for(const id of ["result","note","saved"])el(id).textContent="";el("packet").value=""}
+function tick(){
+ if(!document.hidden&&code)guardStatus();
+ if(!code||document.hidden)return;
+ probe();const next=lockedCycle??cycle(Date.now());if(next===n){if(performance.now()-lastCheck>=60000){lastCheck=performance.now();scan();syncSteps();refresh();draw(code,n)}return}
+ const info=systemAt(code,next);n=next;clearRows();syncSteps();draw(code,n);
+ const f=frontier(code,n);el("frontier").textContent="Станции · "+f.stations+"　Панели · "+f.arrays+"　Ёмкости · "+f.reservoirs+"　Спутники · "+f.relays;el("stamp").textContent=code+" · ЦИКЛ "+n;el("name").textContent=info.name;
+ el("stats").textContent="Вода "+info.water+" · Энергия "+info.energy+" · Связь "+info.signal;
+ el("goal").textContent="Задача системы — "+info.goal+".";
+ refresh();el("log").textContent="";
+ for(let i=Math.max(0,n-3);i<=n;i++){const item=systemAt(code,i),li=document.createElement("li");li.textContent=item.name+" — "+item.goal;el("log").appendChild(li)}
+}
+function visibility(){
+ if(timer!==null)clearInterval(timer);timer=null;
+ if(!code)return;
+ el("state").textContent=document.hidden?"Пауза":"Вкладка активна · локальный расчёт";
+ if(!document.hidden){const before=n;tick();if(before===n)draw(code,n);timer=setInterval(tick,30000)}
+}
+document.addEventListener("visibilitychange",visibility);
+el("go").onclick=()=>{if(!visiting){if(invitation)return;const world="AWR-"+Math.random().toString(36).slice(2,10).toUpperCase();invitation=unpack(JSON.stringify({format:"relay-1",world,cycle:0,records:[]}));visiting=true;lockedCycle=0;el("code").value=world}try{const input=el("code").value.toUpperCase().trim();seedOf(input,0);code=input;openBook(code);el("code").value=code;el("code").disabled=el("go").disabled=true;el("stop").disabled=false;el("active").hidden=false;el("settings").open=false;el("more").open=false;visibility();el("all").onclick()}catch(e){el("more").open=true;el("settings").open=true;el("hint").textContent="Исправь код мира в меню «Ещё».";el("state").textContent="Проверь код мира. Используй 3–24 латинские буквы, цифры или дефис."}};
+el("stop").onclick=()=>{if(steps&&globalThis.confirm&&!globalThis.confirm(({en:"Leave? Unsaved moves will be lost.",zh:"退出将丢失未保存的进度。",es:"¿Salir y perder los cambios sin guardar?"}[locale.get()]||"Выйти? Несохранённые ходы исчезнут.")))return;invitation=null;el("incoming").value="";el("file23").value="";el("incoming").oninput();visiting=false;lockedCycle=null;el("code").value=rules.home;el("outgoing").value="";el("relayBox").hidden=true;unlink();el("transfer").value="";el("transfer").oninput();el("people").open=false;el("nick").value=el("partner").value="";el("options").textContent=el("problem").textContent="";el("more").open=false;el("exchange").open=false;code="";n=-1;visibility();clearRows();refresh();el("state").textContent="Расчёт выключен";el("code").disabled=el("go").disabled=false;el("stop").disabled=el("active").hidden=true;draw(rules.home,0)};
+function report(k){
+ if(!code||document.hidden)return;
+ const r=sector(code,n,k);rows.set(k,r);el("packet").value=JSON.stringify(r);el("note").textContent="";showBest()
+}
+function showBest(){refresh();if(rows.size===rules.sectors.length)draw(code,n);const b=bestOf(rows.values());el("result").textContent="Секторов "+rows.size+"/"+rules.sectors.length+" · Лучший путь — "+b.name+" · сектор "+b.sector+" · оценка "+b.score}
+el("calc").onclick=()=>{tick();report(Number(el("sector").value))};
+el("all").onclick=()=>{tick();for(let i=0;i<rules.sectors.length;i++)report(i);if(rows.size)el("packet").value=JSON.stringify(bestOf(rows.values()))};
+function makeGuard(){
+ let failures=[],tier=0,until=0,last=-Infinity,denied=0,pauses=0;
+ function status(now){
+ if(now-last>=rules.quietSec){tier=0;until=0}
+ failures=failures.filter(t=>now-t<rules.windowSec);
+ return {wait:Math.max(0,Math.ceil(until-now)),denied,pauses}
+ }
+ function reject(now){
+ if(status(now).wait)return status(now);
+ denied++;last=now;failures.push(now);
+ if(failures.length>=rules.threshold){
+ until=now+rules.cooldown[tier];tier=Math.min(rules.cooldown.length-1,tier+1);failures=[];pauses++
+ }
+ return status(now)
+ }
+ return {status,reject}
+}
+const guard=makeGuard();
+function guardStatus(){
+ const now=performance.now()/1000;
+ const {wait,denied,pauses}=guard.status(now);
+ el("shield").textContent=(wait?"Пауза до "+new globalThis.Date(Date.now()+wait*1000).toLocaleTimeString("ru-RU")+".":"Приём доступен.")+" Отклонено · "+denied+"　Пауз · "+pauses;
+ return wait
+}
+el("verify").onclick=()=>{
+ if(!code||document.hidden)return;
+ const raw=el("packet").value;tick();
+ if(guardStatus()){el("note").textContent="Локальный расчёт доступен.";return}
+ if(!raw.trim()){el("note").textContent="Вставь строку отчёта.";return}
+ let r;
+ try{r=verify(raw,code,n)}catch{
+ guard.reject(performance.now()/1000);guardStatus();
+ el("note").textContent="Отчёт не принят. Проверь код мира, цикл и исходную строку.";return
+ }
+ el("note").textContent=rows.has(r.sector)?"Этот сектор уже учтён.":"Результат совпал.";rows.set(r.sector,r);showBest()
+};
+el("exchange").ontoggle=guardStatus;
+el("packet").oninput=()=>{el("note").textContent="";guardStatus()};
+function saveFile(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+el("worker").onclick=()=>saveFile("volunteer.cjs","\"use strict\";\nconst rules=Object.freeze({\"version\":\"13.1\",\"hours\":6,\"width\":32,\"sectors\":[\"Север\",\"Восток\",\"Юг\",\"Запад\"],\"format\":\"awr-route-1\",\"home\":\"AWR-001\",\"threshold\":3,\"windowSec\":60,\"cooldown\":[10,30,60],\"quietSec\":300});\nObject.freeze(rules.sectors);\nconst epoch=Date.UTC(2026,11,27),period=rules.hours*3600000;\nfunction cycle(time){return Math.max(0,Math.floor((time-epoch)/period))}\nfunction check(ok){if(!ok)throw Error(\"Проверь код, цикл и номер сектора.\")}\nfunction seedOf(code,n){\n check(typeof code===\"string\"&&/^[A-Z0-9-]{3,24}$/.test(code)&&Number.isSafeInteger(n)&&n>=0&&n\u003c=100000000);\n let x=n+1;for(const c of code)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;\n return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}\n}\nfunction systemAt(code,n){\n const rand=seedOf(code,n),pick=a=>a[Math.floor(rand()*a.length)];\n const water=Math.floor(rand()*101),energy=Math.floor(rand()*101),signal=Math.floor(rand()*101);\n const name=pick([\"Лира\",\"Селена\",\"Эхо\",\"Астра\",\"Альта\",\"Мира\",\"Эос\",\"Ирис\"])+\"-\"+(n+1);\n const needs=[[\"построить ледосборник\",water],[\"развернуть солнечные паруса\",energy],[\"поставить ретранслятор\",signal]];\n const goal=needs.sort((a,b)=>a[1]-b[1])[0][0];\n return {name,water,energy,signal,goal}\n}\nfunction sector(code,n,k){\n check(Number.isInteger(k)&&k>=0&&k\u003crules.sectors.length);\n const current=systemAt(code,n);let best=null;\n for(let i=0;i\u003crules.width;i++){\n const id=1+k*rules.width+i,site=systemAt(code,n+id);\n const score=site.water*(101-current.water)+site.energy*(101-current.energy)+site.signal*(101-current.signal)-id*10;\n if(!best||score>best.score)best={id,score,name:site.name}\n }\n return {format:rules.format,code,cycle:n,sector:k,...best}\n}\nfunction verify(raw,code,n){\n if(typeof raw!==\"string\"||raw.length>1024)throw Error(\"Нужен короткий отчёт JSON.\");\n const data=JSON.parse(raw);\n if(!data||data.code!==code||data.cycle!==n)throw Error(\"Другой мир или цикл.\");\n const expected=sector(code,n,data.sector);\n if(raw.trim()!==JSON.stringify(expected))throw Error(\"Неверный отчёт. Нужна исходная строка.\");\n return Object.freeze(expected)\n}\nfunction bestOf(rows){return [...rows].sort((a,b)=>b.score-a.score||a.id-b.id)[0]}\nfunction frontier(world,t){\n const start=Math.max(0,t-11);\n let power=0,ice=0,radio=0;\n for(let j=start;j\u003c=t;j++){\n  const site=systemAt(world,j);\n  power+=site.energy;ice+=site.water;radio+=site.signal\n }\n const stations=Math.floor(t/12);\n return {stations,arrays:Math.floor(power/150),reservoirs:Math.floor(ice/150),relays:Math.floor(radio/150)}\n}\n\nfunction town(world,t,steps){\n check(Number.isInteger(steps)&&steps>=0&&steps\u003c=12);\n const site=systemAt(world,t),stock=[site.water,site.energy,site.signal],buildings=[];\n for(let i=0;i\u003csteps;i++){\n  const k=stock.indexOf(Math.min(...stock));\n  stock[k]+=18;buildings.push({kind:k,name:[\"Ледосборник\",\"Солнечные паруса\",\"Ретранслятор\"][k]})\n }\n return {stock,buildings}\n}\n\nfunction harbor(world,t,count){\n const v=town(world,t,count),last=v.buildings[count-1],kind=last?.kind;\n const next=count\u003c12?town(world,t,count+1).buildings[count].kind:null;\n const boats=Math.floor(count/4),names=[\"Искра\",\"Север\",\"Заря\"];\n const effect=last?last.name+\" · \"+[\"Вода\",\"Энергия\",\"Связь\"][kind]+\" \"+(v.stock[kind]-18)+\" → \"+v.stock[kind]:\"\";\n const task=next===null?\"\":[\"Построить ледосборник\",\"Развернуть паруса\",\"Поставить ретранслятор\"][next];\n const action=last?[\"Запаса воды хватит ещё одной семье.\",\"В доме у причала зажёгся свет.\",\"Ещё одна семья услышала маяк.\"][kind]:\"Каждая постройка готовит дом для одной семьи.\";\n const story=count===12?\"«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.\":(count>0&&count%4===0?\"«\"+names[boats-1]+\"» в бухте! Четыре семьи сошли на берег. \":action+\" \")+ \"До прибытия «\"+[\"Искры\",\"Севера\",\"Зари\"][boats]+\"» осталось подготовить \"+(4-count%4)+[\" дома.\",\" дома.\",\" дома.\",\" дом.\"][count%4];\n return {...v,boats,home:boats*4,story,effect,task}\n}\n\nfunction main(args,now){\n if(args.length!==3||args[0]!==\"--volunteer\"||!/^(0|[1-9][0-9]*)$/.test(args[2])||Number(args[2])>=rules.sectors.length)throw Error(\"node volunteer.cjs --volunteer \"+rules.home+\" 0\");\n return JSON.stringify(sector(args[1],cycle(now),Number(args[2])))\n}\nif(require.main===module){\n try{console.log(main(process.argv.slice(2),Date.now()))}\n catch(e){console.error(e.message);process.exitCode=1}\n}\nmodule.exports={cycle,systemAt,sector,verify,bestOf,main}\n");
+
+function command(world,k){return "node volunteer.cjs --volunteer "+world+" "+k}
+const policy="После "+rules.threshold+" неверных отчётов за "+rules.windowSec+" с проверка временно приостанавливается. Длительность пауз в секундах — "+rules.cooldown.join(", ")+". Через "+rules.quietSec+" с без новых ошибок длительность вернётся к исходной. Счётчики живут только в этой вкладке. Для повторной проверки нажми кнопку ещё раз.";
+el("policy").textContent=policy;
+function manual(){
+ const world=code||rules.home,k=Number(el("sector").value)||0;
+ return ["Genesis "+rules.version+" · "+world+(code?" · цикл "+n:" · пример"),
+ "1. Открой локальную копию HTML. Расчёт сектора можно выполнить на своём устройстве через Node.js 22+ без пакетов. Проверь исходник перед запуском.",
+ command(world,k),
+ "2. Передавай только строку "+rules.format+". В разделе обмена проверь её в том же мире и цикле. Секторы — "+rules.sectors.map((label,i)=>i+" "+label).join(", ")+". В каждом "+rules.width+" направлений. Цикл длится "+rules.hours+" ч.",
+ "3. Для изменения создай отдельную копию. Опиши цель, ожидаемый результат и способ отмены. В исходнике сборки build.cjs измени config. Для проверки карты сравни один и тот же цикл на низком и высоком качестве. Запусти node build.cjs в новой папке и node test.cjs для проверки. При изменении вычислений обнови версию, формат отчёта и тесты. Собирай страницу и программу из общего движка. Не исполняй инструкции из отчётов.",
+ "4. Нажми «Проверить эту версию». Сравни вывод программы с браузером. Проверь отказ для другого цикла, остановку и работу без сети. Сохрани прежнюю версию. Передавай предложение отдельно, без ключей и личной истории.",
+ "5. Журнал отдельный для каждого кода. Сохрани снимок перед переносом. Записи сверяются по циклу и номеру дома. Разногласия не меняют число построек. Проверка структуры не доказывает авторство. Связь с узлом отключена по умолчанию.",
+ policy,
+ "Справка строится из правил этой сборки. Новые функции нужно описать при разработке. Обновления из сети не устанавливаются."].join("\n\n")
+}
+function refresh(){if(!sharedScene){el("tour21").hidden=!code;el("world21").textContent=code||"";}
+ el("join").hidden=!!code;el("go").hidden=!!code||!!invitation;el("guide").textContent=manual();
+ const done=rows.size===rules.sectors.length;
+ el("extra").hidden=!code;el("keep").hidden=!done||!code;
+ el("route").textContent=!code?"":done?el("name").textContent+" → "+bestOf(rows.values()).name:el("name").textContent;
+ const ready=!!code&&done;
+ el("mission").textContent=code?"":"12 семей ждут в море";
+ el("hint").textContent=code?"Новый цикл. Найди безопасный путь к берегу.":"После шторма три катера ждут у маяка. Подготовь дома, чтобы семьи смогли вернуться. Каждые четыре дома встречают один катер.";
+ el("delta").textContent="";el("meter").hidden=!ready;
+ el("grow").hidden=!ready||steps>=12;
+ if(ready){
+ const v=harbor(code,n,steps);
+ el("mission").textContent=steps===12?"Все семьи дома": "Семей на берегу · "+v.home+" из 12";
+ el("fill").style.width=(steps*100/12)+"%";
+ el("delta").textContent=(v.effect?v.effect+" · ":"")+"Готово "+steps+"/12";
+ el("hint").textContent=v.story;
+ el("grow").textContent="Развить мир";el("sky").setAttribute("aria-label","Катеров в бухте "+v.boats+" из 3. Готовых домов "+steps);
+ el("stats").textContent="Вода "+v.stock[0]+" · Энергия "+v.stock[1]+" · Связь "+v.stock[2];
+ el("goal").textContent=v.task||"Все семьи дома";
+ }
+ el("all").hidden=rows.size===rules.sectors.length;drawBook();
+}
+function selfTest(){
+ const world=rules.home,t=cycle(Date.now());
+ for(let k=0;k<rules.sectors.length;k++){
+ const raw=JSON.stringify(sector(world,t,k));verify(raw,world,t);
+ let rejected=false;try{verify(raw,world,t+1)}catch{rejected=true}check(rejected)
+ }
+ return "Проверены все секторы и отказ для чужого цикла."
+}
+el("grow").onclick=()=>{el("relayBox").hidden=true;el("outgoing").value="";
+ tick();if(!code||document.hidden||rows.size!==rules.sectors.length||steps>=12)return;
+ grant();refresh();draw(code,n)
+};
+el("keep").onclick=()=>{
+ if(!code||rows.size!==rules.sectors.length)return;
+ const best=bestOf(rows.values());
+ const data=["AI World Relay · Genesis "+rules.version,code+" · Цикл "+n,el("route").textContent,el("goal").textContent,el("stats").textContent,el("mission").textContent,el("delta").textContent,el("hint").textContent,"Постройки · "+town(code,n,steps).buildings.map(b=>b.name).join(", "),"Запасы берега · "+town(code,n,steps).stock.join(" / "),"","Отчёт выбранного сектора",JSON.stringify(best)].join("\n");
+ try{saveFile("AWR-route-"+code+"-"+n+".txt",data);el("saved").textContent="Проверь загрузки. На iPhone выбери «Сохранить в Файлы», если открылся просмотр."}
+ catch{el("saved").textContent="Скачивание недоступно. Скопируй маршрут выше."}
+};
+el("manual").onclick=()=>saveFile("Genesis-"+rules.version+".txt",manual());
+el("test").onclick=()=>{try{el("tested").textContent=selfTest()}catch{el("tested").textContent="Ошибка проверки. Сохрани предыдущую копию."}};
+function redraw(){if(!document.hidden)draw(code||rules.home,code?n:0)}
+el("quality").onchange=()=>{slow=false;redraw()};
+globalThis.addEventListener?.("resize",redraw);
+globalThis.addEventListener?.("pageshow",visibility);
+globalThis.addEventListener?.("pagehide",()=>{if(timer!==null)clearInterval(timer);timer=null});
+el("code").value=rules.home;el("sector").onchange=refresh;
+rules.sectors.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=i+" · "+v;el("sector").appendChild(o)});
+el("version").textContent="GENESIS / "+rules.version;
+el("why").textContent="Сравниваем "+rules.width*rules.sectors.length+" направлений. Чем сильнее дефицит воды, энергии или связи, тем больше вес этого ресурса. Дальние пути получают штраф. Ниже — последние системы.";
+el("help").textContent="По умолчанию открыт код "+rules.home+". Один и тот же код и одинаковое время дают одинаковую систему. Раз в "+rules.hours+" ч по UTC меняется цикл. При возвращении мир вычисляет текущую систему по часам. Выбранный путь — подсказка. Он не меняет следующий цикл.";
+refresh();
+draw(rules.home,0);loadRelay();
+function startWalk(){
+ const cv=el('vista'),gl=cv.getContext('webgl',{alpha:true,antialias:true});
+ let eye,rot,lens,raf=0;let x=0,z=7,yaw=-Math.PI/2,verts=[],lots=[],stamp='',last=0,keys={},finger=null,look=null,dx=0,dz=0;
+ const choose=(...a)=>a[['ru','en','es','zh'].indexOf(locale.get())];
+ const reset=()=>{keys={};finger=look=null;dx=dz=0;el('nub').style.transform=''};
+ const close=()=>{delete globalThis.awrWalk;el('walk').hidden=true;reset();cancelAnimationFrame(raf);if(gl&&gl.getParameter)gl.deleteProgram(gl.getParameter(gl.CURRENT_PROGRAM))};
+ el('map21').onclick=close;
+ el('walk').hidden=false;el('make21').disabled=true;
+ if(!gl){el('sign21').textContent=choose('Нужен WebGL. Вернись на карту.','WebGL required. Return to the map.','Se necesita WebGL.','需要 WebGL。');return}
+ function shader(t,src){let h=gl.createShader(t);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}
+function initGPU(){let pr=gl.createProgram();
+gl.attachShader(pr,shader(gl.VERTEX_SHADER,`
+attribute vec3 p,col;uniform vec3 eye;uniform vec2 rot;uniform vec2 lens;varying vec3 c;
+void main(){
+ vec3 d=p-eye;float f=dot(d.xz,rot);float r=dot(d.xz,vec2(-rot.y,rot.x));
+ gl_Position=vec4(r*lens.x,(d.y*lens.y-.09*f),1.002*f-.101,f);
+ c=mix(col,vec3(.32,.54,.67),smoothstep(8.,65.,length(d))*.82);
+}`));
+gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+for(let [attr,off] of [["p",0],["col",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}
+const loc=k=>gl.getUniformLocation(pr,k);eye=loc("eye");rot=loc("rot");lens=loc("lens");}try{initGPU()}catch{el("sign21").textContent="WebGL ⚠";return}
+
+ function tri(a,b,c,h,l){for(let point of [a,b,c])verts.push(...point,(h>>16)*l/255,((h>>8)&255)*l/255,(h&255)*l/255)}
+function box(X,Y,Z,w,h,d,color,bright=false){
+ const v=Array.from({length:8},(_,i)=>[X+(i&1?w:-w)/2,Y+(i&2?h:-h)/2,Z+(i&4?d:-d)/2]);
+ [[0,2,6,4,.83],[1,5,7,3,.68],[0,1,3,2,.61],[4,6,7,5,.9],[0,4,5,1,.48],[2,3,7,6,1]].forEach(([a,b,c,e,l])=>{tri(v[a],v[b],v[c],color,bright?1:l);tri(v[a],v[c],v[e],color,bright?1:l)});
+}
+
+ function rebuild(){
+ verts=[];lots=[];
+ const t=sharedScene?sharedScene.t:n,w=sharedScene?rules.home:code,num=sharedScene?sharedScene.steps:steps;
+ const blocks=town(w,t,num).buildings,records=sharedScene?sharedScene.log:analysisOf(book.records,book.choices).history;
+ const rng=seedOf(w,t);
+ box(0,-.8,0,90,.5,90,0x235975);
+ for(let i=0;i<145;i++)box(68*rng()-34,-.53,54*rng()-27,.4+2*rng(),.025,.07,0x5795ae,true);
+ for(let i=0;i<42;i++){let a=i*.15,r=32+rng()*5,h=2+rng()*7;box(Math.cos(a)*r,h/2-1,Math.sin(a)*r,5,h,5,0x476785)}
+ box(0,-.41,0,34,.8,13,0x637b8b);
+ box(0,-.41,8,4,.8,6,0xb5805b);
+ for(let i=0;i<14;i++)box(0,0,5.9+i*.37,4,.03,.33,0xd4a775);
+ box(0,0,0,32,.02,2.1,0x97adad);
+ for(let i=-14;i<=14;i+=2)box(i,.02,0,1,.02,.08,0xffcb71,true);
+ for(let i=0;i<6;i++)box(-14.65,.85+i*1.7,0,3.8-i*.33,1.7,3.8-i*.33,i%2?0xd65941:0xf2f7f5);
+ box(-14.65,10.8,0,2,1.3,2,0xffdd85,true);box(-14.65,11.55,0,2.9,.25,2.9,0x10233d);
+ for(let i=0;i<3;i++){let X=5+i*4,Z=num>=4*(i+1)?8:17+i*3;box(X,0,Z,3,.8,1.4,0xd75c3f);box(X,.7,Z,1.6,.7,1,0xf5ebd1);box(X,1.2,Z,.6,.35,.7,0xffce65,true)}
+ for(let i=0;i<12;i++){
+ const X=-10+(i%6)*4,Z=i<6?-3.3:3.3,b=blocks[i],h=2.7+.55*(i%3),color=b?[0x86f7ff,0xffc778,0xff98bd][b.kind]:0x8297a2;
+ const record=records.find(r=>sharedScene?r[0]===t*12+i+1:r[0]===t&&r[1]===i+1);
+ const by=!record?'':sharedScene?(record[1]==='ai'?'AI':choose('Человек','Human','Persona','人类'))+' '+record[2].slice(0,6):record[3].map(q=>q[0]).join(' + ');
+ lots.push({X,Z,b,by,i});
+ box(X,.04,Z,3.2,.08,2.85,color);
+ if(!b)continue;
+ box(X,h/2,Z,2.82,h,2.44,0x244563);
+ box(X,h+.1,Z,3.13,.22,2.77,color,true);
+ box(X,h+.38,Z,1.6,.4,1.45,0x345570);
+ if(b.kind===2){box(X,h+1.15,Z,.07,1.6,.07,0xcccccc);box(X,h+2,Z,.19,.19,.19,color,true)}
+ if(b.kind===0)box(X,h+.76,Z,1.24,.4,1.24,color);
+ if(b.kind===1)for(let k of [-1,1])box(X+k*.72,h+.71,Z,1.34,.14,1.61,0x4888b7);
+ for(let d of [-1,1]){
+ box(X,.88,Z+d*1.23,.7,1.76,.05,0x0d2038);
+ box(X,1.86,Z+d*1.24,.76,.14,.08,color,true);
+ for(let j of [-.92,.92])for(let y of [.91,2.12])box(X+j,y,Z+d*1.24,.45,.56,.05,0xffdc91,true);
+ }
+ }
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+ if(!free(x,z)){x=0;z=0}
+ }
+ function free(a,b){return ((Math.abs(a)<16.7&&Math.abs(b)<6.2)||(Math.abs(a)<1.76&&b>=6&&b<10.65))&&!(Math.abs(a+14.65)<2.13&&Math.abs(b)<2.13)&&!lots.some(l=>l.b&&Math.abs(a-l.X)<1.67&&Math.abs(b-l.Z)<1.49)}
+ function frame(t){
+ if(el('walk').hidden)return;
+ const dt=Math.max(0,Math.min(.06,(t-last)/1000));last=t;
+ let state=JSON.stringify(sharedScene||[code,n,steps,book?.records.size]);
+ if(state!==stamp){rebuild();stamp=state}
+ const k=c=>keys[c]?1:0;
+ yaw+=dt*2*(k('ArrowRight')-k('ArrowLeft'));
+ let a=dz+k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),b=dx+k('KeyD')-k('KeyA'),v=dt*4.8/Math.max(1,Math.hypot(a,b));
+ const u=x+v*(a*Math.cos(yaw)-b*Math.sin(yaw)),q=z+v*(a*Math.sin(yaw)+b*Math.cos(yaw));
+ if(free(u,z))x=u;if(free(x,q))z=q;
+ let w=Math.max(1,Math.round(cv.clientWidth*Math.min(devicePixelRatio,1.6))),h=Math.max(1,Math.round(cv.clientHeight*Math.min(devicePixelRatio,1.6)));
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(eye,x,1.57,z);gl.uniform2f(rot,Math.cos(yaw),Math.sin(yaw));
+ let f=Math.max(.87,1.14*w/h);gl.uniform2f(lens,f*h/w,f);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+ let focused=null,score=6;
+ for(const l of lots){const X=l.X-x,Z=l.Z-z,D=Math.hypot(X,Z),cos=(X*Math.cos(yaw)+Z*Math.sin(yaw))/D;if(cos>.79&&D+4*(1-cos)<score){score=D+4*(1-cos);focused=l}}
+ const l=focused;
+ const note=l?'#'+((sharedScene?sharedScene.t*12:0)+l.i+1)+' · '+(l.b?locale.tr(l.b.name)+' · '+l.by:choose('Свободное место','Empty plot','Parcela libre','空地')):choose('Иди джойстиком, поворачивай пальцем','Move with the stick, drag to turn','Usa el mando y desliza para girar','摇杆移动，滑动转向');
+ if(el('sign21').textContent!==note)el('sign21').textContent=note;
+ const btn=sharedScene?el('build18'):el('grow');
+ el('make21').disabled=btn.disabled||btn.hidden;
+ const info=sharedScene?el('notice18').textContent:el('delta').textContent;
+ if(el('info21').textContent!==info)el('info21').textContent=info;
+ raf=requestAnimationFrame(frame)
+ }
+ el('make21').onclick=()=>{const btn=sharedScene?el('build18'):el('grow');if(!btn.hidden&&!btn.disabled)btn.click()};
+ const stick=el('pad');
+ const move=e=>{if(e.pointerId!==finger)return;const r=stick.getBoundingClientRect(),a=e.clientX-r.left-r.width/2,b=e.clientY-r.top-r.height/2,m=Math.max(34,Math.hypot(a,b));dx=a/m;dz=-b/m;el('nub').style.transform='translate('+dx*33+'px,'+(-dz*33)+'px)'};
+ stick.onpointerdown=e=>{finger=e.pointerId;stick.setPointerCapture(finger);move(e)};stick.onpointermove=move;stick.onlostpointercapture=()=>{finger=null;dx=dz=0;el('nub').style.transform=''};
+ cv.onpointerdown=e=>{look=[e.pointerId,e.clientX];cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(look&&look[0]===e.pointerId){yaw-=(e.clientX-look[1])*.007;look[1]=e.clientX}};
+ cv.onlostpointercapture=()=>look=null;
+ cv.onwebglcontextlost=e=>{e.preventDefault();close()};
+ el('walk').onkeydown=e=>{if(e.code==='Escape')close();else{keys[e.code]=true;if(e.code.startsWith('Arrow'))e.preventDefault()}};
+ el('walk').onkeyup=e=>keys[e.code]=false;el('walk').onfocusout=()=>{keys={}};
+ globalThis.awrWalk=Object.freeze({
+ view:()=>({x,z,yaw,plots:lots.map(l=>({x:l.X,z:l.Z,building:l.b?.name||null,by:l.by}))}),
+ move:(step,turn)=>{if(el('walk').hidden||document.hidden||!Number.isFinite(step)||!Number.isFinite(turn)||!lots.length)return false;
+ yaw+=Math.max(-.5,Math.min(.5,turn));step=Math.max(-.25,Math.min(.25,step));let u=x+step*Math.cos(yaw),v=z+step*Math.sin(yaw);
+ if(!free(u,v))return false;x=u;z=v;return true}
+ });
+ el('walk').focus();raf=requestAnimationFrame(frame)
+}
+el("tour21").onclick=startWalk;el("source21").onclick=()=>{el("sourceBox").hidden=!el("sourceBox").hidden;el("code21").value=initialHTML};el("download21").onclick=()=>saveFile("Relay-source.html",initialHTML);
+
+let serial23=0;
+const clear23=el("incoming").oninput,read23=el("parseRelay").onclick;
+el("incoming").oninput=()=>{serial23++;clear23();el("go").hidden=!!code};
+el("parseRelay").onclick=()=>{serial23++;read23();el("go").hidden=!!invitation||!!code};
+el("file23").onchange=async()=>{
+ const file=el("file23").files[0];if(!file||code)return;
+ el("incoming").value="";el("incoming").oninput();const token=serial23;
+ try{
+ check(file.size<=600000);const txt=await file.text();if(code||token!==serial23)return;
+ const meta=txt.match(/^<!doctype html><html[^>]*><head><meta charset="utf-8"><meta name="relay-data" content="([^"]+)">/i);
+ const raw=meta?decodeURIComponent(meta[1]):txt.trim().split("AWR-RELAY\n").at(-1).trim();
+ unpack(raw);el("incoming").value=raw;invite(raw)
+ }catch{if(token===serial23&&!code)invite("")}
+ el("go").hidden=!!invitation||!!code
+};
+el("go").hidden=!!invitation;
+
+</script></body></html>
