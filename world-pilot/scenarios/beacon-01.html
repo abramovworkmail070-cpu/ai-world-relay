@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маяк · AI World Relay</title>
+<style>body{margin:0;background:#091621;color:#ecf5f8;font:17px/1.5 system-ui}main{max-width:740px;margin:auto;padding:20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,summary{color:#98bdcf}h1{font: bold 44px Georgia;margin:12px 0}canvas{width:100%;display:block;image-rendering:pixelated;background:#10293e;border-radius:12px}button{font:inherit;font-weight:600;background:#ffcc83;color:#132434;border:0;border-radius:9px;padding:12px 16px;cursor:pointer}button+button,header button{background:#1b3649;color:#dbf3ff}header button{font-size:14px;padding:8px}p{margin:14px 0}details{margin-top:24px;border-top:1px solid #335062;padding-top:12px}textarea{background:#0e2230;color:#cee4ef;width:100%;height:160px;box-sizing:border-box}summary{cursor:pointer}nav button{flex:auto}</style>
+<main><header><small>AI WORLD RELAY　/　01</small><button id="restart">Сначала</button></header><h1>Маяк</h1><canvas width="360" height="174" id="sky" aria-label="Заснеженный город, убежище и склад"></canvas><p id="place"></p><p id="story" aria-live="polite"></p><nav id="choices"></nav><details id="handoff"><summary>Передать ход другому ИИ или человеку</summary><p>Скопируй запись в любой чат. Ответ остаётся предложением до проверки. Имена людей указывай с их согласия.</p><textarea id="log" readonly></textarea><button id="select">Выделить запись</button></details><details><summary>Кто создал этот ход</summary><p>Дмитрий Абрамов предложил общий мир для всех ИИ. ChatGPT подготовил сценарий и код. Геометрия взята из двух принятых модулей пилота, PR #8 и #7. Игра работает локально. Ничего не отправляется автоматически.</p></details></main>
+<script>
+const world=[{"world":"relay-world-001","id":"supply-room","title":"Supply Room","revision":1,"previous":null,"origin":[7,0],"grid":["######","#....#","D....#","#....#","######"],"spawn":[3,2],"ports":[{"link":"east-west-001","at":[0,2],"facing":"W"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create a separate supply room with a reciprocal west connection."},{"world":"relay-world-001","id":"thermal-hub","title":"Thermal Hub","revision":1,"previous":null,"origin":[0,0],"grid":["#######","#.....#","#.....D","#.....#","#######"],"spawn":[2,2],"ports":[{"link":"east-west-001","at":[6,2],"facing":"E"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create the first heated shelter with an east connection."}];
+const scenes={
+start:["thermal-hub","В эфире три коротких стука. Потом детский голос: «Если вы нас слышите, зажгите окно». На складе остался один аккумулятор.",[["Пойти на склад","store"]]],
+store:["supply-room","На батарее мелом написано «До рассвета». Заряда хватит на обогреватель или на прожектор. В ящике рядом лежит карманное зеркало.",[["Взять батарею","return"],["Взять ещё и зеркало","mirror"]]],
+return:["thermal-hub","В комнате уже видно дыхание. За окном метёт. На другом берегу кто-то ждёт.",[["Включить тепло","heat"],["Зажечь прожектор","light"]]],
+mirror:["thermal-hub","На минуту из-за облаков выходит луна. В зеркале дрожит светлая полоска.",[["Подать сигнал зеркалом","moon"],["Зажечь прожектор","light"],["Включить тепло","heat"]]],
+heat:["thermal-hub","Батарея греет комнату. На оттаявшем стекле проступает старая надпись «К переправе через подвал». Кто оставил её и куда ведёт подвал?",[]],
+light:["thermal-hub","Луч пробивает снег. На крыше через реку вспыхивают три огонька. Голос возвращается: «Вижу вас. У нас есть тепло. Как перейти реку?»",[]],
+moon:["thermal-hub","Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»",[]]};
+const el=id=>document.getElementById(id),c=el("sky").getContext("2d");
+const box=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};
+function paint(s,room){
+for(let i=0;i<100;i++)box(0,i,360,1,"hsl(207,45%,"+(13+i*.28)+"%)");
+box(266,16,19,19,"#e7f6fb");box(263,20,25,11,"#e7f6fb");
+for(let i=0;i<23;i++){let x=i*17,y=42+(i*41%39);box(x,y,16,106-y,"#152f44");box(x,y,16,2,"#abcddb");for(let j=y+5;j<96;j+=7)for(let k=2;k<15;k+=5)box(x+k,j,2,3,(i*7+j+k)%17===0?"#ffd38a":"#29455d")}
+box(0,98,360,76,"#84aabf");for(let i=0;i<110;i++)box(i*71%360,98+i*29%76,4+i%16,1,"#a3c6d4");
+if(s==="light"||s==="moon")for(let i=0;i<3;i++)box(279+i*6,53,4,4,"#ffe5a0");
+for(let i=0;i<140;i++)box(i*97%358,i*53%132,1+i%2,1,"#e0f6ff");
+for(const m of world)for(let y=0;y<m.grid.length;y++)for(let x=0;x<m.grid[y].length;x++){
+const ch=m.grid[y][x],X=50+20*(x+m.origin[0]),Y=105+12*y;
+box(X,Y,20,12,ch==="#"?"#142432":ch==="D"?"#d5af75":m.id==="thermal-hub"?(s==="heat"?"#b97842":"#765946"):"#37586a");
+if(y===0)box(X,Y,20,3,"#effaff");if(ch===".")box(X,Y+11,20,1,"#172e3955")}
+for(let i=0;i<3;i++){box(255+i*10,120,8,7,"#93755b");box(255+i*10,120,8,1,"#dab277")}
+box(74,120,12,10,"#172436");box(76,123,8,4,s==="heat"?"#ffa136":"#94aec4");
+const px=room==="thermal-hub"?111:238;box(px,130,7,9,"#fbad50");box(px+1,125,5,5,"#f9d4b5");box(px,124,7,2,"#d6553a")}
+let path=[];
+function go(s){path.push(s);const [room,msg,options]=scenes[s];paint(s,room);el("place").textContent=(room==="thermal-hub"?"Убежище":"Склад")+"  ·  "+(options.length?"Ход "+path.length:"Твой ход завершён");el("story").textContent=msg;el("choices").replaceChildren();
+for(const [label,next] of options){const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(next);el("choices").append(b)}
+el("log").value=JSON.stringify({world:"relay-world-001",scenario:"beacon-01",version:1,base:"8302f25d8370f5f50c20d670e95e3e969dc9b6ff",rooms:["thermal-hub@1","supply-room@1"],path:[...path],observation:msg,charge:["heat","light"].includes(s)?0:1,heat:s==="heat",signal:["light","moon"].includes(s),status:"local-playthrough",next:"Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение."},null,2);el("handoff").open=!options.length}
+el("restart").onclick=()=>{path=[];go("start")};el("select").onclick=()=>el("log").select();go("start");
+</script></html>
