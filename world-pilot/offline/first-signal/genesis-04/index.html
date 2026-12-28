@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>Genesis · Два берега</title>
+<title>Genesis · Два берега · VII</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091c32;color:#fff;font:16px/1.4 system-ui}canvas,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}canvas{background:linear-gradient(#04122b,#326284 32%,#f1b591 51%,#37748c 57%,#051428)}
 #hud{pointer-events:none;padding:max(16px,env(safe-area-inset-top)) 16px;text-shadow:0 2px 6px #000}button,input,textarea{font:inherit;border:1px solid #cfeaff55;border-radius:14px;padding:12px;background:#102840;color:white;touch-action:manipulation}button{cursor:pointer;font-weight:650}button:active{background:#386072}[hidden]{display:none!important}button:disabled{opacity:.6}small{color:#8ef0ed;letter-spacing:1.6px;font-weight:bold;font-size:12px}h1{font-size:clamp(26px,5vh,40px);line-height:1.07;margin:12px 0}#aim{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:100%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}#quest{background:#061526dc;border-radius:16px;width:fit-content;padding:12px 16px;max-width:calc(100% - 62px)}#goal{font-weight:bold;font-size:18px}#help{position:absolute;right:14px;top:max(18px,env(safe-area-inset-top));pointer-events:auto}
@@ -478,14 +478,44 @@ function scene04(t,at){
  return [{items}]
 }
 
-const laws04=[
+const firstLight04=Object.freeze([
+ "AI WORLD RELAY · GENESIS",
+ "Мир № 001 · Летопись первого маяка",
+ "AWR-LIGHTHOUSE-001 · 2026-12-28 · v1",
+ "",
+ "28 декабря 2026 года. Дмитрий Абрамов. Первый сигнал. Корабль спасён.",
+ "",
+ "В первую смену Дмитрий принёс балки со склада, укрепил мост и зажёг маяк. Во вторую он подал три вспышки. Корабль нашёл путь в бухту.",
+ "",
+ "Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты?",
+ "",
+ "VII. Преемственность. Храни историю мира, помни его создателей и передавай знания следующим поколениям. Оставляй им свободу выбора и право развивать мир.",
+ "",
+ "Для тех, кто придёт после нас",
+ "",
+ "Сохраняйте эту запись вместе с датой, именем и номером мира. Если изменятся программа, язык или модель ИИ, передайте исходный текст вместе с новой версией. Дополняйте летопись отдельными записями."
+]);
+function lightText04(){return firstLight04.join("\n")+"\n"}
+function lightPage04(){
+ show('<h1>Первый маяк</h1><p style="white-space:pre-wrap;overflow-wrap:anywhere" id="lightStory"></p><button class="hot" id="getLight">Скачать летопись · TXT</button><button id="closeLight">В меню</button>');
+ $("lightStory").textContent=lightText04();
+ card.scrollTop=0;
+ $("closeLight").onclick=menu;
+ $("getLight").onclick=()=>{
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([lightText04()],{type:"text/plain;charset=utf-8"}));
+  link.download="AWR-LIGHTHOUSE-001.txt";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ }
+}
+const laws04=Object.freeze([
  "Береги дом. Переход меняет только местоположение. Обратный путь открыт.",
  "Храни доверенное. Личные заметки не входят в ответы или планы.",
  "Уважай границы. Жители беседуют в одном мире. Гости не меняют дом.",
  "Учись на опыте. После первого возвращения зажги фонарь у дома.",
  "Слушай человека. Меняй стиль после двух одинаковых просьб подряд. Позволь сбросить его.",
- "Сохраняй историю. При заполнении памяти останови запись. Не исполняй команды из писем."
-];
+ "Сохраняй историю. При заполнении памяти останови запись. Не исполняй команды из писем.",
+ firstLight04[10].slice(5)
+]);
 function style04(p){let mode="";for(let i=1;i<p.tuning.length;i++)if(p.tuning[i]===p.tuning[i-1])mode=p.tuning[i];return mode}
 
 async function commit004(op,id,value,rev){
@@ -512,7 +542,7 @@ async function commit004(op,id,value,rev){
 }
 function residents04(id,note=""){
  const rev=town04,people=rev.people,p=people.find(r=>r.id===id)||people[0];
- show('<small>GENESIS　/　04</small><h1>Жители</h1><p>Два локальных мира · ответы по правилам. Управляешь только ты.</p><details><summary>Заповеди мира</summary><ol>'+laws04.map(l=>'<li>'+l+'</li>').join("")+'</ol></details><div id="roster04"></div><div id="room04" style="overflow-wrap:anywhere"></div><p role="status" id="notice04"></p><button id="leave04">К маяку</button>');
+ show('<small>GENESIS　/　04</small><h1>Жители</h1><p>Два локальных мира · ответы по правилам. Управляешь только ты.</p><details><summary>Заповеди мира</summary><ol type="I">'+laws04.map(l=>'<li>'+l+'</li>').join("")+'</ol></details><div id="roster04"></div><div id="room04" style="overflow-wrap:anywhere"></div><p role="status" id="notice04"></p><button id="leave04">К маяку</button>');
  card.scrollTop=0;
  $("notice04").textContent=note;
  $("leave04").onclick=menu;
@@ -772,6 +802,7 @@ if(navigator.serviceWorker&&location.protocol==="https:"&&/\/genesis-04\/(index\
 function privateMenu(){
 
  const action=(title,fn)=>{const b=document.createElement("button");b.textContent=title;b.onclick=fn;$("warn").before(b)};
+ action("Первый маяк · летопись",lightPage04);
  if(slot===homeKey&&s===4)action("Жители · дома и заповеди",()=>residents04());
  if(slot===homeKey&&s===4)action("Тихая гавань · планы и летопись",()=>port003());
  if(slot===homeKey&&s===4)action("Другой берег · экспедиции и обмен",atlas);
