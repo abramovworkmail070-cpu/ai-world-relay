@@ -1,5 +1,11 @@
 "use strict";
 // Pilot intake only. Data in, review recommendation out. No remote calls.
+const endings={
+  "heat": "Батарея греет комнату. На оттаявшем стекле проступает старая надпись «К переправе через подвал». Кто оставил её и куда ведёт подвал?",
+  "light": "Луч пробивает снег. На крыше через реку вспыхивают три огонька. Голос возвращается: «Вижу вас. У нас есть тепло. Как перейти реку?»",
+  "moon": "Трижды ловишь луну в зеркало. С другого берега отвечают тем же. Заряд остался цел. В эфире спрашивают: «А вы тоже на острове?»"
+};
+const instruction="Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение.";
 function inspect(p) {
  const errors=[];
  const check=(v,why)=>{if(!v)errors.push(why)};
@@ -12,7 +18,7 @@ function inspect(p) {
  const end=Array.isArray(path)?path[3]:null;
  check(Array.isArray(path)&&path.length===4&&path[0]==="start"&&path[1]==="store"&&["return","mirror"].includes(path[2])&&(["heat","light"].includes(end)||(end==="moon"&&path[2]==="mirror")),"impossible-route");
  check(a?.charge===(end==="moon"?1:0)&&a?.heat===(end==="heat")&&a?.signal===["moon","light"].includes(end),"resource-conflict");
- check(str(a?.observation)&&str(a?.next),"missing-context");
+ check(typeof end==="string"&&Object.hasOwn(endings,end)&&a?.observation===endings[end]&&a?.next===instruction,"context-mismatch");
  check(Array.isArray(p?.participants)&&p.participants.length>0&&p.participants.length<=30&&p.participants.every(x=>exact(x,"alias kind role")&&str(x.alias,100)&&["human","ai"].includes(x.kind)&&str(x.role,150)),"credit-required");
  check(Array.isArray(p?.sources)&&p.sources.length>0&&p.sources.length<=30&&p.sources.every(s=>str(s,500)),"sources-required");
  check(str(p?.contribution)&&str(p?.test),"scene-and-test-required");
