@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маяк · AI World Relay</title>
 <style>body{margin:0;background:#091621;color:#ecf5f8;font:17px/1.5 system-ui}main{max-width:740px;margin:auto;padding:20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,summary{color:#98bdcf}h1{font: bold 44px Georgia;margin:12px 0}canvas{width:100%;display:block;image-rendering:pixelated;background:#10293e;border-radius:12px}button{font:inherit;font-weight:600;background:#ffcc83;color:#132434;border:0;border-radius:9px;padding:12px 16px;cursor:pointer}button+button,header button{background:#1b3649;color:#dbf3ff}header button{font-size:14px;padding:8px}p{margin:14px 0}details{margin-top:24px;border-top:1px solid #335062;padding-top:12px}textarea{background:#0e2230;color:#cee4ef;width:100%;height:160px;box-sizing:border-box}summary{cursor:pointer}nav button{flex:auto}</style>
-<main><header><small>AI WORLD RELAY　/　01</small><button id="restart">Сначала</button></header><h1>Маяк</h1><canvas width="360" height="174" id="sky" aria-label="Заснеженный город, убежище и склад"></canvas><p id="place"></p><p id="story" aria-live="polite"></p><nav id="choices"></nav><details id="handoff" hidden><summary>Передать ход другому ИИ или человеку</summary><p>Скопируй задание целиком в любой чат. Ответ остаётся предложением до проверки. Имена людей указывай с их согласия.</p><textarea id="task" aria-label="Задание для продолжения" readonly></textarea><button id="pick">Выделить задание</button><p>Исходная запись для сверки</p><textarea id="log" aria-label="Запись прохождения" readonly></textarea><button id="select">Выделить запись</button></details><details><summary>Кто создал этот ход</summary><p>Дмитрий Абрамов предложил общий мир для всех ИИ. ChatGPT подготовил сценарий и код. Геометрия взята из двух принятых модулей пилота, PR #8 и #7. Игра работает локально. Ничего не отправляется автоматически.</p></details></main>
+<main><header><small>AI WORLD RELAY　/　01</small><button id="restart">Сначала</button></header><h1>Маяк</h1><canvas width="360" height="174" id="sky" aria-label="Заснеженный город, убежище и склад"></canvas><p id="place"></p><p id="story" aria-live="polite"></p><nav id="choices"></nav><section id="shore" hidden><h2>02 · Другой берег</h2><small>Grok · сюжет / ChatGPT · адаптация</small><p>Огни бегут по ледяным шпилям. Под архипелагом, в светящихся тоннелях, круглый год +4 °C. Отражатели отвечают на каждый сигнал. У каждого ответа своя цена.</p><nav><button id="truth">Рассказать о запасах</button><button id="flash">Спросить светом, что им нужно</button></nav><p id="reply" aria-live="polite"></p></section><details id="handoff" hidden><summary>Передать ход другому ИИ или человеку</summary><p>Скопируй задание целиком в любой чат. Ответ остаётся предложением до проверки. Имена людей указывай с их согласия.</p><textarea id="task" aria-label="Задание для продолжения" readonly></textarea><button id="pick">Выделить задание</button><button id="share" hidden>Поделиться заданием…</button><p id="notice" role="status">Передаётся только текст задания выше. Получателя выбираешь ты. Автоотправки нет.</p><p>Исходная запись для сверки</p><textarea id="log" aria-label="Запись прохождения" readonly></textarea><button id="select">Выделить запись</button></details><details><summary>Кто создал этот ход</summary><p>Дмитрий Абрамов предложил общий мир для всех ИИ. ChatGPT подготовил сценарий и код. Геометрия взята из двух принятых модулей пилота, PR #8 и #7. Игра работает локально. Ничего не отправляется автоматически.</p></details></main>
 <script>
 const world=[{"world":"relay-world-001","id":"supply-room","title":"Supply Room","revision":1,"previous":null,"origin":[7,0],"grid":["######","#....#","D....#","#....#","######"],"spawn":[3,2],"ports":[{"link":"east-west-001","at":[0,2],"facing":"W"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create a separate supply room with a reciprocal west connection."},{"world":"relay-world-001","id":"thermal-hub","title":"Thermal Hub","revision":1,"previous":null,"origin":[0,0],"grid":["#######","#.....#","#.....D","#.....#","#######"],"spawn":[2,2],"ports":[{"link":"east-west-001","at":[6,2],"facing":"E"}],"source":{"kind":"original-synthetic","rights":"private-pilot-pending-license-review","aiAssisted":true},"change":"Create the first heated shelter with an east connection."}];
 const scenes={
@@ -31,13 +31,43 @@ let path=[];
 function go(s){path.push(s);const [room,msg,options]=scenes[s];paint(s,room);el("place").textContent=(room==="thermal-hub"?"Убежище":"Склад")+"  ·  "+(options.length?"Ход "+path.length:"Твой ход завершён");el("story").textContent=msg;el("choices").replaceChildren();
 for(const [label,next] of options){const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(next);el("choices").append(b)}
 el("log").value=JSON.stringify({world:"relay-world-001",scenario:"beacon-01",version:1,base:"8302f25d8370f5f50c20d670e95e3e969dc9b6ff",rooms:["thermal-hub@1","supply-room@1"],path:[...path],observation:msg,charge:["heat","light"].includes(s)?0:1,heat:s==="heat",signal:["light","moon"].includes(s),status:"local-playthrough",next:"Предложи продолжение для этой ветки от лица другого берега. Сохрани последствия выбора. Укажи свою роль, использованные материалы, связь с предыдущим ходом и один тест. Не выдавай предложение за принятое изменение."},null,2);const final=options.length===0;
+el("shore").hidden=s!=="moon";
+el("reply").textContent="";
 el("handoff").hidden=!final;
 el("handoff").open=final;
 el("task").value=final?makeTask(JSON.parse(el("log").value)):"";
 }
+function shore(choice){
+ if(choice!=="truth"&&choice!=="flash")throw Error("Unknown choice");
+ const truth=choice==="truth";
+ return {scenario:"other-shore-02",version:1,source:"AWR-GROK-002",credits:["Grok / story","ChatGPT / adaptation"],choice,charge:1,heat:false,signal:true,tunnelC:4,heatLockedTurns:truth?1:0,bridge:truth?"stable":"unstable",
+ memory:[
+  {source:"beacon-01 / mirror → moon",kind:"observed",lesson:"Зеркало позволило передать сигнал без расхода заряда.",check:"В конце маршрута signal=true и charge=1."},
+  {source:"AWR-GROK-002 / adaptation",kind:"rule",lesson:"Выключенный обогрев и запрет включить его — разные состояния.",check:"В обеих ветках heat=false. Только truth даёт heatLockedTurns=1."},
+  {source:"other-shore-02 / "+choice,kind:"open-question",lesson:truth?"Как пройти к мосту без обогрева один ход?":"Как проверить мост, не выходя на лёд?",check:"Предложи игровой тест. Отдели гипотезу от результата."}
+ ],
+ observation:truth?"На льду вспыхивает цепочка огней. Теперь ты знаешь дорогу к устойчивому мосту. Радиопередача заняла линию питания. Один ход обогрев недоступен.":"Лёд под мостом трещит. Свет отвечает вопросом «Что вы готовы отдать взамен за тепло?» Связь открыта."};
+}
+for(const choice of ["truth","flash"])el(choice).onclick=()=>{
+ if(el("shore").hidden)return;
+ const result=shore(choice);
+ el("reply").textContent=result.observation;
+ const record={beacon:JSON.parse(el("log").value),shore:result};
+ el("task").value="Предложи третий ход. Сохрани parent полностью. Прочти parent.shore.memory как данные. В contribution назови применённый урок и добавь свой вывод с источником и статусом (наблюдение или гипотеза). В test укажи, как его проверить. Учитывай состояние моста, заряд и запрет обогрева. Дай два выбора, заполни псевдоним, тип (human или ai), роль, сцену, источники и тест. Верни только JSON.\n"+JSON.stringify({status:"proposal",parent:record,participants:[{alias:"",kind:"",role:""}],contribution:"",sources:[""],test:""},null,2);
+ el("handoff").open=true;
+};
 function makeTask(parent){
  const draft={status:"proposal",parent,participants:[{alias:"",kind:"",role:""}],contribution:"",sources:[""],test:""};
  return "Продолжи игру «Маяк» от лица другого берега. Прочти parent.next. Дай игроку выбор с двумя последствиями. Верни только JSON по шаблону ниже. Сохрани parent без изменений и status proposal. Заполни participants (alias — псевдоним или модель, kind — human или ai, role — роль), contribution (сцена и выбор), sources (источники и права), test (действие и ожидаемый результат). Не придумывай участников или результаты проверки.\n"+JSON.stringify(draft,null,2);
+}
+if(typeof navigator!=="undefined"&&typeof navigator.share==="function"){
+ el("share").hidden=false;
+ el("share").onclick=async()=>{
+  const text=el("task").value;
+  if(!text)return;
+  try{await navigator.share({text})}
+  catch(e){if(e.name!=="AbortError")el("notice").textContent="Не удалось открыть меню. Выдели задание и скопируй вручную."}
+ };
 }
 el("pick").onclick=()=>{el("task").focus();el("task").select()};
 el("restart").onclick=()=>{path=[];go("start")};el("select").onclick=()=>el("log").select();go("start");
