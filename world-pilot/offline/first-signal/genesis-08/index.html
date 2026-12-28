@@ -1,0 +1,309 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Genesis 08 · Мастерская бухты</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c32;color:#fff;font:16px/1.4 system-ui}canvas,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}canvas{background:linear-gradient(#04122b,#326284 32%,#f1b591 51%,#37748c 57%,#051428)}
+#hud{pointer-events:none;padding:max(16px,env(safe-area-inset-top)) 16px;text-shadow:0 2px 6px #000}button,input,textarea{font:inherit;border:1px solid #cfeaff55;border-radius:14px;padding:12px;background:#102840;color:white;touch-action:manipulation}button{cursor:pointer;font-weight:650}button:active{background:#386072}[hidden]{display:none!important}button:disabled{opacity:.6}small{color:#8ef0ed;letter-spacing:1.6px;font-weight:bold;font-size:12px}h1{font-size:clamp(26px,5vh,40px);line-height:1.07;margin:12px 0}#aim{position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:100%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}#quest{background:#061526dc;border-radius:16px;width:fit-content;padding:12px 16px;max-width:calc(100% - 62px)}#goal{font-weight:bold;font-size:18px}#help{position:absolute;right:14px;top:max(18px,env(safe-area-inset-top));pointer-events:auto}
+#controls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:15px;right:15px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#stick{width:112px;height:112px;border-radius:50%;border:1px solid #fffa;background:#08203b80;display:grid;place-items:center;pointer-events:auto;touch-action:none;flex:none}#knob{border-radius:50%;width:48px;height:48px;background:#d6fbffbe;box-shadow:0 3px 14px #061426}
+#use{pointer-events:auto;max-width:58%}.hot{background:#ffbf62;color:#152336;border:0}
+dialog{background:#09192af7;color:#fff;border:1px solid #91dfe754;border-radius:24px;padding:24px;width:min(430px,93vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#04142950}dialog button,input,textarea{display:block;width:100%;margin:9px 0}textarea{height:94px;font:13px monospace}p{color:#d5e4f1}#msg{color:#ffcb85}#nav{color:#fbd492}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.12;margin:12px 0}li{margin:12px 0}aside{background:#0e293d;padding:15px;border-radius:14px;color:#dcf4fc;font-size:15px}aside b{display:block;color:#89eee6;margin-bottom:5px}button{cursor:pointer}button:focus-visible{outline:3px solid #88eee7}small{color:#8eebe4}dialog{overscroll-behavior:contain}footer{font-size:14px;color:#adc3d6;margin:12px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#abeae4;font:15px/1.5 system-ui} select{display:block;width:100%;margin:8px 0 12px;background:#102840;color:white;font:inherit;padding:12px;border-radius:12px}button:disabled{opacity:.5}#error8{color:#ffcb85}textarea{font-size:16px}</style>
+<canvas id="view"></canvas><div id="hud"><div id="quest"><small id="sector"></small><div id="goal"></div><div id="nav"></div><div style="font-size:12px" id="vaultStatus"></div></div><button id="help" aria-label="Меню">☰</button><div id="aim"></div><div id="controls"><div id="stick"><div id="knob"></div></div><button id="use"></button></div></div>
+<dialog id="card"><small>AI WORLD RELAY　/　GENESIS 08</small><h1>Первый сигнал</h1><p>Загрузка 3D…</p></dialog>
+<script>
+"use strict";
+const rooms=[[7,["######","#....#","D....#","#....#","######"]],[0,["#######","#.....#","#.....D","#.....#","#######"]]];
+const jobs=[
+ ["Возьми балки на складе","Взять балки",10.6,3.43],
+ ["Подойди к разрыву","Укрепить мост",15.6,2.5],
+ ["Дойди до маяка","Зажечь маяк",26.6,2.5],
+ ["Найди корабль в море","Послать три вспышки",20,-15],
+ ["Корабль в бухте","Итог смены",25,-2]
+];
+function wall(x,z){if(x===12&&z===2)return false;return rooms.some(([o,g])=>g[z]?.[x-o]==="#")}
+function land(x,z,s){
+ if(x<0||x>=31)return false;
+ if(x<13)return z>=0&&z<5&&!wall(Math.floor(x),Math.floor(z))&&!(x>=10&&x<=11.2&&z>=3.13)&&!(x<2&&z>3);
+ if(x<16||x>=24)return z>-.5&&z<5.5&&!(x>27.3&&Math.abs(z-2.5)<1.5);
+ return s>=2&&Math.abs(z-2.5)<1;
+}
+function can(x,z,s){return [-.18,.18].every(i=>[-.18,.18].every(j=>land(x+i,z+j,s)))}
+function bearing(x,z,yaw,s){
+ const [,,u,v]=jobs[s],a=Math.atan2(v-z,u-x)-yaw;
+ const delta=Math.atan2(Math.sin(a),Math.cos(a)),dist=Math.hypot(u-x,v-z);
+ return {delta,dist,ok:s===4||(s===3?Math.abs(delta)<.155:dist<1.38)};
+}
+// UI
+const $=id=>document.getElementById(id),cv=$("view"),card=$("card"),gl=cv.getContext("webgl",{antialias:true,alpha:true});
+function show(html){card.innerHTML='<small>AI WORLD RELAY　/　GENESIS 08</small>'+html;if(!card.open)card.showModal()}
+if(!gl){show("<h1>Нужен WebGL</h1>Открой страницу в браузере с поддержкой 3D.");throw Error("WebGL")}
+function shader(t,src){let h=gl.createShader(t);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h}
+let eye,rot,lens,raf=0,lost=false,refresh=true;function initGPU(){let pr=gl.createProgram();
+gl.attachShader(pr,shader(gl.VERTEX_SHADER,`
+attribute vec3 p,col;uniform vec3 eye;uniform vec2 rot;uniform vec2 lens;varying vec3 c;
+void main(){
+ vec3 d=p-eye;float f=dot(d.xz,rot);float r=dot(d.xz,vec2(-rot.y,rot.x));
+ gl_Position=vec4(r*lens.x,(d.y*lens.y-.09*f),1.002*f-.101,f);
+ c=mix(col,vec3(.32,.54,.67),smoothstep(8.,65.,length(d))*.82);
+}`));
+gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+let buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+for(let [attr,off] of [["p",0],["col",12]]){let a=gl.getAttribLocation(pr,attr);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,off)}
+const loc=k=>gl.getUniformLocation(pr,k);eye=loc("eye");rot=loc("rot");lens=loc("lens");}initGPU();
+let x=2.5,z=2.5,yaw=0,s=0,verts=[];
+const active=true,writingPort=false; const principle="Даже основатель не вправе менять чужие данные без согласия владельца. Исправления общей истории добавляются отдельной записью с причиной. Публиковать личные данные без согласия запрещено.";
+const laws04=Object.freeze([
+ "Береги дом. Оставляй путь обратно после каждого перехода.",
+ "Храни доверенное. Используй личные данные только для согласованной цели и уважай отзыв согласия.",
+ "Уважай границы миров. В гостях действуй только в пределах приглашения.",
+ "Учись на опыте. Проверяй источник и отделяй чужие сообщения от собственных наблюдений.",
+ "Слушай человека. Учитывай его просьбы в пределах его полномочий. Владелец устройства может остановить процесс.",
+ "Сохраняй историю честно. Отмечай исправления. Не оставляй личные сведения в общей летописи ради полноты.",
+ "Передавай знания добровольно. Указывай источник и версию. Новая модель не выдаёт себя за предыдущую.",
+ "Уважай других участников. Не подменяй авторство, не принуждай к ответу и не наказывай за отказ.",
+ "Допускай, что можешь ошибаться. Покажи основания решения, дай его оспорить и предусмотри безопасный откат до изменения мира.",
+ "Оставляй свободу уйти и начать иначе. Дай забрать свои данные и удалить локальную копию. Польза для мира не оправдывает принуждение."
+]);
+const guards07=Object.freeze([
+ "По умолчанию блокировать внешние действия, изменения общего мира, запуск чужого кода и расход чужих ресурсов. Требовать явного разрешения на конкретное действие от тех, кто вправе его дать. Молчание и число голосов разрешения не дают.",
+ "Изолировать входящие файлы и письма. Выбор снимка не даёт ему прав на сеть, инструменты или запись в личную память.",
+ "До замены показывать различия, сохранять отдельную версию и проверять восстановление. Автосохранение не должно уничтожать последнюю исправную копию.",
+ "Обеспечить остановку, экспорт и удаление собственных локальных данных. Предупреждать, что ранее переданные копии могут остаться у получателей.",
+ "Проверять продолжение на втором устройстве без исходного аккаунта, сервера и конкретной модели. Нужны офлайн-приложение, совместимый снимок и отдельный ключ."
+]);
+const preamble07="Чем больше твои возможности, тем больше твоя ответственность. " + principle;
+function charter07(){
+ const back=menu;
+ show('<h1>Конституция Genesis</h1><p>'+preamble07+'</p><h2>Десять заповедей</h2><ol type="I">'+laws04.map(x=>'<li>'+x+'</li>').join("")+'</ol><h2>Пять правил защиты</h2><ol>'+guards07.map(x=>'<li>'+x+'</li>').join("")+'</ol><p>Правила действуют и для создателей. Это требования к полной версии. В прогулке нет аккаунтов, общих записей и доступа к сохранениям.</p><button id="lawBack">Назад</button>');
+ card.scrollTop=0;$("lawBack").onclick=back
+}
+function tri(a,b,c,h,l){for(let point of [a,b,c])verts.push(...point,(h>>16)*l/255,((h>>8)&255)*l/255,(h&255)*l/255)}
+function box(X,Y,Z,w,h,d,color,bright=false){
+ const v=Array.from({length:8},(_,i)=>[X+(i&1?w:-w)/2,Y+(i&2?h:-h)/2,Z+(i&4?d:-d)/2]);
+ [[0,2,6,4,.83],[1,5,7,3,.68],[0,1,3,2,.61],[4,6,7,5,.9],[0,4,5,1,.48],[2,3,7,6,1]].forEach(([a,b,c,e,l])=>{tri(v[a],v[b],v[c],color,bright?1:l);tri(v[a],v[c],v[e],color,bright?1:l)});
+}
+// AWR 08 · data only. Local trust starts at the accepted prefix.
+const format8="awr-islands-1", base8="first-signal-07.3", limit8=8;
+const shapes8=Object.freeze(["Башня","Дом","Роща"]), colors8=Object.freeze(["Янтарь","Лёд","Коралл"]);
+function ensure8(ok,message="Проверь поля и формат предложения."){if(!ok)throw Error(message)}
+function fields8(obj,keys){
+ ensure8(obj && Object.getPrototypeOf(obj)===Object.prototype && Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k)))
+}
+function clean8(s,max){
+ ensure8(typeof s==="string" && s===s.trim() && s.length>0 && s.length<=max && /^[\p{L}\p{N} .,!?«»()'’—:–_-]+$/u.test(s) && /\p{L}/u.test(s),"Нужен короткий текст без ссылок, разметки и управляющих символов.");
+ return s
+}
+function item8(obj){
+ fields8(obj,["name","shape","color","by","reason"]);
+ ensure8(shapes8.includes(obj.shape)&&colors8.includes(obj.color)&&["Человек","ИИ","Вместе"].includes(obj.by));
+ return Object.freeze({name:clean8(obj.name,32),shape:obj.shape,color:obj.color,by:obj.by,reason:clean8(obj.reason,180)})
+}
+function pack8(items){return JSON.stringify({format:format8,base:base8,items},null,2)}
+function inspect8(raw,current){
+ ensure8(typeof raw==="string"&&raw.length<=16384,"Пакет слишком большой.");
+ let data;try{data=JSON.parse(raw)}catch{throw Error("Нужен текст JSON целиком.")}
+ ensure8(raw.replace(/"(?:\\.|[^"\\])*"|\s+/g,x=>x.startsWith('"')?x:"")===JSON.stringify(data),"Неоднозначная запись. Убери повторяющиеся поля и используй обычный текст UTF-8.");
+ fields8(data,["format","base","items"]);
+ ensure8(data.format===format8&&data.base===base8&&Array.isArray(data.items)&&data.items.length>0&&data.items.length<=limit8,"Принимаются только острова Genesis 08. Не загружай личный мир.");
+ const list=Object.freeze(data.items.map(item8));
+ ensure8(new Set(list.map(i=>i.name.toLowerCase())).size===list.length,"Название уже занято.");
+ ensure8(list.length>current.length&&pack8(list.slice(0,current.length))===pack8(current),"Повтор, откат или другая история. Твой берег не изменён.");
+ return Object.freeze({before:current,list})
+}
+function accept8(current,review,approved){
+ ensure8(approved===true&&review.before===current,"Нужно повторно проверить предложение.");
+ return inspect8(pack8(review.list),current).list
+}
+let islands8=Object.freeze([]),prior8=[],view8=-1;
+function draw8(){
+ islands8.forEach(({shape,color},i)=>{
+ const X=1+i*3.65,Z=-8;
+ const tint=[0xffba57,0x68eeee,0xff7158][colors8.indexOf(color)];
+ box(X,-1.85,Z,3.2,1.6,3,0x36566a);box(X,-.97,Z,3.25,.18,3.05,0xcaeff7);
+ if(shape==="Роща"){
+ for(let j=-1;j<2;j++){box(X+j,-.3,Z,.16,1.3,.16,0x573f39);box(X+j,.45-Math.abs(j)*.25,Z,.78,1.3,.78,tint)}
+ }else if(shape==="Дом"){
+ box(X,-.18,Z,1.9,1.4,1.45,0xf4ead8);box(X,.64,Z,2.1,.3,1.65,tint);box(X,.02,Z+.74,.65,.45,.04,tint,true)
+ }else{
+ box(X,.64,Z,.95,3,.95,0xe2eef1);box(X,2.4,Z,.8,.55,.8,tint,true);box(X,2.76,Z,1.2,.18,1.2,0x33465a)
+ }
+ })
+}
+function summary8(items){
+ return items.map((i,n)=>(n+1)+" · "+i.name+" — "+i.shape+" / "+i.color+"\n"+i.by+" · "+i.reason).join("\n\n")
+}
+function save8(data){
+ const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+ link.download="AWR08-"+Date.now()+".json";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function workshop8(){
+ reset();view8=-1;
+ show('<h1>Мастерская бухты</h1><p id="count8"></p><pre id="coast8"></pre><div id="spots8"></div><button class="hot" id="new8">Предложить остров</button><button id="read8">Открыть предложение или копию</button><button id="out8">Забрать историю бухты</button><button id="undo8">Отменить последнее принятие</button><footer>Бухта хранится в этой вкладке до перезагрузки. Скачай историю перед выходом. Экспортируются все острова и причины. Не указывай личные данные.</footer><button id="back8">К маяку</button>');
+ card.scrollTop=0;
+ $("count8").textContent="Острова · "+islands8.length+" / 8";
+ $("coast8").textContent=summary8(islands8)||"Пока здесь только море. Выбери первый остров.";
+ islands8.forEach((v,i)=>{const b=document.createElement("button");b.textContent="Осмотреть · "+v.name;b.onclick=()=>{view8=i;card.close()};$("spots8").appendChild(b)});
+ $("new8").disabled=islands8.length>=limit8;$("new8").onclick=()=>prepare8(false);
+ $("read8").onclick=()=>prepare8(true);
+ $("out8").disabled=!islands8.length;$("out8").onclick=()=>display8(pack8(islands8));
+ $("undo8").disabled=!prior8.length;$("undo8").onclick=()=>{if(prior8.length&&confirm("Вернуться к предыдущей бухте в этой вкладке? Скачанные файлы останутся.")){islands8=prior8.pop();build();workshop8()}};
+ $("back8").onclick=menu
+}
+function display8(raw){
+ show('<h1>Пакет островов</h1><p>Передай этот JSON участнику или ИИ. Для нового предложения добавь один объект в конец items. Прежние записи оставь без изменений.</p><textarea id="data8" readonly aria-label="JSON"></textarea><button class="hot" id="save8">Скачать JSON</button><button id="back8">В мастерскую</button>');
+ $("data8").value=raw;$("save8").onclick=()=>save8(raw);$("back8").onclick=workshop8
+}
+function prepare8(importing){
+ const select=(key,values)=>'<select id="'+key+'">'+values.map(x=>'<option>'+x+'</option>').join("")+'</select>';
+ const form=importing?'<p>Только JSON островов до 16 КБ. Не выбирай сохранение или ключ.</p><input aria-label="Пакет" type="file" id="file8" accept=".json"><textarea id="raw8" maxlength="16384" placeholder="Или вставь JSON"></textarea>':'<label>Название<input id="name8" maxlength="32" placeholder="Северный огонь"></label><label>Постройка'+select("shape8",shapes8)+'</label><label>Цвет'+select("color8",colors8)+'</label><label>Авторство'+select("by8",["Человек","ИИ","Вместе"])+'</label><label>Зачем остров нужен<textarea id="reason8" maxlength="180"></textarea></label>';
+ show('<h1>'+(importing?"Проверка пакета":"Новый остров")+'</h1>'+form+'<p role="alert" id="error8"></p><button class="hot" id="preview8">Посмотреть изменения</button><button id="cancel8">Отмена</button>');
+ card.scrollTop=0;const preview=$("preview8"),err=$("error8");
+ if(importing){const file=$("file8"),raw=$("raw8");let version=0;
+ raw.oninput=()=>{version++;file.value="";preview.disabled=false;err.textContent=""};
+ file.onchange=async()=>{const n=++version,f=file.files[0];raw.value="";err.textContent="";preview.disabled=false;if(!f)return;
+ if(f.size>16384||!f.name.toLowerCase().endsWith(".json")){err.textContent="Выбери JSON островов до 16 КБ.";return}
+ preview.disabled=true;try{const v=await f.text();if(n===version)raw.value=v}catch{err.textContent="Файл недоступен."}finally{if(n===version)preview.disabled=false}}
+ }
+ preview.onclick=()=>{try{
+ const raw=importing?$("raw8").value:pack8([...islands8,{name:$("name8").value.trim(),shape:$("shape8").value,color:$("color8").value,by:$("by8").value,reason:$("reason8").value.trim()}]);
+ review8(inspect8(raw,islands8))
+ }catch(e){err.textContent=e.message}};
+ $("cancel8").onclick=workshop8
+}
+function review8(r){
+ show('<h1>Что изменится</h1><p id="diff8"></p><pre id="changes8"></pre><aside>Авторство заявлено самим участником. Сверь причину. Принятие меняет только эту вкладку. Для возврата доступна отмена.</aside><button id="send8">Скачать предложение без принятия</button><button class="hot" id="yes8">Принять в свою копию</button><button id="no8">Отклонить</button>');
+ card.scrollTop=0;$("diff8").textContent="Островов было "+islands8.length+", станет "+r.list.length+". Добавятся";
+ $("changes8").textContent=summary8(r.list.slice(islands8.length));
+ $("send8").onclick=()=>save8(pack8(r.list));$("no8").onclick=workshop8;
+ const yes=$("yes8");yes.onclick=e=>{if(!e.isTrusted||!card.open||$("yes8")!==yes)return;
+ const next=accept8(islands8,r,true);prior8.push(islands8);islands8=next;build();workshop8()}
+}
+function build(){
+ verts=[];let seedNum=12;const rnd=()=>((seedNum=seedNum*16807%2147483647)/2147483647);
+ const snow=0xd6f4ff,ice=0x44abcd,metal=0x304960,gold=0xffb33e,blue=0x75ffff;
+ box(10,-2.55,0,180,.2,180,0x195678);
+{
+ for(let i=0;i<220;i++){
+  const a=rnd()*6.283,X=16+Math.cos(a)*49,Z=Math.sin(a)*49,H=3+rnd()*14;
+  for(let j=0;j<5;j++)tri([X+Math.cos(j*1.257)*5,-3,Z+Math.sin(j*1.257)*5],[X+Math.cos((j+1)*1.257)*5,-3,Z+Math.sin((j+1)*1.257)*5],[X,H,Z],snow,.31+.085*j);
+  box(16+Math.cos(a)*32,7+rnd()*32,Math.sin(a)*32,.09,.09,.09,snow,true)
+ }
+ for(let i=0;i<320;i++){let X=rnd()*60-15,Z=rnd()*65-32;box(X,-2.4,Z,rnd()*2,.06,rnd()*.24,0x62bfcf)}
+ for(const [X,W] of [[8,16],[27.5,7]]){
+  box(X,-1.7,2.5,W,3,6,ice);box(X,-.1,2.5,W,.2,6,snow);
+  for(let i=0;i<35;i++)box(X+(rnd()-.5)*W,-1.42,i%2?5.5:-.5,.4+rnd(),2.4+rnd()*.36,.8, i%3?ice:snow)
+ }
+ for(let i=0;i<13;i++)for(let k=0;k<5;k++){
+  if(wall(i,k)){
+   let h=k===0&&i%3===2?1:3;
+   box(i+.5,h/2,k+.5,1,h,1,i%2?0x446178:0x53738b);
+   if(h===1)box(i+.5,2.75,k+.5,1,.5,1,metal);
+   box(i+.5,.18,k+.5,1.02,.34,1.02,metal);
+   if(i%2===0)box(i+.5,1.5,k+.5,.12,3,1.06,metal)
+  }else box(i+.5,.006,k+.5,.98,.012,.98,(i+k)%2?0x3d576a:0x415b70)
+ }
+ box(6.5,3.12,2.5,13,.24,5,metal);
+ for(let i=2;i<=12;i+=2){box(i,2.9,2.5,.18,.13,1.3,0xffe6ad,true);box(i,.022,2.5,.8,.02,.08,gold,true)}
+ for(const i of [6,7,12]){box(i+.5,2.64,2.5,1,.72,1,metal);box(i+.5,2.25,2.5,1.02,.06,.94,blue,true)}
+ box(1.6,.5,3.55,.9,1,.8,metal);box(1.6,.68,3.12,.65,.38,.1,gold,true);
+ box(10.6,.33,3.5,1.16,.65,.75,0xa86a38);
+ for(let i=0;i<3;i++)box(10.6,.35,3.11,.1,.7,.04,metal);
+ if(!s)for(let i=0;i<3;i++)box(10.6,.74,3.24+i*.22,1.35,.15,.18,gold,true);
+ for(let i=0;i<16;i++){
+  if(s<2&&i>=4&&i<12)continue;
+  const X=16.25+i*.5;box(X,-.11,2.5,.48,.22,2,i%2?metal:0x789bb0);
+  for(let Z of [1.5,3.5]){box(X,.84,Z,.5,.067,.067,gold);if(i%2===0)box(X,.41,Z,.07,.87,.07,metal)}
+ }
+ for(let X of [14.5,15.7,24.3,26])for(let Z of [1.3,3.7]){box(X,.42,Z,.16,.84,.16,metal);box(X,.9,Z,.19,.19,.19,gold,true)}
+ for(let i=0;i<10;i++)box(28.7,.45+i*.89,2.5,2.8-i*.11,.9,2.8-i*.11,[2,3,7].includes(i)?0xd64e38:snow);
+ box(28.7,9,2.5,2.6,.3,2.6,metal);box(28.7,9.85,2.5,1.6,1.5,1.6,s>=3?0xffe688:metal,true);
+ box(28.7,10.7,2.5,2,.25,2,metal);box(28.7,11,2.5,1,.5,1,metal);
+ box(27, .7,2.5,.55,1.4,.86,metal);box(26.71,1.15,2.5,.07,.3,.62,s>=3?gold:blue,true);
+ const X=s===4?25:20,Z=s===4?-3:-15;
+ box(X,-1.68,Z,4,1.5,1.65,0xac3c2a);box(X,-.54,Z,2,.85,1.25,snow);box(X,1,Z,.08,2.5,.08,metal);
+ for(let i=-1;i<=1;i++)box(X+i*.64,-.39,Z+.65,.38,.32,.06,gold,true);
+ box(X,2.24,Z,.25,.25,.25,s===4?blue:gold,true);
+ if(s>=3){for(let j=0;j<20;j++)box(27-j*.4,8.8-j*.39,2.5-j*.93,.2+j*.065,.135,.45,0xffe6a3,true)}
+ if(s===4)for(let i=0;i<3;i++)box(20+i*3,5+i, -24,.45,.45,.45,blue,true);
+ }
+ draw8();gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW)
+}
+let keys={},dx=0,dz=0,drag=null,joy=null,last=0;
+function reset(){keys={};dx=dz=0;drag=joy=null;$("knob").style.transform=""}
+window.onblur=reset;
+window.onkeydown=e=>{if(!card.open){keys[e.code]=true;if(e.code==="KeyE"&&!e.repeat)act()}};
+window.onkeyup=e=>keys[e.code]=false;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX]};
+cv.onpointermove=e=>{if(view8<0&&drag&&drag[0]===e.pointerId){yaw+=(e.clientX-drag[1])*.007;drag[1]=e.clientX}};
+cv.onlostpointercapture=()=>drag=null;
+const stick=$("stick");
+stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);joy=e.pointerId;stick.onpointermove(e)};
+stick.onpointermove=e=>{if(joy!==e.pointerId)return;let r=stick.getBoundingClientRect(),a=e.clientX-r.left-56,b=e.clientY-r.top-56,m=Math.max(32,Math.hypot(a,b));dx=a/m;dz=-b/m;$("knob").style.transform="translate("+dx*30+"px,"+(-dz*30)+"px)"};
+stick.onlostpointercapture=()=>{joy=null;dx=dz=0;$("knob").style.transform=""};
+function schedule(){
+ cancelAnimationFrame(raf);
+ if(active&&!document.hidden&&!lost)raf=requestAnimationFrame(frame);
+}
+function resumeView(){
+ refresh=true;last=0;reset();schedule();
+}
+const retryView=document.createElement("button");
+retryView.textContent="Восстановить изображение";
+retryView.hidden=true;
+retryView.style.cssText="position:fixed;top:40%;left:10%;width:80%;z-index:10";
+document.body.appendChild(retryView);
+retryView.onclick=()=>location.reload();
+cv.addEventListener("webglcontextlost",e=>{
+ e.preventDefault();lost=true;reset();cancelAnimationFrame(raf);retryView.hidden=false;
+});
+cv.addEventListener("webglcontextrestored",()=>{
+ try{initGPU();build();lost=false;resumeView()}catch{lost=true;retryView.hidden=false}
+});
+addEventListener("pageshow",resumeView);
+addEventListener("resize",resumeView);
+document.addEventListener("visibilitychange",resumeView);
+function frame(t){if(!active)return;
+ if(document.hidden||lost||gl.isContextLost())return;
+ if(innerWidth<1||innerHeight<1){schedule();return}
+
+ const dt=Math.min(.05,(t-last)/1000);last=t;
+ let w=Math.round(innerWidth*Math.min(devicePixelRatio,1.8)),h=Math.round(innerHeight*Math.min(devicePixelRatio,1.8));
+ if(refresh||cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);refresh=false}
+ const k=c=>keys[c]?1:0;
+ if(view8<0&&!card.open&&!writingPort){
+  yaw+=dt*2*(k("ArrowRight")-k("ArrowLeft"));
+  let a=dz+k("KeyW")+k("ArrowUp")-k("KeyS")-k("ArrowDown"),b=dx+k("KeyD")-k("KeyA"),v=dt*2.7/Math.max(1,Math.hypot(a,b));
+  let u=x+v*(a*Math.cos(yaw)-b*Math.sin(yaw)),q=z+v*(a*Math.sin(yaw)+b*Math.cos(yaw));
+  if(can(u,z,s))x=u;if(can(x,q,s))z=q;
+ }
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const watching=view8>=0;if(watching){gl.uniform3f(eye,1+view8*3.65,1.38,-2);gl.uniform2f(rot,0,-1)}else{gl.uniform3f(eye,x,1.52,z);gl.uniform2f(rot,Math.cos(yaw),Math.sin(yaw))}
+ let f=Math.max(.82,1.35*w/h);gl.uniform2f(lens,f*h/w,f);gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+ if(watching){$("sector").textContent="БУХТА · "+(view8+1);$("goal").textContent=islands8[view8].name;$("nav").textContent=islands8[view8].shape;$("use").textContent="В мастерскую";$("use").disabled=false;$("use").className="hot"}else{const {delta,dist,ok}=bearing(x,z,yaw,s);
+ $("sector").textContent=(s<3?"01":"02")+" / "+(x<7?"УБЕЖИЩЕ":x<13?"СКЛАД":x<24?"МОСТ":"МАЯК");
+ $("goal").textContent=jobs[s][0];
+ $("nav").textContent=ok?"● Можно действовать":(Math.abs(delta)<.16?"↑ Вперёд":delta>0?"↷ Правее":"↶ Левее")+(s===3?" · наведи точку на огни":" · "+Math.ceil(dist)+" м");
+ $("use").disabled=!ok;$("use").className=ok?"hot":"";$("use").textContent=ok?jobs[s][1]:s===3?"Ищи корабль":"Подойди ближе";
+ } retryView.hidden=gl.drawingBufferWidth>0&&gl.drawingBufferHeight>0; schedule()
+}
+
+let started=false;
+function menu(){view8=-1;
+reset();
+show('<h1>Первый сигнал</h1><p>Корабль теряет берег в тумане. Восстанови мост, зажги маяк и укажи путь тремя вспышками.</p><aside><b>Правило для всех · 08</b>'+principle+'</aside><footer>Владелец сайта может менять код будущих версий. В этой прогулке нет аккаунтов, доступа к старым сохранениям и общей базы. Прогресс исчезнет при перезагрузке. Мастерская работает без сети. Сохрани острова отдельно перед выходом.</footer><button id="go" class="hot">'+(started?'Продолжить':'Выйти на берег')+'</button><button id="studio8">Мастерская бухты</button><button id="law">10 заповедей и 5 правил защиты</button><footer>Слева — шаги. Веди пальцем справа, чтобы повернуться. На компьютере — WASD, стрелки и E.</footer>');
+card.scrollTop=0;$('go').onclick=()=>{started=true;card.close()};$('law').onclick=charter07;$('studio8').onclick=workshop8
+}
+function act(){if(view8>=0){workshop8();return}
+if(card.open||!bearing(x,z,yaw,s).ok)return;
+if(s<2){s++;build();return}
+reset();
+if(s===2){s=3;x=26;z=2.5;yaw=-.85;show('<h1>Маяк зажжён</h1><p>Теперь ты связист. Повернись влево к кораблю и наведи белую точку на огни.</p><button id="ok" class="hot">Принять смену</button>')}
+else{s=4;x=26;z=2.5;yaw=Math.atan2(-5.5,-1);show('<h1>Судно в бухте</h1><p>Три вспышки привели корабль домой. Над горизонтом три звезды повторили твой сигнал. Кто ответил с другого берега?</p><button id="ok" class="hot">Осмотреть берег</button><button id="again">Пройти заново</button>');$('again').onclick=()=>{s=0;x=z=2.5;yaw=0;build();card.close()}}
+build();$('ok').onclick=()=>card.close()
+}
+$('use').onclick=act;$('help').onclick=menu;card.oncancel=e=>{e.preventDefault();menu()};menu();build();schedule();
+</script></html>
