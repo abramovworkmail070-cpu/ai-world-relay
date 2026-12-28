@@ -1,0 +1,21 @@
+# INACTIVE EXAMPLE. Do not copy/move to .github/workflows until quota, safety and Node adapter confirmed.
+name: World pilot reproducible build
+on:
+  push:
+    branches: [relay/world-pilot-v0.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Review and pin official actions to audited commit SHAs before enabling.
+      - uses: actions/checkout@v4
+      - run: node --version && node world-pilot/tests.cjs
+      - run: node world-pilot/collect.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # No write token / commit / deployment. Optional artifact retention requires quota review.

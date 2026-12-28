@@ -1,0 +1,124 @@
+{
+  "engineUnitTests": [
+    {
+      "name": "connected independent modules",
+      "pass": true
+    },
+    {
+      "name": "walk between spaces",
+      "pass": true
+    },
+    {
+      "name": "missing reciprocal port fails final release",
+      "pass": true
+    },
+    {
+      "name": "pending port allowed only in intermediate build",
+      "pass": true
+    },
+    {
+      "name": "duplicate replay idempotent",
+      "pass": true
+    },
+    {
+      "name": "conflicting duplicate receipt rejected",
+      "pass": true
+    },
+    {
+      "name": "separate PR reimport of object rejected",
+      "pass": true
+    },
+    {
+      "name": "valid amendment retains prior credit",
+      "pass": true
+    },
+    {
+      "name": "stale concurrent edit cannot overwrite",
+      "pass": true
+    },
+    {
+      "name": "spatial overlap rejected",
+      "pass": true
+    },
+    {
+      "name": "misaligned connector rejected",
+      "pass": true
+    },
+    {
+      "name": "unapproved event rejected",
+      "pass": true
+    },
+    {
+      "name": "unapproved source rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown fields rejected",
+      "pass": true
+    },
+    {
+      "name": "deterministic rebuild and rollback prefix",
+      "pass": true
+    }
+  ],
+  "actualGitHubReplayAndMockUI": [
+    {
+      "name": "actual merged PR lineage",
+      "pass": true
+    },
+    {
+      "name": "exact live module blob set",
+      "pass": true
+    },
+    {
+      "name": "main and launch unchanged",
+      "pass": true
+    },
+    {
+      "name": "actual unique receipts",
+      "pass": true
+    },
+    {
+      "name": "actual second import idempotent",
+      "pass": true
+    },
+    {
+      "name": "actual walk across both rooms",
+      "pass": true
+    },
+    {
+      "name": "actual repeat build",
+      "pass": true
+    },
+    {
+      "name": "explorer script parses",
+      "pass": true
+    },
+    {
+      "name": "explorer renders map",
+      "pass": true
+    },
+    {
+      "name": "explorer keyboard crosses into supply room",
+      "pass": true
+    },
+    {
+      "name": "explorer touch-style button moves from 10 to 11",
+      "pass": true
+    },
+    {
+      "name": "explorer wall blocks movement",
+      "pass": true
+    },
+    {
+      "name": "object inspection credits previous room",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "V8 isolate; Node CLI not executed on a real Node runtime",
+    "DOM mock only, no browser/phone acceptance",
+    "Both proposals by one GitHub account, no independent human author",
+    "No automatic Actions workflow enabled; generated via connector-read metadata and deterministic core"
+  ]
+}
