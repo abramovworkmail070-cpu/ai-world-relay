@@ -1,0 +1,157 @@
+{
+  "world": "relay-world-001",
+  "frame": "local-grid-1m",
+  "objects": [
+    {
+      "module": {
+        "world": "relay-world-001",
+        "id": "supply-room",
+        "title": "Supply Room",
+        "revision": 1,
+        "previous": null,
+        "origin": [
+          7,
+          0
+        ],
+        "grid": [
+          "######",
+          "#....#",
+          "D....#",
+          "#....#",
+          "######"
+        ],
+        "spawn": [
+          3,
+          2
+        ],
+        "ports": [
+          {
+            "link": "east-west-001",
+            "at": [
+              0,
+              2
+            ],
+            "facing": "W"
+          }
+        ],
+        "source": {
+          "kind": "original-synthetic",
+          "rights": "private-pilot-pending-license-review",
+          "aiAssisted": true
+        },
+        "change": "Create a separate supply room with a reciprocal west connection."
+      },
+      "blob": "9410cbac43994d2c0c74d0c7cee7923ae23c1a2a",
+      "receiptId": "1514353791:7:supply-room"
+    },
+    {
+      "module": {
+        "world": "relay-world-001",
+        "id": "thermal-hub",
+        "title": "Thermal Hub",
+        "revision": 1,
+        "previous": null,
+        "origin": [
+          0,
+          0
+        ],
+        "grid": [
+          "#######",
+          "#.....#",
+          "#.....D",
+          "#.....#",
+          "#######"
+        ],
+        "spawn": [
+          2,
+          2
+        ],
+        "ports": [
+          {
+            "link": "east-west-001",
+            "at": [
+              6,
+              2
+            ],
+            "facing": "E"
+          }
+        ],
+        "source": {
+          "kind": "original-synthetic",
+          "rights": "private-pilot-pending-license-review",
+          "aiAssisted": true
+        },
+        "change": "Create the first heated shelter with an east connection."
+      },
+      "blob": "b48f8012566d0223aa771d4632a7e5ff7626effb",
+      "receiptId": "1514353791:8:thermal-hub"
+    }
+  ],
+  "links": [
+    {
+      "id": "east-west-001",
+      "status": "connected",
+      "ends": [
+        {
+          "object": "supply-room",
+          "at": [
+            7,
+            2
+          ],
+          "facing": "W"
+        },
+        {
+          "object": "thermal-hub",
+          "at": [
+            6,
+            2
+          ],
+          "facing": "E"
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "id": "1514353791:8:thermal-hub",
+      "object": "thermal-hub",
+      "revision": 1,
+      "previousReceipt": null,
+      "authorAccount": "abramovworkmail070-cpu",
+      "aiAssisted": true,
+      "pr": 8,
+      "prUrl": "https://github.com/abramovworkmail070-cpu/ai-world-relay/pull/8",
+      "head": "3e839a6634f2b7bf96d12392e3e2a8f42f210ee3",
+      "merge": "0292b4d9ce7d7c396cb263844f78e7427e2c5ee3",
+      "blob": "b48f8012566d0223aa771d4632a7e5ff7626effb",
+      "mergedAt": "2026-12-28T00:17:30Z",
+      "change": "Create the first heated shelter with an east connection.",
+      "source": "original-synthetic",
+      "rights": "private-pilot-pending-license-review"
+    },
+    {
+      "id": "1514353791:7:supply-room",
+      "object": "supply-room",
+      "revision": 1,
+      "previousReceipt": null,
+      "authorAccount": "abramovworkmail070-cpu",
+      "aiAssisted": true,
+      "pr": 7,
+      "prUrl": "https://github.com/abramovworkmail070-cpu/ai-world-relay/pull/7",
+      "head": "ff0169b679e4377883372c09f31477140e58562e",
+      "merge": "65a34027d34112f8d74f47b621f2fccac8e2d770",
+      "blob": "9410cbac43994d2c0c74d0c7cee7923ae23c1a2a",
+      "mergedAt": "2026-12-28T00:17:35Z",
+      "change": "Create a separate supply room with a reciprocal west connection.",
+      "source": "original-synthetic",
+      "rights": "private-pilot-pending-license-review"
+    }
+  ],
+  "stats": {
+    "objects": 2,
+    "receipts": 2,
+    "accounts": 1,
+    "acceptedPRs": 2,
+    "walkable": 29
+  }
+}
