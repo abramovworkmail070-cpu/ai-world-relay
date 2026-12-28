@@ -1,0 +1,116 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Genesis 08.2 · Мост</title>
+<style>body{background:#07192c;color:#def2ff;max-width:640px;margin:auto;padding:30px 18px;font:16px/1.5 system-ui}small{color:#8eebe4;letter-spacing:2px}h1{line-height:1.1}label,button,pre{display:block;color:inherit;background:#102840;padding:14px;border:1px solid #41627a;border-radius:14px;margin:12px 0}input[type=file]{display:block;width:100%;margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}button{width:100%;font:inherit;font-weight:bold;cursor:pointer}#save{background:#ffc36a;color:#102840}button:disabled{opacity:.42}output{color:#9fe1dd}</style>
+<small>AI WORLD RELAY　/　08.2</small><h1>Мост между берегами</h1>
+<p>Выбери только истории островов из мастерской. Ключи и личные сохранения сюда не подходят. Файлы остаются на устройстве.</p>
+<label>1 · Мой берег<input id="a" type="file" accept=".json"></label>
+<label>2 · Приглашённый берег<input id="b" type="file" accept=".json"></label>
+<label>3 · Общая исходная копия до разделения<input id="c" type="file" accept=".json"></label>
+<label><input type="checkbox" id="ind"> Миры созданы независимо. Общую историю не проверять.</label>
+<button id="preview">Сравнить берега</button><pre id="diff" aria-live="polite">Пока ничего не изменено.</pre>
+<p>Авторство и согласие другого участника не проверены. Обменивайтесь только разрешёнными копиями. Каждый отдельно решает, что принимать. Порядок островов у сторон может отличаться.</p>
+<button id="save" disabled>Согласен · скачать новую копию</button>
+<p>Открой результат в своей мастерской через «Открыть предложение или копию». Проверь его перед принятием. Сохрани старый файл отдельно.</p><output id="tests"></output>
+<script>
+// AWR 08 · data only. Local trust starts at the accepted prefix.
+const format8="awr-islands-1", base8="first-signal-07.3", limit8=8;
+const shapes8=Object.freeze(["Башня","Дом","Роща"]), colors8=Object.freeze(["Янтарь","Лёд","Коралл"]);
+function ensure8(ok,message="Проверь поля и формат предложения."){if(!ok)throw Error(message)}
+function fields8(obj,keys){
+ ensure8(obj && Object.getPrototypeOf(obj)===Object.prototype && Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k)))
+}
+function clean8(s,max){
+ ensure8(typeof s==="string" && s===s.trim() && s.length>0 && s.length<=max && /^[\p{L}\p{N} .,!?«»()'’—:–_-]+$/u.test(s) && /\p{L}/u.test(s),"Нужен короткий текст без ссылок, разметки и управляющих символов.");
+ return s
+}
+function item8(obj){
+ fields8(obj,["name","shape","color","by","reason"]);
+ ensure8(shapes8.includes(obj.shape)&&colors8.includes(obj.color)&&["Человек","ИИ","Вместе"].includes(obj.by));
+ return Object.freeze({name:clean8(obj.name,32),shape:obj.shape,color:obj.color,by:obj.by,reason:clean8(obj.reason,180)})
+}
+function pack8(items){return JSON.stringify({format:format8,base:base8,items},null,2)}
+function inspect8(raw,current){
+ ensure8(typeof raw==="string"&&raw.length<=16384,"Пакет слишком большой.");
+ let data;try{data=JSON.parse(raw)}catch{throw Error("Нужен текст JSON целиком.")}
+ ensure8(raw.replace(/"(?:\\.|[^"\\])*"|\s+/g,x=>x.startsWith('"')?x:"")===JSON.stringify(data),"Неоднозначная запись. Убери повторяющиеся поля и используй обычный текст UTF-8.");
+ fields8(data,["format","base","items"]);
+ ensure8(data.format===format8&&data.base===base8&&Array.isArray(data.items)&&data.items.length>0&&data.items.length<=limit8,"Принимаются только острова Genesis 08. Не загружай личный мир.");
+ const list=Object.freeze(data.items.map(item8));
+ ensure8(new Set(list.map(i=>i.name.toLowerCase())).size===list.length,"Название уже занято.");
+ ensure8(list.length>current.length&&pack8(list.slice(0,current.length))===pack8(current),"Повтор, откат или другая история. Твой берег не изменён.");
+ return Object.freeze({before:current,list})
+}
+function accept8(current,review,approved){
+ ensure8(approved===true&&review.before===current,"Нужно повторно проверить предложение.");
+ return inspect8(pack8(review.list),current).list
+}
+function plan(baseText,homeText,otherText){
+ const parse=text=>inspect8(text,[]).list;
+ const home=parse(homeText),other=parse(otherText),base=baseText===null?[]:parse(baseText);
+ for(const side of [home,other])ensure8(pack8(side.slice(0,base.length))===pack8(base),"Начало истории отличается от общей копии. Проверь файлы.");
+ const key=i=>i.name.normalize("NFC").toLowerCase();
+ const byName=new Map(home.map(i=>[key(i),i]));
+ ensure8(byName.size===home.length,"Неоднозначные названия дома.");
+ const additions=[];
+ for(const item of other){
+ const match=byName.get(key(item));
+ if(match)ensure8(JSON.stringify(match)===JSON.stringify(item),"Две разные записи с одним названием. Нужно согласовать название.");
+ else {byName.set(key(item),item);additions.push(item)}
+ }
+ ensure8(additions.length,"Все эти острова уже есть дома.");
+ ensure8(byName.size<=limit8,"Вместе больше восьми островов. Создай отдельную бухту.");
+ const next=inspect8(pack8([...home,...additions]),home).list;
+ return Object.freeze({base,home,other,additions:Object.freeze(additions),next})
+}
+function exportPlan(p,base,home,other,approved){
+ ensure8(approved===true,"Подтверди создание отдельной копии.");
+ const check=plan(base,home,other);
+ for(const field of ["base","home","other","next"])ensure8(pack8(p[field])===pack8(check[field]),"Данные изменились. Проверь ещё раз.");
+ return pack8(check.next)
+}
+function checks(){
+let count=0;function ok(b){if(!b)throw Error('check '+(count+1));count++}
+function deny(f){let fails=false;try{f()}catch{fails=true}ok(fails)}
+const item=name=>({name,shape:"Дом",color:"Лёд",by:"ИИ",reason:"Укрытие для путников."});
+const b=item("Маяк"),x=item("Запад"),y=item("Восток"),base=pack8([b]),a=pack8([b,x]),c=pack8([b,y]);
+const p=plan(base,a,c),q=plan(base,c,a);
+ok(p.additions.length===1&&p.additions[0].name===y.name);
+ok(q.additions.length===1&&q.additions[0].name===x.name);
+deny(()=>exportPlan(p,base,a,c,false));deny(()=>exportPlan(p,base,c,a,true));
+deny(()=>exportPlan(p,null,a,c,true));
+const A=exportPlan(p,base,a,c,true),B=exportPlan(q,base,c,a,true);
+ok(A===pack8([b,x,y]));ok(B===pack8([b,y,x]));
+ok(inspect8(A,inspect8(a,[]).list).list.length===3);
+ok(inspect8(B,inspect8(c,[]).list).list.length===3);
+deny(()=>plan(base,A,B));deny(()=>plan(base,a,pack8([y,b])));deny(()=>plan(base,a,pack8([b,{...x,by:"Человек"}])));
+deny(()=>plan(base,a,pack8([b,{...x,name:"запад"}])));
+deny(()=>plan(null,a,'{"format":"awr-local-1"}'));
+deny(()=>plan(null,a,pack8([{...y,code:"run"}])));
+deny(()=>plan(null,a,pack8(Array.from({length:7},(_,i)=>item("Остров "+i)))));
+ok(plan(null,pack8([x]),pack8([y])).next.length===2);
+ok(base===pack8([b])&&a===pack8([b,x])&&c===pack8([b,y]));return count
+}
+const el=id=>document.getElementById(id),files=["a","b","c"].map(el),ind=el("ind"),save=el("save"),diff=el("diff");
+let ticket=0,review=null;
+function reset(){ticket++;review=null;save.disabled=true;files[2].disabled=ind.checked;diff.textContent="Нужно сравнить берега."}
+for(const input of [...files,ind])input.onchange=reset;
+async function readFile(file){
+ ensure8(file&&file.size>0&&file.size<=16384&&/\.json$/i.test(file.name),"Выбери все нужные JSON до 16 КБ.");
+ return new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer())
+}
+function readAll(){return Promise.all([ind.checked?null:readFile(files[2].files[0]),readFile(files[0].files[0]),readFile(files[1].files[0])])}
+function list(items){return items.map(i=>i.name+" · "+i.shape+" / "+i.color+" · "+i.by+"\n"+i.reason).join("\n\n")}
+el("preview").onclick=async()=>{
+ reset();const n=ticket;
+ try{const values=await readAll();if(n!==ticket)return;review=plan(...values);
+ diff.textContent=(ind.checked?"Независимые миры":"Общее начало совпало")+"\n\nОстанутся дома\n"+list(review.home)+"\n\nДобавятся\n"+list(review.additions);
+ save.disabled=false}catch(e){if(n===ticket)diff.textContent=e.message}
+};
+save.onclick=async e=>{
+ if(!e.isTrusted||!review||save.disabled)return;
+ const n=ticket,p=review;save.disabled=true;
+ try{const values=await readAll();if(n!==ticket)return;const data=exportPlan(p,...values,true);
+ const link=document.createElement("a");link.download="AWR-bridge-"+Date.now()+".json";link.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);reset();diff.textContent="Загрузка запрошена. Проверь файл в загрузках."}
+ catch(e){if(n===ticket){reset();diff.textContent=e.message}}
+};
+reset();el("preview").disabled=true;el("tests").textContent="Самопроверка · "+checks()+" проверок пройдено";el("preview").disabled=false;
+</script></html>
