@@ -19,7 +19,7 @@ for(const choice of ["truth","flash"]){
  Object.assign(p,{participants:[{alias:"tester",kind:"human",role:"writer"}],sources:["fixture"],test:"fixture",contribution:"fixture"});
  assert(review(p,choice).status==="needs-independent-review");
  assert(review(p,choice==="truth"?"flash":"truth").status==="revise");
- for(const change of [x=>x.beacon.charge=0,x=>x.shore.tunnelC=0,x=>x.shore.credits=[],x=>x.shore.heatLockedTurns=2,x=>x.shore.extra=true]){
+ for(const change of [x=>x.shore.memory.pop(),x=>x.shore.memory[0].lesson="changed",x=>x.beacon.charge=0,x=>x.shore.tunnelC=0,x=>x.shore.credits=[],x=>x.shore.heatLockedTurns=2,x=>x.shore.extra=true]){
  const copy=JSON.parse(JSON.stringify(p));
  change(copy.parent);
  assert(review(copy,choice).errors.includes("history-mismatch"));
