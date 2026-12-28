@@ -1,0 +1,779 @@
+{
+  "names": {
+    "ru": "Русский",
+    "en": "English",
+    "es": "Español"
+  },
+  "rows": [
+    [
+      "Открой JSON этого эпизода или вставь его текст. Сначала увидишь ход. Твой мир останется дома. Новый визит заменит прошлый гостевой слот.",
+      "Open or paste this episode’s JSON to preview it. Only the guest slot will be replaced.",
+      "Abre o pega el JSON para revisarlo. Solo se reemplazará la visita anterior."
+    ],
+    [
+      "Капитан передал запись. Над горизонтом вспыхнули три звезды в том же ритме. Кто ответил нам из темноты? Это начало следующей истории.",
+      "The captain sent a recording. Three stars flashed back in rhythm. Who answered from the dark?",
+      "El capitán envió una grabación. Tres estrellas respondieron al mismo ritmo. ¿Quién contestó desde la oscuridad?"
+    ],
+    [
+      "Слева — шаги. Веди по экрану, чтобы повернуться. На компьютере — WASD, стрелки и E. Для переноса завершённой смены сохрани JSON.",
+      "Move on the left. Drag to turn. Desktop controls are WASD, arrows and E. Save a finished shift as JSON.",
+      "Muévete a la izquierda y desliza para girar. En ordenador usa WASD, flechas y E. Guarda el turno en JSON."
+    ],
+    [
+      "После шторма три катера ждут у маяка. Подготовь дома, чтобы семьи смогли вернуться. Каждые четыре дома встречают один катер.",
+      "Three boats are waiting after the storm. Build four homes to bring in one boat. Then pass the beacon to someone else.",
+      "Tres barcos esperan tras la tormenta. Prepara cuatro casas para que llegue un barco. Después pasa el faro a otra persona."
+    ],
+    [
+      "Передаются код мира, постройки и псевдонимы этого цикла, включая спорные. Получатель продолжит на своей копии.",
+      "Shares the world code, buildings and aliases for this cycle, including disputes. The recipient gets a separate copy.",
+      "Se comparten el código, los edificios y los alias de este ciclo, incluso los disputados. El destinatario recibe una copia independiente."
+    ],
+    [
+      "Одна постройка даёт 100 единиц вклада. Первая отмечена как основание. Укажи соавтора до следующего шага.",
+      "Each building gives 100 points. The first is marked as the foundation. Add a coauthor before the next step.",
+      "Cada edificio aporta 100 puntos. El primero marca la fundación. Añade un coautor antes del siguiente paso."
+    ],
+    [
+      "Каждый сам решает, участвовать ли в обмене. Изменения кода и общей истории требуют отдельного согласия.",
+      "Sharing is optional. Changing code or shared history requires separate consent.",
+      "Compartir es opcional. Cambiar el código o la historia común requiere otro consentimiento."
+    ],
+    [
+      "Латиница, цифры, дефис и _. Псевдонимы и роли не проверяются. Одинаковые имена одной роли суммируются.",
+      "Use A–Z, numbers, - or _. Aliases and roles are unverified. Matching names in the same role are grouped.",
+      "Usa A–Z, números, - o _. Los alias y roles no se verifican. Se agrupan alias iguales del mismo rol."
+    ],
+    [
+      "Как подписать твой ход? Укажи псевдоним без личных данных. Подлинность имени не проверяется.",
+      "Choose an alias without personal details. Names are unverified.",
+      "Elige un alias sin datos personales. No se verifica la identidad."
+    ],
+    [
+      "«Заря» у причала. Все 12 семей дома. На маяке снова горит свет для тех, кто ещё в пути.",
+      "Dawn has docked. All 12 families are home. The beacon still shines for others.",
+      "Alba llegó al muelle. Las 12 familias están en casa. El faro sigue brillando."
+    ],
+    [
+      "Локальный черновик. Можно выделить и скопировать текст. Передаются псевдонимы и ходы.",
+      "Local draft. Copy the text to share aliases and moves.",
+      "Borrador local. Copia el texto para compartir alias y turnos."
+    ],
+    [
+      "Теперь нужен связист. Передай ему эту игру и JSON. Он найдёт корабль по трём огням.",
+      "Pass this episode and JSON to the next keeper. Look for three lights.",
+      "Pasa el episodio y el JSON al siguiente participante. Busca tres luces."
+    ],
+    [
+      "Передай сообщение целиком. В нём ссылка на мир и код этой смены.",
+      "Send the entire message with the link and turn code.",
+      "Envía todo el mensaje con el enlace y el código."
+    ],
+    [
+      "Сохранение на устройстве неполное. Скопируй снимок до закрытия.",
+      "Storage incomplete. Export before closing.",
+      "Guardado incompleto. Exporta antes de cerrar."
+    ],
+    [
+      "Нужна запись из «Первого сигнала» с одной или двумя сменами.",
+      "Expected a First Signal file with one or two shifts.",
+      "Se necesita un archivo de Primera señal con uno o dos turnos."
+    ],
+    [
+      "Корабль теряет берег в тумане. Вдвоём вы можете его спасти.",
+      "A ship is lost in fog. Together you can guide it home.",
+      "Un barco se pierde en la niebla. Juntos podéis guiarlo a casa."
+    ],
+    [
+      "Псевдонимы не проверены. Заменится только гостевая игра.",
+      "Aliases unverified. Only the guest slot changes.",
+      "Alias sin verificar. Solo cambia la visita."
+    ],
+    [
+      "Не удалось проверить приглашение. Свой берег доступен.",
+      "Invalid invitation. Your own coast is available.",
+      "Invitación no válida. Tu costa está disponible."
+    ],
+    [
+      "Пройди из убежища на склад, укрепи мост и включи маяк.",
+      "Reach the warehouse, repair the bridge and light the beacon.",
+      "Ve al almacén, repara el puente y enciende el faro."
+    ],
+    [
+      "Старые циклы в истории · сохрани снимок для переноса",
+      "Earlier cycles in history · export to transfer",
+      "Ciclos anteriores en el historial · exporta para transferir"
+    ],
+    [
+      "Склад, мост и маяк. У этого эпизода своё сохранение.",
+      "Warehouse, bridge and lighthouse. Separate save.",
+      "Almacén, puente y faro. Guardado independiente."
+    ],
+    [
+      "Только в этой вкладке. Скопируй снимок до закрытия.",
+      "Tab only. Export before closing.",
+      "Solo en esta pestaña. Exporta antes de cerrar."
+    ],
+    [
+      "Отдельная гостевая копия. Авторство не проверено.",
+      "Separate guest copy. Authors unverified.",
+      "Copia de invitado independiente. Autoría sin verificar."
+    ],
+    [
+      "Открой скачанный HTML в браузере с поддержкой 3D.",
+      "Open the HTML file in a 3D browser.",
+      "Abre el archivo HTML en un navegador con soporte 3D."
+    ],
+    [
+      "Каждая постройка готовит дом для одной семьи.",
+      "Each building prepares a home for one family.",
+      "Cada edificio prepara una casa para una familia."
+    ],
+    [
+      "Ссылка и код скопированы. Отправь их вместе.",
+      "Link and code copied. Send both.",
+      "Enlace y código copiados. Envía ambos."
+    ],
+    [
+      "Прими файл смены и направь свет на корабль.",
+      "Load the shift file and aim at the ship.",
+      "Carga el turno y apunta al barco."
+    ],
+    [
+      "» в бухте! Четыре семьи сошли на берег.",
+      "» docked! Four families came ashore.",
+      "» llegó. Cuatro familias en tierra."
+    ],
+    [
+      "Запаса воды хватит ещё одной семье.",
+      "One more family has water.",
+      "Otra familia tiene agua."
+    ],
+    [
+      " в обход рифов. Потяни бухту вбок.",
+      " avoid reefs. Drag sideways to rotate.",
+      " evitan los arrecifes. Desliza para girar."
+    ],
+    [
+      "Вставь сообщение или код эстафеты",
+      "Paste the message or relay code",
+      "Pega el mensaje o el código"
+    ],
+    [
+      "В гостях · передай маяк до выхода",
+      "Guest · pass the beacon before leaving",
+      "Invitado · pasa el faro antes de salir"
+    ],
+    [
+      "В доме у причала зажёгся свет.",
+      "The house by the pier lights up.",
+      "Se enciende una luz en el muelle."
+    ],
+    [
+      "Как развивать мир · людям и ИИ",
+      "Contribute · humans and AI",
+      "Participar · personas e IA"
+    ],
+    [
+      "Автосохранение в этом браузере",
+      "Autosave in this browser",
+      "Guardado automático en este navegador"
+    ],
+    [
+      "Ещё одна семья услышала маяк.",
+      "Another family heard the beacon.",
+      "Otra familia oyó el faro."
+    ],
+    [
+      "Скачать оба мира одним файлом",
+      "Download both worlds",
+      "Descargar ambos mundos"
+    ],
+    [
+      "Открыть 3D · Первый сигнал →",
+      "Open 3D · First Signal →",
+      "Abrir 3D · Primera señal →"
+    ],
+    [
+      "Пройти вторую смену самому",
+      "Take the second shift",
+      "Hacer el segundo turno"
+    ],
+    [
+      "Маяк проверил 49 путей · ",
+      "49 routes checked · ",
+      "49 rutas exploradas · "
+    ],
+    [
+      "Скачать мир с этой сменой",
+      "Download this turn and world",
+      "Descargar mundo y turno"
+    ],
+    [
+      "Вставь снимок этого мира",
+      "Paste a snapshot for this world",
+      "Pega una copia de este mundo"
+    ],
+    [
+      "Локальная копия · автор ",
+      "Local copy · author ",
+      "Copia local · autor "
+    ],
+    [
+      "Восстановить изображение",
+      "Restore view",
+      "Restaurar vista"
+    ],
+    [
+      "» осталось подготовить ",
+      "» · homes needed · ",
+      "» · faltan casas · "
+    ],
+    [
+      "Обменяться результатами",
+      "Share results",
+      "Compartir resultados"
+    ],
+    [
+      "Поставить ретранслятор",
+      "Install a relay",
+      "Instalar un repetidor"
+    ],
+    [
+      "Последние 100 построек",
+      "Last 100 buildings",
+      "Últimos 100 edificios"
+    ],
+    [
+      "Сохранить смену в JSON",
+      "Save shift as JSON",
+      "Guardar turno en JSON"
+    ],
+    [
+      "Возьми балки на складе",
+      "Get beams from the warehouse",
+      "Recoge las vigas del almacén"
+    ],
+    [
+      "Построить ледосборник",
+      "Build an ice collector",
+      "Construir un colector de hielo"
+    ],
+    [
+      "Выделить текст снимка",
+      "Select snapshot text",
+      "Seleccionar texto"
+    ],
+    [
+      "12 семей ждут в море",
+      "12 families are waiting at sea",
+      "12 familias esperan en el mar"
+    ],
+    [
+      "Добавить в мою копию",
+      "Add to my copy",
+      "Añadir a mi copia"
+    ],
+    [
+      "← Вернуться на берег",
+      "← Back to the coast",
+      "← Volver a la costa"
+    ],
+    [
+      "Карта и правила мира",
+      "Map and rules",
+      "Mapa y reglas"
+    ],
+    [
+      "Хранилище недоступно",
+      "Storage unavailable",
+      "Almacenamiento no disponible"
+    ],
+    [
+      "Найди корабль в море",
+      "Find the ship",
+      "Localiza el barco"
+    ],
+    [
+      "наведи точку на огни",
+      "aim at the lights",
+      "apunta a las luces"
+    ],
+    [
+      "Записать в мою копию",
+      "Save to my copy",
+      "Guardar en mi copia"
+    ],
+    [
+      "Продолжить в гостях",
+      "Continue as guest",
+      "Continuar como invitado"
+    ],
+    [
+      "Продолжить в гостях",
+      "Resume visit",
+      "Continuar visita"
+    ],
+    [
+      "Послать три вспышки",
+      "Send three flashes",
+      "Enviar tres destellos"
+    ],
+    [
+      "Посмотреть авторов",
+      "View contributors",
+      "Ver participantes"
+    ],
+    [
+      "Семей на берегу · ",
+      "Families ashore · ",
+      "Familias en tierra · "
+    ],
+    [
+      "Всего / за 90 дней",
+      "Lifetime / last 90 days",
+      "Total / últimos 90 días"
+    ],
+    [
+      "Открыть другой мир",
+      "Open another world",
+      "Abrir otro mundo"
+    ],
+    [
+      "Возвращение домой",
+      "Bring them home",
+      "De vuelta a casa"
+    ],
+    [
+      "Развернуть паруса",
+      "Deploy solar sails",
+      "Desplegar velas solares"
+    ],
+    [
+      "Скачать 3D-эпизод",
+      "Download 3D episode",
+      "Descargar episodio 3D"
+    ],
+    [
+      "Подойди к разрыву",
+      "Reach the gap",
+      "Acércate al hueco"
+    ],
+    [
+      "Сохранить историю",
+      "Save story",
+      "Guardar historia"
+    ],
+    [
+      "Можно действовать",
+      "Ready",
+      "Listo"
+    ],
+    [
+      "Солнечные паруса",
+      "Solar sails",
+      "Velas solares"
+    ],
+    [
+      "ИИ, если помогал",
+      "AI collaborator",
+      "IA colaboradora"
+    ],
+    [
+      "Проверить журнал",
+      "Check history",
+      "Verificar historial"
+    ],
+    [
+      "Как выбран путь?",
+      "How is the route chosen?",
+      "¿Cómo se elige la ruta?"
+    ],
+    [
+      "Открыть в гостях",
+      "Open as guest",
+      "Abrir de visita"
+    ],
+    [
+      "Перенести вклад",
+      "Transfer history",
+      "Transferir historial"
+    ],
+    [
+      "В гости по JSON",
+      "Visit with JSON",
+      "Visitar con JSON"
+    ],
+    [
+      "Вернуться домой",
+      "Return home",
+      "Volver a casa"
+    ],
+    [
+      "Корабль в бухте",
+      "Ship in the bay",
+      "Barco en la bahía"
+    ],
+    [
+      "Осмотреть берег",
+      "Explore the coast",
+      "Explorar la costa"
+    ],
+    [
+      "Сменить ракурс",
+      "Rotate view",
+      "Cambiar vista"
+    ],
+    [
+      "Все семьи дома",
+      "All families are home",
+      "Todas las familias en casa"
+    ],
+    [
+      "Вклад и память",
+      "Contributions and history",
+      "Aportes e historial"
+    ],
+    [
+      "Твой псевдоним",
+      "Your alias",
+      "Tu alias"
+    ],
+    [
+      "Скачать снимок",
+      "Download snapshot",
+      "Descargar copia"
+    ],
+    [
+      "Следующий спор",
+      "Next dispute",
+      "Siguiente disputa"
+    ],
+    [
+      "Выйти на смену",
+      "Start shift",
+      "Empezar turno"
+    ],
+    [
+      "Дойди до маяка",
+      "Reach the lighthouse",
+      "Llega al faro"
+    ],
+    [
+      "Проверить код",
+      "Check code",
+      "Verificar código"
+    ],
+    [
+      "Передать маяк",
+      "Pass the beacon",
+      "Pasar el faro"
+    ],
+    [
+      "Развить берег",
+      "Develop the coast",
+      "Desarrollar la costa"
+    ],
+    [
+      "До прибытия «",
+      "Next boat «",
+      "Próximo barco «"
+    ],
+    [
+      "Связь с узлом",
+      "Server connection",
+      "Conexión al servidor"
+    ],
+    [
+      "Необязательно",
+      "Optional",
+      "Opcional"
+    ],
+    [
+      "Первый сигнал",
+      "First Signal",
+      "Primera señal"
+    ],
+    [
+      "Укрепить мост",
+      "Repair bridge",
+      "Reparar puente"
+    ],
+    [
+      "Подойди ближе",
+      "Move closer",
+      "Acércate"
+    ],
+    [
+      "Принять смену",
+      "Receive shift",
+      "Recibir turno"
+    ],
+    [
+      "Судно в бухте",
+      "Safe in the bay",
+      "A salvo en la bahía"
+    ],
+    [
+      "Принять маяк",
+      "Receive the beacon",
+      "Recibir el faro"
+    ],
+    [
+      "Ретранслятор",
+      "Relay",
+      "Repetidor"
+    ],
+    [
+      "Загрузка 3D…",
+      "Loading 3D…",
+      "Cargando 3D…"
+    ],
+    [
+      "Скачать JSON",
+      "Download JSON",
+      "Descargar JSON"
+    ],
+    [
+      "Ледосборник",
+      "Ice collector",
+      "Colector de hielo"
+    ],
+    [
+      "Нужен WebGL",
+      "WebGL required",
+      "Se necesita WebGL"
+    ],
+    [
+      "Смотритель.",
+      "Keeper.",
+      "Farero."
+    ],
+    [
+      "Взять балки",
+      "Take beams",
+      "Recoger vigas"
+    ],
+    [
+      "Зажечь маяк",
+      "Light beacon",
+      "Encender faro"
+    ],
+    [
+      "Ищи корабль",
+      "Find ship",
+      "Busca el barco"
+    ],
+    [
+      "Найти путь",
+      "Find a route",
+      "Buscar ruta"
+    ],
+    [
+      "Человек · ",
+      "Human · ",
+      "Persona · "
+    ],
+    [
+      "Продолжить",
+      "Continue",
+      "Continuar"
+    ],
+    [
+      "Маяк горит",
+      "The beacon is lit",
+      "El faro está encendido"
+    ],
+    [
+      "Затестить",
+      "Start the rescue",
+      "Empezar el rescate"
+    ],
+    [
+      " · домов ",
+      " · homes ",
+      " · casas "
+    ],
+    [
+      "Проверить",
+      "Check",
+      "Verificar"
+    ],
+    [
+      " · цикл ",
+      " · cycle ",
+      " · ciclo "
+    ],
+    [
+      "В гостях",
+      "Guest visit",
+      "De visita"
+    ],
+    [
+      "Связист.",
+      "Signaller.",
+      "Operador."
+    ],
+    [
+      "Готово ",
+      "Ready ",
+      "Listas "
+    ],
+    [
+      "Энергия",
+      "Energy",
+      "Energía"
+    ],
+    [
+      "Доля ИИ",
+      "AI share",
+      "Parte de la IA"
+    ],
+    [
+      "Сверить",
+      "Compare",
+      "Comparar"
+    ],
+    [
+      "Отчёт ↓",
+      "Report ↓",
+      "Informe ↓"
+    ],
+    [
+      "Мой мир",
+      "My world",
+      "Mi mundo"
+    ],
+    [
+      "УБЕЖИЩЕ",
+      "SHELTER",
+      "REFUGIO"
+    ],
+    [
+      " из 12",
+      " of 12",
+      " de 12"
+    ],
+    [
+      " дома.",
+      ".",
+      ". "
+    ],
+    [
+      "Севера",
+      "North",
+      "Norte"
+    ],
+    [
+      "Восток",
+      "East",
+      "Este"
+    ],
+    [
+      "Вперёд",
+      "Forward",
+      "Adelante"
+    ],
+    [
+      "Правее",
+      "Right",
+      "Derecha"
+    ],
+    [
+      "Отмена",
+      "Cancel",
+      "Cancelar"
+    ],
+    [
+      " дом.",
+      ".",
+      "."
+    ],
+    [
+      "Искры",
+      "Spark",
+      "Chispa"
+    ],
+    [
+      "Искра",
+      "Spark",
+      "Chispa"
+    ],
+    [
+      "Север",
+      "North",
+      "Norte"
+    ],
+    [
+      "Запад",
+      "West",
+      "Oeste"
+    ],
+    [
+      "Связь",
+      "Signal",
+      "Señal"
+    ],
+    [
+      "Гость",
+      "Guest",
+      "Invitado"
+    ],
+    [
+      "ИИ · ",
+      "AI · ",
+      "IA · "
+    ],
+    [
+      "Выйти",
+      "Exit",
+      "Salir"
+    ],
+    [
+      "СКЛАД",
+      "WAREHOUSE",
+      "ALMACÉN"
+    ],
+    [
+      "Левее",
+      "Left",
+      "Izquierda"
+    ],
+    [
+      "Назад",
+      "Back",
+      "Volver"
+    ],
+    [
+      "Зари",
+      "Dawn",
+      "Alba"
+    ],
+    [
+      "Вода",
+      "Water",
+      "Agua"
+    ],
+    [
+      "МОСТ",
+      "BRIDGE",
+      "PUENTE"
+    ],
+    [
+      "МАЯК",
+      "LIGHTHOUSE",
+      "FARO"
+    ],
+    [
+      "Ещё",
+      "More",
+      "Más"
+    ],
+    [
+      "Юг",
+      "South",
+      "Sur"
+    ]
+  ]
+}
