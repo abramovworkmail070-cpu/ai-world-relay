@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Первый сигнал · Два берега</title>
+<style>body{background:#0b1928;color:#f1f8ff;max-width:640px;margin:auto;padding:20px;font:17px/1.5 system-ui}button,select,textarea{font:inherit;color:inherit;background:#183650;border:1px solid #6591a0;border-radius:12px;padding:10px;margin:5px 0}textarea{width:100%;box-sizing:border-box}button{cursor:pointer}button:disabled{opacity:.45}strong,small{color:#7ceacf}pre{white-space:pre-wrap;font:inherit;color:#ffd392}section{border-top:1px solid #395569;padding:14px 0}</style>
+<small>AI WORLD RELAY　/　ОСТРОВ 01</small>
+<h1>Два берега</h1>
+Открой две копии страницы. Выбери разные узлы. Данные живут до перезагрузки. Передавай текст вручную. Подпись автора не проверяется.
+<p><button id="a">Я — A</button> <button id="b">Я — B</button></p>
+<main hidden id="main">
+<section><strong id="name"></strong><pre id="world" aria-live="polite"></pre>
+<select aria-label="Стройка" id="task"></select> <button id="add">Добавить у себя</button></section>
+<section><label><input type="checkbox" id="allow" autocomplete="off"> Разрешаю ручной обмен своими ходами</label>
+<p>Отключение отменит ожидающий импорт и очистит поля. Уже переданные копии останутся у получателя.</p>
+<button id="send">Подготовить мой пакет</button>
+<textarea id="out" readonly aria-label="Мои ходы"></textarea>
+<label>Пакет другого узла<textarea id="inbox" maxlength="512"></textarea></label>
+<button id="view">Проверить</button> <button id="yes">Принять показанные ходы</button>
+<pre id="status" role="status"></pre></section></main>
+<script src="relay.js"></script><script src="panel.js"></script></html>
