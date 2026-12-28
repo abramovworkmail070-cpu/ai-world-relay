@@ -15,5 +15,10 @@
 <textarea id="out" readonly aria-label="Мои ходы"></textarea>
 <label>Пакет другого узла<textarea id="inbox" maxlength="512"></textarea></label>
 <button id="view">Проверить</button> <button id="yes">Принять показанные ходы</button>
-<pre id="status" role="status"></pre></section></main>
+<pre id="status" role="status"></pre></section>
+<section><strong>Сводка для ИИ</strong>
+<p>Только мост и маяк. Текст виден всем, кому ты его передашь. Отправки нет. Для обсуждения скопируй только это поле. Пакет узла выше содержит метку участника и ходы.</p>
+<button id="brief" disabled>Показать сводку</button>
+<textarea id="summary" autocomplete="off" readonly aria-label="Только состояние мира"></textarea>
+<button id="wipe">Очистить сводку</button></section></main>
 <script src="relay.js"></script><script src="panel.js"></script></html>

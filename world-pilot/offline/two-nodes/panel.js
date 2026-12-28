@@ -12,10 +12,14 @@ function start(id){
       "\n"+s.log.map(k=>k[0]+" · "+choices[k.slice(2)]).join("\n");
   }
   function cancel(){
+    $("summary").value="";
+    $("brief").disabled=!$("allow").checked;
     node.consent($("allow").checked);
     $("yes").disabled=true;
     $("status").textContent="";
   }
+  $("brief").onclick=()=>{$("summary").value=node.brief()};
+  $("wipe").onclick=()=>{$("summary").value=""};
   $("allow").onchange=()=>{
     cancel();
     $("send").disabled=$("view").disabled=$("inbox").disabled=!$("allow").checked;

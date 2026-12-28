@@ -23,6 +23,13 @@ function replica(id){
   }
   return {
     id,state,
+    brief(){
+      check(enabled,"Обмен отключён");
+      const s=state();
+      const bridge=["разрыв","стальной","ледяной","спор"].find(x=>x===s.bridge);
+      check(bridge!==undefined,"Неизвестный мост");
+      return JSON.stringify({bridge,beacon:s.conflict?"спор":s.lit?"горит":"ожидает"});
+    },
     consent(value){enabled=value===true;pending=null},
     build(task){add(id,task)},
     send(){
