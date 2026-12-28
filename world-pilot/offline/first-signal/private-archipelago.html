@@ -314,8 +314,46 @@ function shareHints(){
  $("backHints").onclick=menu
 }
 
+function northPacket(){
+ return JSON.stringify({format:"awr-north-1",log:islands.north})
+}
+function previewNorth(raw){
+ check(typeof raw==="string"&&raw.length<=6000);
+ const data=JSON.parse(raw);
+ check(data.format==="awr-north-1"&&Object.keys(data).length===2);
+ validate(data.log);
+ const current=islands.north;
+ check(data.log.length>current.length&&JSON.stringify(data.log.slice(0,current.length))===JSON.stringify(current));
+ return data.log
+}
+function mergeNorth(raw){
+ check(active&&!broken&&!trip&&slot===homeKey&&s===4);
+ islands.north=previewNorth(raw);saveHere()
+}
+function exchange(){
+ show('<h1>Северный остров</h1><p id="history"></p><p>Код содержит постройки и псевдонимы. Авторство не проверено. Ключ и личная история остаются здесь.</p><textarea id="out" readonly></textarea><button id="copy">Скопировать остров</button><textarea id="incoming" maxlength="6000" placeholder="Код острова от другого участника"></textarea><button id="inspect">Сравнить версии</button><p id="diff"></p><button hidden id="apply" class="hot">Принять дополнения</button><button id="exit">К маяку</button>');
+ const format=log=>log.map(e=>"№"+e.rev+" · "+e.author+" · "+e.items.map(([,kind])=>({pine:"ель",hut:"дом",lamp:"фонарь"})[kind]).join(", ")).join("\n");
+ $("history").style.whiteSpace="pre-line";$("history").textContent=format(islands.north);
+ $("out").value=northPacket();$("out").onclick=e=>e.target.select();
+ $("copy").onclick=async()=>{const el=$("out");try{await navigator.clipboard.writeText(el.value)}catch{el.select()}};
+ const input=$("incoming"),apply=$("apply"),diff=$("diff");
+ let reviewed="";
+ input.oninput=()=>{reviewed="";apply.hidden=true;diff.textContent=""};
+ $("inspect").onclick=()=>{
+  input.oninput();
+  try{const log=previewNorth(input.value);reviewed=input.value;diff.textContent="Добавится "+format(log.slice(islands.north.length));apply.hidden=false}
+  catch{diff.textContent="Нужна более новая версия с общей историей. Твой остров остался прежним."}
+ };
+ apply.onclick=()=>{
+  try{check(reviewed&&reviewed===input.value);mergeNorth(reviewed);exchange()}
+  catch{apply.hidden=true;diff.textContent="Изменения не приняты. Проверь код и состояние сохранения."}
+ };
+ $("exit").onclick=menu
+}
 function privateMenu(){
+
  const action=(title,fn)=>{const b=document.createElement("button");b.textContent=title;b.onclick=fn;$("warn").before(b)};
+ if(slot===homeKey&&s===4)action("Северный остров · история и обмен",exchange);
  action("Опыт игроков",shareHints);
  action("Скачать защищённую копию",async()=>{
   saveHere();await queue;
@@ -369,9 +407,14 @@ const islands={"north":[{"id":"north","author":"pilot","rev":1,"items":[[1,"hut"
  function dock(){
   if(!trip)return;
   const id=trip.id,explored=trip.explored;
+  let tripAuthor="auto";
+  if(explored&&slot===homeKey&&id==="north"&&islands[id].length<5){
+   const alias=prompt("Псевдоним в истории острова · латиница, цифры, _ или -. Отмена оставит подпись auto.","auto");
+   if(alias&&/^[a-zA-Z0-9_-]{1,24}$/.test(alias))tripAuthor=alias
+  }
   ({x,z,yaw}=trip);trip=null;reset();build();card.close();
   if(explored&&slot===homeKey&&!broken&&islands[id].length<5){
-   const log=islands[id],next=accept(log,propose(log,id,"auto"));
+   const log=islands[id],next=accept(log,propose(log,id,tripAuthor));
    islands[id]=next;saveHere();
    show('<h1>Остров растёт</h1><p>На обратном пути ты заметил новые огни. На острове появились домик, фонарь и две ели.</p><button id="return" class="hot">К маяку</button>');
    $("return").onclick=()=>card.close()
