@@ -1,10 +1,10 @@
 // Cache only this world shell, never credentials, API calls or snapshots.
 const scope=self.registration.scope;
 const page=new URL("index.html",scope).href;
-const name="awr.genesis.004.shell-v2:"+scope;
+const name="awr.genesis.004.shell-v3:"+scope;
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const response=await fetch(page,{cache:"no-store",redirect:"error",credentials:"omit"});
- if(!response.ok||!response.headers.get("content-type")?.includes("text/html")||!(await response.clone().text()).includes("<title>Genesis · Два берега · VII</title>"))throw Error("Invalid world shell");
+ if(!response.ok||!response.headers.get("content-type")?.includes("text/html")||!(await response.clone().text()).includes('id="bring04"'))throw Error("Invalid world shell");
  await (await caches.open(name)).put(page,response)
 })()));
 self.addEventListener("fetch",event=>{
