@@ -19,6 +19,11 @@ s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();
 slots.guest={...slots.home};archive=[slots.home];
 const before=JSON.stringify({slots,archive,islands});
 check(readSave(JSON.stringify(base)).drafts.length===2);
+check(readSave(JSON.stringify(Object.fromEntries(Object.entries(base).reverse()))).drafts.length===2);
+let denied04=0;for(const x of [{...base,extra:1},{...base,drafts:[]},{...base,drafts:[{...base.drafts[0],turn:9}]}]){
+ try{readSave(JSON.stringify(x))}catch{denied04++}
+}
+check(denied04===3);
 const legacy=JSON.stringify({schema:1,serial:1,slots,archive,islands});
 check(!decodeState(legacy).growth);
 check(decodeState(JSON.stringify({...JSON.parse(legacy),schema:2,growth:[]})).growth.length===0);
@@ -187,6 +192,12 @@ async function verifyCrypto(html,crypto){
 await commit003("add",make003("Test",[[0,"hut"]]),0);
  await commit004("new","a".repeat(32),{name:"Echo",role:roles04[0],home:0},town04);
  const restored=await openBox(key,db.get(id));
+ const previous04=db.get(id);
+ active=false;await enter(code,"history",record(seed,"Old"));check(!active&&db.get(id)===previous04);
+ const other=pack(bytes(32)),dest=await credentials(other);
+ await enter(other,"history",record(record(seed,"One"),"Two"));await queue;
+ const moved=await openBox(dest.key,db.get(dest.id));
+ check(active&&!broken&&moved.slots.home.s===4&&moved.slots.home.base.drafts[1].alias==="Two"&&db.get(id)===previous04);
  check(db.get(prev)===old&&restored.town.people[0].name==="Echo"&&restored.schema===4&&restored.ledger.length===1&&restored.slots.home.s===4&&restored.growth.length===1)
  })()
  `);
