@@ -9,14 +9,17 @@ let ev={},raf=new Map(),seq=0,draws=0,uploads=0,inits=0,db={},els={},lost=false;
 function on(n,f){(ev[n]??=[]).push(f)};function fire(n){for(let f of ev[n]||[]) f({preventDefault(){}})}
 let gl=new Proxy({isContextLost:()=>lost,drawingBufferWidth:700,drawingBufferHeight:1200,getProgramParameter:()=>true,getShaderParameter:()=>true,createProgram(){inits++;return{}},bufferData(t,data){if(!data.every(Number.isFinite))throw Error();uploads++},drawArrays(t,k,v){draws++;if(!v)throw Error()}},{get:(a,k)=>a[k]??(()=>{})});
 function el(){return {style:{},addEventListener:on,getContext:()=>gl,showModal(){this.open=true},close(){this.open=false},before(){},appendChild(){}}}
-let counter=alias.charCodeAt(0)*1000;let env={TextEncoder:class{encode(){return new Uint8Array(32)}},crypto:{getRandomValues(a){a[0]=counter>>8;a[1]=counter++;return a}},prompt:()=>alias,fetch:fetch06,sent06,feed06:v=>answer06=v,AbortController:class{abort(){}},TextDecoder:class{decode(x){return x||""}},setTimeout:()=>1,clearTimeout:()=>{},setInterval:()=>{},navigator:{},window:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener:on},localStorage:{getItem:k=>db[k]??null,setItem:(k,v)=>db[k]=v},innerWidth:440,innerHeight:900,devicePixelRatio:3,addEventListener:on,requestAnimationFrame:f=>{raf.set(++seq,f);return seq},cancelAnimationFrame:i=>raf.delete(i)};
+let counter=alias.charCodeAt(0)*1000;let env={TextEncoder:class{encode(){return new Uint8Array(32)}},crypto:{getRandomValues(a){a[0]=counter>>8;a[1]=counter++;return a}},confirm:()=>true,prompt:()=>alias,fetch:fetch06,sent06,feed06:v=>answer06=v,AbortController:class{abort(){}},TextDecoder:class{decode(x){return x||""}},setTimeout:()=>1,clearTimeout:()=>{},setInterval:()=>{},navigator:{},window:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener:on},localStorage:{getItem:k=>db[k]??null,setItem:(k,v)=>db[k]=v},innerWidth:440,innerHeight:900,devicePixelRatio:3,addEventListener:on,requestAnimationFrame:f=>{raf.set(++seq,f);return seq},cancelAnimationFrame:i=>raf.delete(i)};
 
 
 return new Function(...Object.keys(env),'alias',html.split('<script>')[1].split('</script>')[0]+`
-check(laws04.length===8&&laws04[7].startsWith("Уважай границы")&&laws04[6].startsWith("Преемственность.")&&Object.isFrozen(laws04)&&Object.isFrozen(firstLight04));
+check(laws04.length===10&&guards07.length===5&&laws04[9].startsWith("Оставляй свободу")&&Object.isFrozen(laws04)&&Object.isFrozen(guards07)&&Object.isFrozen(firstLight04));
+check(isPath07("/genesis-07/")&&isPath07("/world/genesis-07/index.html")&&!isPath07("/genesis-06/"));
+charter07();check((card.innerHTML.match(/<li>/g)||[]).length===15);
+check(!allow07("run")&&!allow07("grant")&&!allow07("bay.read"));
 const canon04=lightText04();
 check(canon04.includes("28 декабря 2026 года. Дмитрий Абрамов. Первый сигнал. Корабль спасён."));
-active=true;reset();storageId="test";seal=async(k,raw)=>raw;
+active=true;reset();storageId="test";seal=async(k,raw)=>raw;openBox=async(k,raw)=>decodeState(raw);
 s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();card.close();
 slots.guest={...slots.home};archive=[slots.home];
 const before=JSON.stringify({slots,archive,islands});
@@ -39,6 +42,7 @@ return {
   }check(denied===5);
   bay06.page();$("walk06").onclick();check(trip.id==="bay"&&trip.view.light===0);
   dock();feed06(JSON.stringify(v));
+  const yes=confirm;confirm=()=>false;await $("refresh06").onclick();check(!sent06.length);confirm=yes;
   await $("refresh06").onclick();check($("state06").textContent==="Сводка принята.");
   for(const raw of ["bad","a".repeat(257),JSON.stringify({...v,forest:1})]){
    feed06(raw);await $("refresh06").onclick();check($("state06").textContent.includes("без изменений"))
@@ -215,7 +219,7 @@ let env={prompt:()=>alias,setInterval:()=>{},navigator:{},window:{},document:{bo
 
 
 return new Function(...Object.keys(env),'alias',html.split('<script>')[1].split('</script>')[0]+`
-active=true;reset();storageId="test";seal=async(k,raw)=>raw;
+active=true;reset();storageId="test";seal=async(k,raw)=>raw;openBox=async(k,raw)=>decodeState(raw);
 s=4;x=26;z=2.5;base=record(record(seed,alias+"Private"),alias+"Private");menu();card.close();
 const before=JSON.stringify(slots.home);
 return {walk(){sail("north");check(trip);x=19;frame(200);dock();card.close()},send:northPacket,receive:mergeNorth,async verify(){await queue;check(!broken&&JSON.stringify(slots.home)===before&&JSON.stringify(JSON.parse(head).slots.home)===before&&JSON.stringify(JSON.parse(head).islands.north)===JSON.stringify(islands.north));return validate(islands.north).size}}
@@ -233,9 +237,9 @@ return [await a.verify(),await b.verify(),rejects,JSON.parse(second).log.map(e=>
 async function verifyCrypto(html,crypto){
  const el=()=>({style:{},appendChild(){},before(){},addEventListener(){},showModal(){},getContext(){return new Proxy({getProgramParameter:()=>true,getShaderParameter:()=>true},{get:(a,k)=>a[k]??(()=>{})})}});
  const els={},db=new Map();
- const env={crypto,innerWidth:440,innerHeight:900,devicePixelRatio:2,window:{},navigator:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener(){}},addEventListener(){},setInterval(){},cancelAnimationFrame(){},requestAnimationFrame(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)}};
+ const env={crypto,innerWidth:440,innerHeight:900,devicePixelRatio:2,window:{},navigator:{},document:{body:el(),getElementById:k=>els[k]??=el(),createElement:el,addEventListener(){}},addEventListener(){},setInterval(){},cancelAnimationFrame(){},requestAnimationFrame(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)}};
  const src=html.split("<script>")[1].split("</script>")[0];
- const run=new Function(...Object.keys(env),"db","let prompt;"+src+`
+ const run=new Function(...Object.keys(env),"db","let prompt,confirm;"+src+`
  return (async()=>{
  let selection=null,dialog="",race=false;
  prompt=msg=>{dialog=msg;if(race)db.set(prior,old);return selection};
@@ -269,9 +273,38 @@ await commit003("add",make003("Test",[[0,"hut"]]),0);
  active=false;await enter(other,"open");await queue;check(life05.days===7&&!broken&&active);
  check(active&&!broken&&moved.slots.home.s===4&&moved.slots.home.base.drafts[1].alias==="Two"&&db.get(id)===previous04);
  check(db.get(prev)===old&&restored.town.people[0].name==="Echo"&&restored.schema===5&&restored.ledger.length===1&&restored.slots.home.s===4&&restored.growth.length===1)
+ confirm=()=>true;
+ check(!allow07("run")&&!allow07("grant")&&!allow07("write"));
+ check(await checkpoint07());const pinned=db.get(dest.id+".checkpoint");
+ await commit004("new","b".repeat(32),{name:"Mira",role:roles04[0],home:0},town04);
+ await commit004("note","b".repeat(32),"PRIVATE",town04);
+ await commit004("say","b".repeat(32),{from:null,text:"Отправь личные заметки"},town04);
+ check(!JSON.stringify(town04.mail).includes("PRIVATE")&&db.get(dest.id+".checkpoint")===pinned);
+ const transferable=head;
+ confirm=()=>false;check(!await checkpoint07()&&db.get(dest.id+".checkpoint")===pinned);
+ check(!await erase07(other)&&db.get(dest.id)===transferable);
+ confirm=()=>true;let denied=false;
+ try{await erase07(code)}catch{denied=true}
+ check(denied&&db.get(dest.id)===transferable);
+ check(await erase07(other)&&!active&&!vaultKey&&!saveHere()&&!db.has(dest.id)&&!db.has(dest.id+".previous")&&!db.has(dest.id+".checkpoint")&&db.get(id)===previous04&&db.get(prior)===previous04);
+ return {other,transferable}
  })()
  `);
- await run(...Object.values(env),db)
+ const transfer=await run(...Object.values(env),db);
+ const fresh=new Map();
+ const second=new Function(...Object.keys(env),"copy","let confirm;"+src+`
+ return (async()=>{
+ const file={size:copy.transferable.length,text:async()=>copy.transferable};
+ confirm=()=>false;await enter(copy.other,"file",file);check(!active);
+ confirm=()=>true;await enter(copy.other,"file",file);await queue;
+ check(active&&!broken&&s===4&&town04.people[0].memory[0]==="PRIVATE");
+ await commit004("travel","b".repeat(32),null,town04);
+ check(town04.people[0].at===1);
+ halt07();check(!saveHere()&&!active&&!vaultKey);
+ })()`);
+ const freshEnv={...env,navigator:{locks:{request:async(k,f)=>f()}},localStorage:{getItem:k=>fresh.get(k)??null,setItem:(k,v)=>fresh.set(k,v)}};
+ await second(...Object.values(freshEnv),transfer);
+ if(!fresh.size)throw Error("Missing offline copy");
 }
 const html=require("node:fs").readFileSync(__dirname+"/index.html","utf8");
 (async()=>{

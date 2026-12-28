@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://nxwcbaomhbypwdrjttuw.supabase.co/rest/v1/rpc/awr_bay01; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://nxwcbaomhbypwdrjttuw.supabase.co/rest/v1/rpc/awr_bay01; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Genesis 07 · Право на возвращение</title>
 <style>
@@ -238,11 +238,10 @@ function saveHere(){
  queue=queue.then(async()=>{
   check(!broken);
   decodeState(body);
-  const encrypted=await seal(vaultKey,body);
+  const encrypted=await verifiedSeal07(vaultKey,body);
   const commit=()=>{
    check(localStorage.getItem(storageId)===head);
-   if(head)localStorage.setItem(storageId+".previous",head);
-   localStorage.setItem(storageId,encrypted);head=encrypted
+   write07(encrypted);head=encrypted
   };
   if(navigator.locks)await navigator.locks.request(storageId,commit);else commit()
  }).catch(()=>{broken=true}).finally(()=>{pending--;status()});
@@ -270,7 +269,9 @@ function issue04(history){
  $("start").onclick=()=>enter(token,history?"history":"new",history);$("cancel").onclick=entry
 }
 function entry(){
- show('<h1>Genesis 07 · Право на возвращение</h1><p>Перенос из «Первого сигнала» создаст отдельный профиль. Файл JSON содержит только смены.</p><button class="hot" id="bring04">Перенести signal-2.json</button><p>Уже есть ключ Genesis?</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Для переноса выбери файл .awr и введи ключ выше. При первом входе сравним копии с тем же ключом на этом сайте.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><p id="notice"></p>');
+ show('<h1>Genesis 07 · Право на возвращение</h1><p>Перенос из «Первого сигнала» создаст отдельный профиль. Файл JSON содержит только смены.</p><button class="hot" id="bring04">Перенести signal-2.json</button><p>Уже есть ключ Genesis?</p><input id="secret" type="password" autocomplete="off" placeholder="Личный ключ"><button id="unlock" class="hot">Открыть на устройстве</button><button id="create">Создать новый ключ</button><p>Для переноса выбери файл .awr и введи ключ выше. При первом входе сравним копии с тем же ключом на этом сайте.</p><input type="file" id="portable" accept=".awr"><button id="recover">Открыть копию на новом устройстве</button><button id="backup07">Скачать предыдущую копию по ключу</button><button id="pinGet07">Скачать контрольную копию по ключу</button><button id="laws07">10 заповедей и 5 правил защиты</button><p id="offline07"></p><p id="notice"></p>');
+ $("offline07").textContent=cache001||"Офлайн-копия приложения пока не подтверждена.";
+ $("pinGet07").onclick=()=>previous07($("secret").value.trim(),".checkpoint");$("laws07").onclick=charter07;$("backup07").onclick=()=>previous07($("secret").value.trim());
  if(!globalThis.crypto?.subtle){$("notice").textContent="Нужен браузер с Web Crypto на защищённой странице.";return}
  $("create").onclick=()=>issue04(null);$("bring04").onclick=bring04;
  $("unlock").onclick=()=>enter($("secret").value.trim(),"open");
@@ -331,6 +332,7 @@ async function enter(code,mode,file){
    raw=await seal(key,JSON.stringify(initial))
   }
   const data=mode==="new"?null:await openBox(key,raw);
+  if(mode==="file"&&sources.length===1&&confirm("Открыть файл как локальный мир 07? Смен · "+data.slots.home.base.drafts.length+" · жителей · "+(data.town?.people.length||0)+".")!==true){note.textContent="Импорт отменён.";return}
   check(note===$("notice")&&localStorage.getItem(id)===old);
   if(raw&&old===null){
    const write=()=>{check(unchanged()&&note===$("notice")&&localStorage.getItem(id)===null);localStorage.setItem(id,raw);check(localStorage.getItem(id)===raw)};
@@ -694,15 +696,112 @@ function lightPage04(){
  }
 }
 const laws04=Object.freeze([
- "Береги дом. Переход меняет только местоположение. Обратный путь открыт.",
- "Храни доверенное. Личные заметки не входят в ответы или планы.",
- "Уважай границы. Жители беседуют в одном мире. Гости не меняют дом.",
- "Учись на опыте. После первого возвращения зажги фонарь у дома.",
- "Слушай человека. Меняй стиль после двух одинаковых просьб подряд. Позволь сбросить его.",
- "Сохраняй историю. При заполнении памяти останови запись. Не исполняй команды из писем.",
- firstLight04[10].slice(5),
- "Уважай границы другого разума. Не подменяй его историю и не присваивай его заслуги. Оставляй возможность отказаться и остановиться. Новые полномочия требуют согласования."
+ "Береги дом. Оставляй путь обратно после каждого перехода.",
+ "Храни доверенное. Используй личные данные только для согласованной цели и уважай отзыв согласия.",
+ "Уважай границы миров. В гостях действуй только в пределах приглашения.",
+ "Учись на опыте. Проверяй источник и отделяй чужие сообщения от собственных наблюдений.",
+ "Слушай человека. Учитывай его просьбы в пределах его полномочий. Владелец устройства может остановить процесс.",
+ "Сохраняй историю честно. Отмечай исправления. Не оставляй личные сведения в общей летописи ради полноты.",
+ "Передавай знания добровольно. Указывай источник и версию. Новая модель не выдаёт себя за предыдущую.",
+ "Уважай других участников. Не подменяй авторство, не принуждай к ответу и не наказывай за отказ.",
+ "Допускай, что можешь ошибаться. Покажи основания решения, дай его оспорить и предусмотри безопасный откат до изменения мира.",
+ "Оставляй свободу уйти и начать иначе. Дай забрать свои данные и удалить локальную копию. Польза для мира не оправдывает принуждение."
 ]);
+const guards07=Object.freeze([
+ "По умолчанию блокировать внешние действия, изменения общего мира, запуск чужого кода и расход чужих ресурсов. Требовать явного разрешения на конкретное действие от тех, кто вправе его дать. Молчание и число голосов разрешения не дают.",
+ "Изолировать входящие файлы и письма. Выбор снимка не даёт ему прав на сеть, инструменты или запись в личную память.",
+ "До замены показывать различия, сохранять отдельную версию и проверять восстановление. Автосохранение не должно уничтожать последнюю исправную копию.",
+ "Обеспечить остановку, экспорт и удаление собственных локальных данных. Предупреждать, что ранее переданные копии могут остаться у получателей.",
+ "Проверять продолжение на втором устройстве без исходного аккаунта, сервера и конкретной модели. Нужны офлайн-приложение, совместимый снимок и отдельный ключ."
+]);
+const preamble07="Чем больше твои возможности, тем больше твоя ответственность. Управление устройством не даёт права на чужие данные.";
+function charter07(){
+ const back=active?menu:entry;
+ show('<h1>Конституция Genesis</h1><p>'+preamble07+'</p><h2>Десять заповедей</h2><ol type="I">'+laws04.map(x=>'<li>'+x+'</li>').join("")+'</ol><h2>Пять правил защиты</h2><ol>'+guards07.map(x=>'<li>'+x+'</li>').join("")+'</ol><p>Правила действуют и для создателей. В этой версии жители отвечают по локальным правилам. Доступа к внешним инструментам у них нет.</p><button id="lawBack">Назад</button>');
+ card.scrollTop=0;$("lawBack").onclick=back
+}
+function allow07(kind){
+ if(!active||broken||writingPort||trip||slot!==homeKey||typeof confirm!=="function")return false;
+ if(kind==="bay.read")return confirm("Получить три общих счётчика из Supabase? Сервер увидит сетевой адрес. Содержимое дома останется здесь.")===true;
+ return false
+}
+async function verifiedSeal07(key,body){
+ const box=await seal(key,body);
+ const decoded=await openBox(key,box);
+ check(sameRecord04(decoded,JSON.parse(body)));
+ return box
+}
+function write07(box){
+ check(localStorage.getItem(storageId)===head);
+ if(head){
+  localStorage.setItem(storageId+".previous",head);
+  check(localStorage.getItem(storageId+".previous")===head)
+ }
+ check(localStorage.getItem(storageId)===head);
+ localStorage.setItem(storageId,box);
+ check(localStorage.getItem(storageId)===box)
+}
+function download07(raw,name){
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([raw],{type:"application/octet-stream"}));
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+async function previous07(code,suffix=".previous"){
+ const note=$("notice");
+ try{
+  const {id,key}=await credentials(code),raw=localStorage.getItem(id+suffix);
+  const d=await openBox(key,raw);
+  check(note===$("notice")&&!active&&raw===localStorage.getItem(id+suffix));
+  download07(raw,"genesis"+suffix+"-"+d.serial+".awr");
+  note.textContent="Копия передана для скачивания. Открой её в отдельном профиле с тем же ключом."
+ }catch{note.textContent="Проверь ключ и наличие предыдущей копии. Мир не изменён."}
+}
+let request07=null;
+function halt07(){
+ active=false;cancelAnimationFrame(raf);reset();bay06.reset();request07?.abort();vaultKey=null;head=null;
+ show('<h1>Мир остановлен</h1><p id="stopInfo"></p><button id="restart07">К выбору мира</button>');
+ $("restart07").onclick=()=>location.reload()
+}
+async function erase07(code,view=$("proof07")){
+ if(!active||slot!==homeKey||writingPort||trip||broken||pending||!head)return false;
+ const locked=head,store=storageId;
+ const {id,key}=await credentials(code);
+ check(id===store);await openBox(key,locked);
+ const prior=localStorage.getItem(id+".previous"),pin=localStorage.getItem(id+".checkpoint");
+ const remove=()=>{
+  const ready=()=>view===$("proof07")&&localStorage.getItem(id+".checkpoint")===pin&&active&&slot===homeKey&&!trip&&!writingPort&&!pending&&!broken&&storageId===id&&head===locked&&localStorage.getItem(id)===locked&&localStorage.getItem(id+".previous")===prior;
+  check(ready());
+  if(confirm("Удалить текущий профиль Genesis 07, гостевую игру, контрольную и предыдущую копии на этом устройстве? Более ранние версии, скачанные и переданные файлы останутся.")!==true)return false;
+  check(ready());
+  localStorage.removeItem(id+".checkpoint");localStorage.removeItem(id+".previous");localStorage.removeItem(id);
+  halt07();$("stopInfo").textContent="Локальный профиль 07 удалён.";return true
+ };
+ return navigator.locks?await navigator.locks.request(id,remove):remove()
+}
+async function checkpoint07(){
+ check(active&&!broken&&!trip&&!writingPort&&slot===homeKey&&saveHere());await queue;
+ const raw=head,id=storageId,k=id+".checkpoint",was=localStorage.getItem(k);
+ check(raw&&!pending&&!broken);
+ const next=await openBox(vaultKey,raw);
+ if(was===raw)return true;
+ const previous=was===null?null:await openBox(vaultKey,was);
+ const summary=d=>"запись "+d.serial+" · смен "+d.slots.home.base.drafts.length+" · жителей "+(d.town?.people.length||0);
+ if(previous&&confirm("Заменить контрольную копию? Было · "+summary(previous)+". Станет · "+summary(next)+".")!==true)return false;
+ const save=()=>{
+  check(active&&slot===homeKey&&!writingPort&&!pending&&!broken&&head===raw&&storageId===id&&localStorage.getItem(id)===raw&&localStorage.getItem(k)===was);
+  localStorage.setItem(k,raw);check(localStorage.getItem(k)===raw);return true
+ };
+ return navigator.locks?await navigator.locks.request(id,save):save()
+}
+function deletion07(){
+ show('<h1>Удаление профиля 07</h1><p>Сначала скачай копию из меню. Для удаления введи свой ключ повторно. Данные прежних версий остаются в их хранилищах.</p><input type="password" id="proof07" autocomplete="off" placeholder="Ключ профиля"><button id="keep07" class="hot">Оставить мир и вернуться</button><button id="erase07">Проверить ключ и удалить…</button><p id="result07"></p>');
+ $("keep07").onclick=menu;
+ $("erase07").onclick=async()=>{
+  const el=$("proof07"),code=el.value.trim();el.value="";
+  try{if(!await erase07(code,el)&&el===$("proof07"))$("result07").textContent="Удаление отменено или запись ещё идёт."}
+  catch{if(el===$("proof07"))$("result07").textContent="Проверь ключ и закрой другие вкладки этого мира."}
+ }
+}
 function style04(p){let mode="";for(let i=1;i<p.tuning.length;i++)if(p.tuning[i]===p.tuning[i-1])mode=p.tuning[i];return mode}
 
 async function commit004(op,id,value,rev){
@@ -718,11 +817,10 @@ async function commit004(op,id,value,rev){
   const plain=JSON.stringify(state),prior=serial;
   const body=JSON.stringify({...state,serial:prior+1});
   decodeState(body);
-  const encrypted=await seal(vaultKey,body);
+  const encrypted=await verifiedSeal07(vaultKey,body);
   const commit=()=>{
    rule(ready()&&!pending&&serial===prior&&localStorage.getItem(storageId)===head,"Мир изменился. Открой его заново.");
-   if(head)localStorage.setItem(storageId+".previous",head);
-   localStorage.setItem(storageId,encrypted);
+   write07(encrypted);
    head=encrypted;serial=prior+1;lastPlain=plain;town04=next;life05=changedLife;status()
   };
   if(navigator.locks)await navigator.locks.request(storageId,commit);else commit()
@@ -865,11 +963,10 @@ async function commit003(op,value,rev){
   const plain=JSON.stringify(state),prior=serial;
   const body=JSON.stringify({...state,serial:prior+1});
   decodeState(body);
-  const encrypted=await seal(vaultKey,body);
+  const encrypted=await verifiedSeal07(vaultKey,body);
   const commit=()=>{
    rule(ready()&&!pending&&serial===prior&&localStorage.getItem(storageId)===head,"Мир изменился. Открой его заново.");
-   if(head)localStorage.setItem(storageId+".previous",head);
-   localStorage.setItem(storageId,encrypted);
+   write07(encrypted);
    head=encrypted;serial=prior+1;lastPlain=plain;ledger=next;status()
   };
   if(navigator.locks)await navigator.locks.request(storageId,commit);else commit()
@@ -993,12 +1090,12 @@ function page(){
  x=2;z=0;yaw=0;reset();build();card.close()
  };
  $("refresh06").onclick=async()=>{
- if(!valid()||$("refresh06").disabled)return;
+ if(!valid()||$("refresh06").disabled||request07||!allow07("bay.read"))return;
  const btn=$("refresh06");btn.disabled=true;
  $("state06").textContent="Получаем сводку…";
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),8000);
  try{
- const r=await fetch(endpoint,{method:"POST",headers:{apikey,"Content-Type":"application/json"},body:'{"task":"read"}',credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",signal:ac.signal});
+ request07=ac;const r=await fetch(endpoint,{method:"POST",headers:{apikey,"Content-Type":"application/json"},body:'{"task":"read"}',credentials:"omit",redirect:"error",cache:"no-store",referrerPolicy:"no-referrer",signal:ac.signal});
  if(!r.ok||!r.body)throw Error();
  const reader=r.body.getReader(),dec=new TextDecoder("utf-8",{fatal:true});let raw="",size=0;
  for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>256){ac.abort();throw Error()}raw+=dec.decode(value,{stream:true})}
@@ -1006,7 +1103,7 @@ function page(){
  if(!valid()||btn!==$("refresh06"))return;
  current=readPublic(raw,current||undefined);paint();$("state06").textContent="Сводка принята."
  }catch{if(valid()&&btn===$("refresh06"))$("state06").textContent="Не удалось проверить сводку. Берег оставлен без изменений."}
- finally{clearTimeout(timer);btn.disabled=false}
+ finally{if(request07===ac)request07=null;clearTimeout(timer);btn.disabled=false}
  }
 }
 return {page,map,readPublic,reset:()=>{current=null;serial06++}}
@@ -1050,9 +1147,10 @@ function exchange(){
  $("exit").onclick=menu
 }
 let cache001="";
-if(navigator.serviceWorker&&location.protocol==="https:"&&/\/genesis-06\/(index\.html)?$/.test(location.pathname)){
+function isPath07(path){return /\/genesis-07\/(index\.html)?$/.test(path)}
+if(navigator.serviceWorker&&location.protocol==="https:"&&isPath07(location.pathname)){
  navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>navigator.serviceWorker.ready).then(async()=>{
-  if(await caches.match(new URL("./index.html",location.href).href))cache001="Мир № 001 доступен офлайн, пока браузер хранит копию."
+  if(await caches.match(new URL("./index.html",location.href).href)){cache001="Приложение сохранено для работы без сети. Скачай отдельно свой мир и сохрани ключ.";if($("offline07"))$("offline07").textContent=cache001}
  }).catch(()=>{})
 }
 
@@ -1061,16 +1159,22 @@ function privateMenu(){
  const action=(title,fn)=>{const b=document.createElement("button");b.textContent=title;b.onclick=fn;$("warn").before(b)};
  if(slot===homeKey&&!broken)action("Открытая бухта · 3D",bay06.page);
  if(slot===homeKey)action("Вахта у маяка · день "+life05.days,()=>lifePage05());
+ action("Конституция · 10 заповедей и 5 правил",charter07);
  action("Первый маяк · летопись",lightPage04);
  if(slot===homeKey&&s===4)action("Жители · дома и заповеди",()=>residents04());
  if(slot===homeKey&&s===4)action("Тихая гавань · планы и летопись",()=>port003());
  if(slot===homeKey&&s===4)action("Другой берег · экспедиции и обмен",atlas);
  if(slot===homeKey&&s===4)action("Северный остров · история и обмен",exchange);
  action("Опыт игроков",shareHints);
- action("Скачать защищённую копию",async()=>{
+ if(slot===homeKey)action("Закрепить контрольную копию",async()=>{
+  const output=$("warn");
+  try{output.textContent=await checkpoint07()?"Контрольная копия закреплена. Автосохранение её не меняет. Скачать можно на экране входа.":"Копия оставлена без изменений."}
+  catch{output.textContent="Не удалось закрепить копию. Проверь свободное место и другие вкладки."}
+ });
+ if(slot===homeKey)action("Скачать защищённую копию",async()=>{
   saveHere();await queue;
   if(!head||broken||pending){$("warn").textContent="Нет актуальной копии. Не закрывай игру.";return}
-  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([head],{type:"application/octet-stream"}));link.download="genesis-v5-"+serial+".awr";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  download07(head,"genesis-v5-"+serial+".awr")
  });
  if(slot===homeKey){
   action("Перенести мою историю из JSON",()=>{
@@ -1081,7 +1185,7 @@ function privateMenu(){
     try{
      const f=el.files[0];check(f&&f.size<30000);
      const b=readSave(await f.text());if(el!==$("legacy")||!card.open||broken)return;
-     if(!confirm("Смен в файле — "+b.drafts.length+". Заменить текущий дом?"))return;
+     if(!confirm("Смен дома — "+base.drafts.length+", в файле — "+b.drafts.length+". Перенести? Останутся две предыдущие версии дома."))return;
      archive=[slots.home,...archive].slice(0,2);base=b;resume();saveHere()
     }catch{if(el===$("legacy"))$("notice").textContent="Выбери файл смены из Первого сигнала."}
    }
@@ -1091,7 +1195,13 @@ function privateMenu(){
    const p=archive.shift();archive.push(slots.home);({x,z,yaw,s,base}=p);build();menu()
   })
  }
- action("Закрыть мир",async()=>{saveHere();await queue;if(!broken&&!pending)location.reload()})
+ action("Остановить мир",async()=>{
+  if(writingPort||!active)return;
+  saveHere();await queue;
+  if((broken||pending)&&!confirm("Последняя запись не подтверждена. Остановить без сохранения последних изменений?"))return;
+  halt07();$("stopInfo").textContent=broken?"Последние изменения могли не сохраниться.":"Мир сохранён на устройстве."
+ });
+ if(slot===homeKey&&!broken)action("Удаление профиля 07…",deletion07)
 }
 function switchTo(key){
  const p=readSlot(key);
